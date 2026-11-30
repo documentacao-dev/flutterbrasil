@@ -1040,6 +1040,10 @@ incluindo as [ferramentas de anunciante para Google Ads](https://ads.google.com/
 Como o framework Flutter é escrito em Dart, compilá-lo para JavaScript
 foi relativamente simples.
 
+No entanto, o engine do Flutter, escrito em C++, foi projetado para se
+integrar ao sistema operacional subjacente, e não a um navegador web.
+Por isso, é necessária uma abordagem diferente.
+
 Na web, o Flutter compila o código da sua aplicação para JavaScript
 ou [WebAssembly][Dart WebAssembly support] (ao compilar com `--wasm`),
 renderizando gráficos usando uma build WebAssembly do engine Skia.
@@ -1074,7 +1078,6 @@ Para mais informações sobre o Flutter web, confira
 [Dart WebAssembly support]: https://dart.dev/web/wasm
 [deferred imports]: {{site.dart-site}}/language/libraries#lazily-loading-a-library
 [Web support for Flutter]: /platform-integration/web
-[hot reload behind a flag]: /platform-integration/web/faq#hot-reload
 
 ## Mais informações {:#further-information}
 

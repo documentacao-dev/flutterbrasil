@@ -414,12 +414,12 @@ Em particular, Dart agora fornece uma macro de linguagem "integrada",
 `JsonCodable`, para serializar e desserializar dados JSON.
 Um lançamento futuro (e não especificado) do Dart permitirá
 que você crie suas próprias macros.
-Para saber mais, confira [dartbrasil.dev/go/macros][].
+Para saber mais, confira [dart.dev/go/macros][].
 
 [3.22-tech]: {{site.flutter-blog}}/whats-new-in-flutter-3-22
 [3.22-umbrella]: {{site.flutter-blog}}/landing-flutter-3-22-and-dart-3-4-at-google-i-o-2024
 [Dart 3.4 release]: {{site.dart-blog}}/announcing-dart-3-4
-[dartbrasil.dev/go/macros]: http://dartbrasil.dev/go/macros
+[dart.dev/go/macros]: http://dart.dev/go/macros
 
 **Documentos atualizados ou adicionados desde o lançamento 3.19**
 
@@ -1034,18 +1034,18 @@ e as [notas de lançamento do Flutter 3][Flutter 3 release notes].
 * Os documentos Flutter do Firebase foram reformulados.
   Confira o recém-atualizado
   [guia de introdução ao Flutter Firebase][Flutter Firebase get started guide].
-* O site [dartbrasil.dev][] tem sua própria página [novidades][dart-whats-new],
+* O site [dartbrasil.dev][dart.dev] tem sua própria página [novidades][dart-whats-new],
   mas uma nova página de destaque é o guia,
-  [Aprendendo Dart como desenvolvedor JavaScript][Learning Dart as a JavaScript developer].
+  [Aprendendo Dart como desenvolvedor JavaScript][js-to-dart].
   Fique atento para artigos similares sobre Swift e C#.
 
 [dart-whats-new]: {{site.dart-site}}/guides/whats-new
-[dartbrasil.dev]: {{site.dart-site}}
+[dart.dev]: {{site.dart-site}}
 [Desktop]: /platform-integration/desktop
 [Flutter Firebase get started guide]: {{site.firebase}}/docs/flutter/setup
 [Games page]: {{site.main-url}}/games
 [Games doc page]: /resources/games-toolkit
-[Learning Dart as a JavaScript developer]: {{site.dart-site}}/guides/language/coming-from/js-to-dart
+[js-to-dart]: {{site.dart-site}}/guides/language/coming-from/js-to-dart
 
 **Codelabs e workshops**
 

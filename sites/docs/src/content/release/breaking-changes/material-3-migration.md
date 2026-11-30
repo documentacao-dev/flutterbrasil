@@ -175,7 +175,7 @@ e, se necessário, o espaçamento de letras.
 Código antes da migração:
 
 ```dart
- ConstrainedBox(
+ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 200),
     child: Text(
       'This is a very long text that should wrap to multiple lines.',
@@ -187,7 +187,7 @@ Código antes da migração:
 Código depois da migração:
 
 ```dart
- ConstrainedBox(
+ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 200),
     child: Text(
       'This is a very long text that should wrap to multiple lines.',
@@ -500,11 +500,11 @@ Documentação da API:
 
 * [`ThemeData.useMaterial3`][]
 
-Relevant issues:
+Issues relevantes:
 
 * [Material 3 umbrella issue][]
 
-Relevant PRs:
+PRs relevantes:
 
 * [Change the default for `ThemeData.useMaterial3` to true][]
 * [Updated `ThemeData.useMaterial3` API doc, default is true][]

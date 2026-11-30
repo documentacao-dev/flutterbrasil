@@ -8,7 +8,7 @@ ia-translate: true
 
 {% render "docs/breaking-changes.md" %}
 
-## Summary
+## Resumo {:#summary}
 
 Os `LinearProgressIndicator` e `CircularProgressIndicator` foram
 atualizados para corresponder às especificações de Design Material 3.
@@ -18,7 +18,7 @@ as trilhas ativa e inativa, um indicador de parada e cantos arredondados.
 As mudanças em `CircularProgressIndicator` incluem uma lacuna entre
 as trilhas ativa e inativa, e extremidade de traço arredondada.
 
-## Context
+## Contexto {:#context}
 
 As especificações de Design Material 3 para `LinearProgressIndicator` e
 `CircularProgressIndicator` foram atualizadas em dezembro de 2023.
@@ -26,10 +26,10 @@ As especificações de Design Material 3 para `LinearProgressIndicator` e
 Para optar pelas especificações de design de 2024,
 defina as flags `LinearProgressIndicator.year2023` e
 `CircularProgressIndicator.year2023` como `false`.
-Isso é feito para garantir que aplicações existentes não sejam afetadas pela
+Isso é feito para garantir que apps existentes não sejam afetadas pela
 especificação de design atualizada.
 
-## Description of change
+## Descrição da mudança {:#description-of-change}
 
 Os widgets `LinearProgressIndicator` e `CircularProgressIndicator` têm cada um
 uma flag `year2023` que pode ser definida como `false` para
@@ -46,7 +46,7 @@ o indicador de parada não é mostrado.
 Quando [`CircularProgressIndicator.year2023`][] é definido como `false`,
 o indicador de progresso tem uma lacuna na trilha e extremidade de traço arredondada.
 
-## Migration guide
+## Guia de migração {:#migration-guide}
 
 Para optar pela especificação de design atualizada para o `LinearProgressIndicator`,
 defina a flag `year2023` como `false`:
@@ -98,25 +98,25 @@ return MaterialApp(
         // ...
 ```
 
-## Timeline
+## Cronograma {:#timeline}
 
-Landed in version: 3.28.0-0.1.pre<br>
-In stable release: 3.29
+Incluído na versão: 3.28.0-0.1.pre<br>
+Na versão estável: 3.29
 
-## References
+## Referências {:#references}
 
-API documentation:
+Documentação da API:
 
 - [`LinearProgressIndicator`][]
 - [`CircularProgressIndicator`][]
 - [`LinearProgressIndicator.year2023`][]
 - [`CircularProgressIndicator.year2023`][]
 
-Relevant issues:
+Issues relevantes:
 
 - [Update both `ProgressIndicator` for Material 3 redesign][]
 
-Relevant PRs:
+PRs relevantes:
 
 - [Update Material 3 `LinearProgressIndicator` for new visual style][]
 - [Update Material 3 `CircularProgressIndicator` for new visual style][]

@@ -815,7 +815,7 @@ Text(
 No **Compose**, tipicamente arquivos de imagem vão para o diretório drawable
 em resources `/res/drawable` e usa-se o composable `Image` para exibir
 as imagens. Assets são referenciados usando o localizador de recursos
-no estilo de `R.drawable.<nome do arquivo>` sem a extensão do arquivo.
+no estilo de `R.drawable.<file name>` sem a extensão do arquivo.
 
 No **Flutter**, a localização do recurso é listada em `pubspec.yaml` como mostrado no snippet abaixo.
 

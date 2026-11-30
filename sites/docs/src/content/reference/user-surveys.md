@@ -25,8 +25,10 @@ Executamos dois tipos de pesquisas:
 Usamos as respostas que você envia via pesquisa para melhorar
 o Flutter e Dart. Armazenamos essas informações independentemente
 das informações enviadas ao Google via analytics.
-Para ver como usamos pesquisas anteriores para melhorar o Flutter e Dart,
-confira as publicações sobre pesquisas no [blog do Flutter][Flutter blog].
+Para ver um exemplo, leia
+[Como usamos pesquisas com usuários para priorizar o esforço de engenharia no Flutter][How we use user surveys to prioritize engineering effort in Flutter].
+
+[How we use user surveys to prioritize engineering effort in Flutter]: {{site.flutter-blog}}/how-we-use-user-surveys-to-prioritize-engineering-effort-in-flutter-october-2018-edition
 
 ## Como posso desativar? {:#how-can-i-disable-it}
 
@@ -34,8 +36,6 @@ Para silenciar anúncios de pesquisa, você pode fazer uma das seguintes opçõe
 
 1. Clique no botão na mensagem.
 2. Opte por não participar da análise e relatório de falhas de acordo com as etapas
-  fornecidas em
-  [Desativando relatórios de
-análise](/reference/crash-reporting#disabling-analytics-reporting).
+   fornecidas em [Desativando relatórios de análise][Disabling analytics reporting].
 
-[Flutter blog]: {{site.flutter-blog}}/search?q=survey
+[Disabling analytics reporting]: /reference/crash-reporting#disabling-analytics-reporting

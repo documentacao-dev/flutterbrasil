@@ -56,7 +56,7 @@ O Flutter cria o projeto do módulo em `/path/to/my_flutter/`.
 Se você usar o [método CocoaPods][CocoaPods method], salve o módulo
 no mesmo diretório pai do seu app iOS existente.
 
-[CocoaPods method]: /add-to-app/ios/project-setup-legacy/?tab=embed-using-cocoapods
+[CocoaPods method]: /add-to-app/ios/project-setup-legacy?tab=embed-using-cocoapods
 
 A partir do diretório do módulo Flutter, você pode executar os mesmos comandos
 `flutter` que executaria em qualquer outro projeto Flutter, como `flutter run`
@@ -198,7 +198,7 @@ Agora você pode [adicionar uma tela Flutter][add a Flutter screen] ao seu app i
 [app-size]: /resources/faq#how-big-is-the-flutter-engine
 [VS Code]: /tools/vs-code
 [News Feed App]: https://github.com/flutter/put-flutter-to-work/tree/022208184ec2623af2d113d13d90e8e1ce722365
-[Debugging your add-to-app module]: /add-to-app/debugging/
+[Debugging your add-to-app module]: /add-to-app/debugging
 [apple-silicon]: https://support.apple.com/en-us/116943
 [read-only]: https://blog.cocoapods.org/CocoaPods-Specs-Repo/
 [updated integration guide]: /add-to-app/ios/project-setup

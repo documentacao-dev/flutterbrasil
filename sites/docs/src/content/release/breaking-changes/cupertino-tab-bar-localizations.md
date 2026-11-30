@@ -8,7 +8,7 @@ ia-translate: true
 
 {% render "docs/breaking-changes.md" %}
 
-## Summary
+## Resumo {:#summary}
 
 Instâncias de `CupertinoTabBar` devem ter um
 parent `Localizations` para fornecer uma dica de
@@ -24,7 +24,7 @@ instantiate your own Localizations.
 Failed assertion: line 213 pos 7: 'localizations != null'
 ```
 
-## Context
+## Contexto {:#context}
 
 Para suportar informações de semântica localizadas,
 o `CupertinoTabBar` requer localizações.
@@ -44,13 +44,13 @@ Se seu `CupertinoTabBar` não está dentro de um `CupertinoApp`,
 você pode fornecer as localizações de
 sua escolha usando o widget `Localizations`.
 
-## Migration guide
+## Guia de migração {:#migration-guide}
 
 Se você está vendo um erro de asserção `'localizations != null'`,
 certifique-se de que informações de locale estão sendo
 fornecidas ao seu `CupertinoTabBar`.
 
-Code before migration:
+Código antes da migração:
 
 ```dart
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -80,7 +80,7 @@ class Foo extends StatelessWidget {
 }
 ```
 
-Code after migration (Providing localizations via the `CupertinoApp`):
+Código após a migração (fornecendo localizações pelo `CupertinoApp`):
 
 ```dart
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -109,8 +109,8 @@ class Foo extends StatelessWidget {
 }
 ```
 
-Code after migration (Providing localizations by using
-the `Localizations` widget):
+Código após a migração (fornecendo localizações usando
+o widget `Localizations`):
 
 ```dart
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -147,14 +147,14 @@ class Foo extends StatelessWidget {
 }
 ```
 
-## Timeline
+## Cronograma {:#timeline}
 
-Landed in version: 1.18.0-9.0.pre<br>
-In stable release: 1.20.0
+Incluído na versão: 1.18.0-9.0.pre<br>
+Na versão estável: 1.20.0
 
-## References
+## Referências {:#references}
 
-API documentation:
+Documentação da API:
 
 * [`CupertinoTabBar`][]
 * [`Localizations`][]
@@ -164,7 +164,7 @@ API documentation:
 * [Internationalizing Flutter Apps][]
 
 
-Relevant PR:
+PR relevante:
 
 * [PR 55336: Adding tabSemanticsLabel to CupertinoLocalizations][]
 * [PR 56582: Update Tab semantics in Cupertino to be the same as Material][]

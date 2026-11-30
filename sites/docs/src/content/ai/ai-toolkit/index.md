@@ -158,7 +158,7 @@ class ChatPage extends StatelessWidget {
 ```
 
 
-Para um exemplo completo, confira os exemplos [gemini.dart] e [vertex.dart][].
+Para um exemplo completo, confira os exemplos [gemini.dart][] e [vertex.dart][].
 
 [options]:
     https://firebase.google.com/docs/ai-logic/models

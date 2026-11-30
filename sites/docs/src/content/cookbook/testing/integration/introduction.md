@@ -62,10 +62,10 @@ Para usar o `patrol`, siga o [guia de configuração do Patrol][Patrol setup gui
 Os outros guias nesta seção explicam como usar testes de integração para validar
 [funcionalidade][functionality] e [performance][performance].
 
-[functionality]: /testing/integration-tests/
+[functionality]: /testing/integration-tests
 [integration_test]: {{site.repo.flutter}}/tree/main/packages/integration_test
 [Migrating from flutter_driver]: /release/breaking-changes/flutter-driver-migration
 [patrol]: {{site.pub-pkg}}/patrol
 [Patrol setup guide]: https://patrol.leancode.co/getting-started
-[performance]: /cookbook/testing/integration/profiling/
+[performance]: /cookbook/testing/integration/profiling
 [widget tests]: /testing/overview#widget-tests

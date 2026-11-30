@@ -86,6 +86,28 @@ Execute o `dart fix` mais uma vez para garantir que todas as outras migrações
 automatizadas sejam aplicadas e que os avisos do linter, como a ordenação
 dos imports, sejam resolvidos.
 
+#### Resolva imports ambíguos {:#resolve-ambiguous-imports}
+
+`dart fix` adiciona os imports dos pacotes independentes,
+mas não remove os imports existentes de
+`package:flutter_localizations/flutter_localizations.dart`.
+Como o `flutter_localizations` ainda exporta suas próprias classes depreciadas
+`GlobalMaterialLocalizations` e `GlobalCupertinoLocalizations`,
+importá-lo junto com `material_ui` ou `cupertino_ui` causa um erro
+`ambiguous_import` onde quer que você as referencie.
+
+Para corrigir o erro, remova o import de `flutter_localizations` dos
+arquivos que não precisam mais dele.
+Se um arquivo ainda usa `GlobalWidgetsLocalizations`
+(que só o `flutter_localizations` exporta),
+restrinja o import com `show`:
+
+```dart
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
+```
+
 ### Migração manual {:#manual-migration}
 
 Para migrar manualmente, siga estes passos:
@@ -144,6 +166,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
       builder: (BuildContext context, Widget? child) {
+        // ignore: deprecated_member_use
         return MaterialUiCompatibilityBridge(child: child!);
       },
       home: const HomeScreen(),
@@ -151,6 +174,15 @@ class MyApp extends StatelessWidget {
   }
 }
 ```
+
+:::note
+`MaterialUiCompatibilityBridge` e `CupertinoUiCompatibilityBridge`
+são ferramentas temporárias de migração, por isso são depreciadas por design e
+disparam avisos `deprecated_member_use`.
+Ignore o aviso com `// ignore: deprecated_member_use` enquanto
+precisar da ponte e, depois, remova-a quando as suas dependências migrarem para os
+pacotes independentes.
+:::
 
 #### Recursos e limitações da ponte {:#bridge-capabilities-and-limitations}
 
@@ -212,6 +244,82 @@ Definir `localizationsDelegates` como `GlobalMaterialLocalizations.delegates`
 inclui automaticamente também os delegates de Cupertino e de Widgets,
 simplificando a configuração de localização.
 
+#### Localizações para CupertinoApp {:#localizations-for-cupertinoapp}
+
+Se o seu app é construído com `CupertinoApp` e usa apenas widgets Cupertino,
+use `GlobalCupertinoLocalizations.delegates` de `package:cupertino_ui`,
+que inclui os delegates de Cupertino e de Widgets.
+
+Se o seu `CupertinoApp` também usa widgets Material de
+`package:material_ui`, use `GlobalMaterialLocalizations.delegates`.
+`GlobalCupertinoLocalizations.delegates` não inclui um delegate de
+`MaterialLocalizations`, e, diferente do `MaterialApp`, o
+`CupertinoApp` não adiciona um por padrão.
+Sem ele, os widgets Material falham com o erro
+"No MaterialLocalizations found".
+
+```dart
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
+
+// ...
+CupertinoApp(
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  // ...
+);
+```
+
+#### Apps que usam gen-l10n {:#apps-that-use-gen-l10n}
+
+No Flutter 3.50, o `flutter gen-l10n` ainda importa
+`package:flutter_localizations/flutter_localizations.dart` no
+`app_localizations.dart` e monta
+`AppLocalizations.localizationsDelegates` com os delegates depreciados.
+
+Em apps que usam `material_ui` ou `cupertino_ui`, isso causa dois problemas:
+
+* O `flutter analyze` reporta avisos `deprecated_member_use` no
+  arquivo gerado.
+* Os delegates depreciados não fornecem o `MaterialLocalizations` do
+  `material_ui` nem o `CupertinoLocalizations` do `cupertino_ui`.
+  O inglês continua funcionando, porque `MaterialApp` e `CupertinoApp` usam
+  delegates padrão somente em inglês, mas outros idiomas falham em tempo de
+  execução se você usar `AppLocalizations.localizationsDelegates`.
+
+Até que a [Issue 191072][Issue 191072] ([PR 194500][PR 194500]) chegue a uma
+versão estável, você pode contornar os dois problemas:
+
+1.  Em vez de `AppLocalizations.localizationsDelegates`,
+    monte a lista de delegates com `AppLocalizations.delegate` e
+    `GlobalMaterialLocalizations.delegates` (ou
+    `GlobalCupertinoLocalizations.delegates` para um app somente Cupertino):
+
+    ```dart
+    import 'package:material_ui/material_ui.dart';
+
+    import 'l10n/app_localizations.dart';
+
+    // ...
+    MaterialApp(
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      // ...
+    );
+    ```
+
+1.  Adicione um `header` ao `l10n.yaml` e execute novamente o `flutter gen-l10n`
+    para ignorar os avisos de depreciação nos arquivos gerados:
+
+    ```yaml title="l10n.yaml"
+    header: '// ignore_for_file: deprecated_member_use'
+    ```
+
+    Remova esse header quando você atualizar para uma versão do Flutter
+    que inclua a correção do `gen-l10n`.
+
 ### Orientações para autores de pacotes {:#guidance-for-package-authors}
 
 Se você mantém um pacote de código aberto ou um plugin no ecossistema Flutter,
@@ -236,10 +344,12 @@ Documentação do pacote:
 Issues relevantes:
 
 * [Issue 191448][Issue 191448]
+* [Issue 191072][Issue 191072]
 
 PRs relevantes:
 
 * [PR 192957][PR 192957]
+* [PR 194500][PR 194500]
 
 Posts do blog e anúncios relevantes:
 
@@ -253,7 +363,9 @@ Mudanças relacionadas em `package:material_ui`:
 [Added enabled to DropdownButtonFormField and made onChanged optional]: /release/breaking-changes/dropdownbuttonformfield-enabled-parameter
 [`flutter/packages`]: {{site.repo.packages}}
 [Issue 191448]: {{site.repo.flutter}}/issues/191448
+[Issue 191072]: {{site.repo.flutter}}/issues/191072
 [PR 192957]: {{site.repo.flutter}}/pull/192957
+[PR 194500]: {{site.repo.flutter}}/pull/194500
 [`package:cupertino_ui`]: {{site.pub-pkg}}/cupertino_ui
 [`package:material_ui`]: {{site.pub-pkg}}/material_ui
 [Flutter's Material and Cupertino code freeze]: {{site.main-url}}/blog/flutters-material-and-cupertino-code-freeze

@@ -101,7 +101,7 @@ Considerar a árvore de widgets do seu app se torna mais importante conforme seu
 Neste ponto, há uma "ramificação" na árvore de widgets pela primeira vez,
 e agora ela se parece com a figura a seguir:
 
-<img src='/assets/images/docs/tutorial/widget_tree_with_app_bar.png' width="320px" alt="Uma captura de tela que se assemelha ao popular jogo Wordle.">
+<img src='/assets/images/docs/tutorial/widget_tree_with_app_bar.png' width="320px" alt="Um diagrama da árvore de widgets: MainApp → MaterialApp → Scaffold, ramificando para AppBar → Align → Text e Center → Tile.">
 
 
 ### Crie um widget para o layout da página do jogo {:#create-a-widget-for-the-game-page-layout}

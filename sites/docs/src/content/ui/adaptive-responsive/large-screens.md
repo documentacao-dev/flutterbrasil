@@ -248,7 +248,7 @@ Para mais informações (e código de exemplo correspondente),
 confira [Problem: Navigation rail][Problem: Navigation rail], uma seção no
 artigo [Developing Flutter apps for Large screens][article].
 
-[article]: {{site.flutter-blog}}/developing-flutter-apps-for-large-screens-53b7b0e17f10
+[article]: {{site.flutter-blog}}/developing-flutter-apps-for-large-screens
 [`BottomNavigationBar`]: {{site.material_ui}}/BottomNavigationBar-class.html
 [`NavigationRail`]: {{site.material_ui}}/NavigationRail-class.html
-[Problem: Navigation rail]: {{site.flutter-blog}}/developing-flutter-apps-for-large-screens-53b7b0e17f10#:~:text=Problem%3A%20Navigation%20rail1
+[Problem: Navigation rail]: {{site.flutter-blog}}/developing-flutter-apps-for-large-screens#problem-navigation-rail

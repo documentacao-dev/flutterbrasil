@@ -24,7 +24,7 @@ as [notas de release do Flutter](./) foram publicadas em flutterbrasil.dev._
 * [flutter/engine#6883](https://github.com/flutter/engine/pull/6883) - FlutterViewController não carregará mais a splash screen do seu app por padrão. A implementação disso foi movida para um novo método `loadDefaultSplashScreenView`.
 * [#23755](https://github.com/flutter/flutter/pull/23755) Removida dependência direta de flutter_test em `package:test`. Flutter agora requer test versão 1.5.1 e mockito versão 4.0.0.
 
-  ### Breaking change:
+  ### Mudança incompatível:
   Isso requer adicionar uma dependência explícita ao seu pubspec.yaml:
   ```yaml
   dev_dependencies:
@@ -153,7 +153,7 @@ as [notas de release do Flutter](./) foram publicadas em flutterbrasil.dev._
 ### v0.4.0
 * [#17021](https://github.com/flutter/flutter/pull/17021) adicionou scrolling a11y implícito para iOS. Para isso, viewports definem uma extensão de cache antes da borda inicial assim como após a borda final e slivers devem fornecer informações de semântica se eles caem na extensão do cache.
 
-  ### Breaking change
+  ### Mudança incompatível
   Com esta mudança, filhos de um viewport que atualmente não estão visíveis no viewport agora são considerados off-stage. Para encontrá-los em um teste, especifique `skipOffstage: false` no Finder.
 
 ### v0.3.6
@@ -164,7 +164,7 @@ as [notas de release do Flutter](./) foram publicadas em flutterbrasil.dev._
   await expectLater(find.byType(MyWidget), matchesGoldenFile('foo.png'));
   ```
 
-  ### Breaking change
+  ### Mudança incompatível
 
   Uma das consequências desta mudança é que todos os testes executados através de `flutter test` agora dependem explicitamente de `package:flutter_test`. Usuários de `flutter test` precisarão atualizar seu arquivo `pubspec.yaml` para incluir o seguinte se ele ainda não existir:
 
@@ -193,7 +193,7 @@ as [notas de release do Flutter](./) foram publicadas em flutterbrasil.dev._
 ## Mudanças em v0.3.1 (desde v0.2.8) - beta 2 update {:#changes-in-v0-3-1-since-v0-2-8-beta-2-update}
 
 Estamos cientes de um problema potencial com validação de certificado na implementação de `HttpClient`.
-Para acompanhar nossa investigação, veja [Dart issue 32936]({{site.repo.dart-sdk}}/issues/32936).
+Para acompanhar nossa investigação, veja [Dart issue 32936](https://github.com/dart-lang/sdk/issues/32936).
 
 ### v0.3.1
 

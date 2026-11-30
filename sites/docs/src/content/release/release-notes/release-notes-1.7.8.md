@@ -157,7 +157,7 @@ Este lançamento inclui uma série de melhorias para componentes Material existe
 O trabalho na funcionalidade web continua com a mesclagem do código do repositório flutter_web
 no repositório principal do flutter, fornecendo uma experiência de desenvolvedor mais simples para esta
 tecnologia de pré-lançamento. Já
-[compilamos muitos dos exemplos Flutter existentes para web]({{site.repo.samples}}/).
+[compilamos muitos dos exemplos Flutter existentes para web](https://github.com/flutter/samples/).
 Aproveite!
 
 

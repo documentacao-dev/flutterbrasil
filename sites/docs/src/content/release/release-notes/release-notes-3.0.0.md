@@ -31,15 +31,15 @@ não são necessários.
 Se isso acontecer,
 pode haver várias causas com diferentes soluções:
 
-### Dependencies
+### Dependências {:#dependencies}
 
-Se suas dependencies usam bindings,
+Se suas dependências usam bindings,
 elas podem precisar de atualização para silenciar os avisos.
 Seus builds não devem ser afetados exceto pelos
 avisos verbosos.
 Você pode ignorar os avisos por enquanto
 (talvez entre em contato com os
-desenvolvedores da sua dependency para convencê-los a atualizar).
+desenvolvedores da sua dependência para convencê-los a atualizar).
 
 ### Seu código {:#your-code}
 
@@ -85,11 +85,11 @@ SchedulerBinding.instance.addPostFrameCallback(...);
 
 ### Problemas do framework {:#framework-issues}
 
-Se as mensagens de erro não apontam para uma de suas dependencies,
+Se as mensagens de erro não apontam para uma de suas dependências,
 e `dart fix --apply` não corrige o problema,
 ou se os avisos são fatais
 (por exemplo, sua aplicação se recusa a executar), por favor
-[relate um bug]({{site.repo.flutter}}/issues/new/choose).
+[relate um bug](https://github.com/flutter/flutter/issues/new/choose).
 
 ## O que mudou {:#whats-changed}
 

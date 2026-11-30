@@ -26,7 +26,7 @@
       confidence: conditional
       confidence-description: |
         Existem muitas opções para lidar com gerenciamento de estado, e no final a decisão se resume a preferência pessoal.
-        Leia sobre [nossa recomendação de ChangeNotifier](/get-started/fwe/state-management) ou [outras opções populares](https://docs.flutter.dev/data-and-backend/state-mgmt/options).
+        Leia sobre [nossa recomendação de ChangeNotifier](/learn/pathway) ou [outras opções populares](https://docs.flutter.dev/data-and-backend/state-mgmt/options).
 
     - recommendation: Não coloque lógica em widgets.
       description: |

@@ -10,7 +10,7 @@ showToc: false
 A versão 2.48.0 do Dart e Flutter DevTools
 inclui as seguintes mudanças, entre outras melhorias gerais.
 Para saber mais sobre o DevTools, confira a
-[visão geral do DevTools](/tools/devtools/overview).
+[visão geral do DevTools](/tools/devtools).
 
 ## Atualizações do Network profiler {:#network-profiler-updates}
 

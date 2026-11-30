@@ -289,7 +289,13 @@ você pode criar um criando uma subclasse de `FlutterSceneDelegate`:
     import Flutter
     import UIKit
 
-    class SceneDelegate: FlutterSceneDelegate {}
+    class SceneDelegate: FlutterSceneDelegate {
+      override func sceneDidBecomeActive(_ scene: UIScene) {
+        super.sceneDidBecomeActive(scene)
+
+        // Custom logic here.
+      }
+    }
     ```
 
     </Tab>
@@ -312,11 +318,24 @@ você pode criar um criando uma subclasse de `FlutterSceneDelegate`:
 
     @implementation SceneDelegate
 
+    - (void)sceneDidBecomeActive:(UIScene *)scene {
+      [super sceneDidBecomeActive:scene];
+
+      // Custom logic here.
+    }
+
     @end
     ```
 
     </Tab>
     </Tabs>
+
+    :::important
+    Ao sobrescrever um método de `UISceneDelegate` que o
+    `FlutterSceneDelegate` implementa (como `sceneDidBecomeActive`),
+    sempre chame `super` para que `FlutterSceneDelegate` continue
+    repassando os callbacks de scene para o Flutter e para os plugins.
+    :::
 
  1. No seu arquivo `Info.plist`,
     altere o valor de **Delegate Class Name** (`UISceneDelegateClassName`)

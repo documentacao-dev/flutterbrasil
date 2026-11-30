@@ -26,7 +26,7 @@ para mais contexto sobre a política de obsolescência do Flutter.
 [Deprecation Policy]: {{site.repo.flutter}}/blob/main/docs/contributing/Tree-hygiene.md#deprecations
 [quick reference sheet]: /go/deprecations-removed-after-1-22
 [design document]: /go/deprecation-lifetime
-[article]: {{site.flutter-blog}}/deprecation-lifetime-in-flutter-e4d76ee738ad
+[article]: {{site.flutter-blog}}/deprecation-lifetime-in-flutter
 
 ## Mudanças {:#changes}
 

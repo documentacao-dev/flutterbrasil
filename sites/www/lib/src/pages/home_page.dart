@@ -642,12 +642,12 @@ class HomePage extends StatelessComponent {
             src: context.asset(item.image, width: 635),
             width: 635,
             height: 357,
+            loading: MediaLoading.lazy,
           ),
           h4([.text(item.title)]),
-          a(
-            href: item.url,
-            attributes: const {'target': '_blank'},
-            const [
+          const span(
+            classes: 'read-more',
+            [
               .text('Read more'),
               RawText('&nbsp;'),
               Icon.linkArrow(),

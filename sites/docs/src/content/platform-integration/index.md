@@ -36,7 +36,7 @@ considere também construir sua UI com [adaptive and responsive design][] em men
 [Native interop]: /interop
 [write platform-specific code]: /platform-integration/platform-channels
 [create your own plugin]: /packages-and-plugins/developing-packages
-[adaptive and responsive design]: /ui/adaptive-responsive/
+[adaptive and responsive design]: /ui/adaptive-responsive
 
 ## Configure o desenvolvimento de plataforma {:#setup}
 

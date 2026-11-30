@@ -254,7 +254,7 @@ Para casos em que você precisa de um componente nativo da plataforma
 Flutter suporta incorporar [platform views][] diretamente na árvore de widgets.
 
 [catalog of Flutter's widgets]: /ui/widgets
-[platform views]: /platform-integration/platform-views
+[platform views]: /platform-integration/android/platform-views
 
 ### O que acontece quando meu SO mobile atualiza e introduz novos widgets? {:#what-happens-when-my-mobile-os-updates-and-introduces-new-widgets}
 

@@ -347,7 +347,7 @@ Flutter.
 - [isolate_agents][isolate_agents] é um package que abstrai Ports e torna mais fácil criar isolates de longa duração.
 - Leia mais sobre o anúncio da API `BackgroundIsolateBinaryMessenger` [announcement][announcement].
 
-[announcement]: {{site.flutter-blog}}/introducing-background-isolate-channels-7a299609cad8
+[announcement]: {{site.flutter-blog}}/introducing-background-isolate-channels
 [Actor model]: https://en.wikipedia.org/wiki/Actor_model
 [isolate_agents]: https://medium.com/@gaaclarke/isolate-agents-easy-isolates-for-flutter-6d75bf69a2e7
 [marshaling data]: https://en.wikipedia.org/wiki/Marshalling_(computer_science)

@@ -59,9 +59,9 @@ Em contraste, widgets Flutter configuram suas propriedades diretamente
 por meio de parâmetros do construtor.
 
 ```dart
-Padding(                         // <-- Este é um Widget
-  padding: EdgeInsets.all(10.0), // <-- um parâmetro do Padding
-  child: Text("Hello, World!"),  // <-- Este também é um Widget
+Padding(                         // <-- This is a Widget
+  padding: EdgeInsets.all(10.0), // <-- a parameter to Padding
+  child: Text("Hello, World!"),  // <-- This is also a Widget
 );
 ```
 
@@ -229,7 +229,7 @@ use a classe `FilledButton`:
 ```dart
 FilledButton(
   onPressed: () {
-    // Este closure é chamado quando seu botão é tocado.
+    // This closure is called when your button is tapped.
   },
   const Text('Do something'),
 ),
@@ -282,10 +282,11 @@ Column(
 `Row` e `Column` requerem uma `List<Widget>` no parâmetro `children`.
 A propriedade `mainAxisAlignment` diz ao Flutter como posicionar os filhos
 com espaço extra. `MainAxisAlignment.center` posiciona os filhos no
-centro do eixo principal. Para `Row`, o eixo principal é o horizontal
-axis, inversamente para `Column`, o eixo principal é o eixo vertical.
+centro do eixo principal. Para `Row`, o eixo principal é o eixo
+horizontal, inversamente para `Column`, o eixo principal é o eixo
+vertical.
 
-::: note
+:::note
 Enquanto `Row` e `Column` do Flutter têm `MainAxisAlignment`
 e `CrossAxisAlignment` para controlar como os itens são posicionados, as propriedades que
 controlam o posicionamento no Jetpack Compose são uma propriedade vertical e horizontal
@@ -505,7 +506,7 @@ Para criar views relativas no **Flutter**, você pode usar uma das duas opções
 - Usar o [`MediaQuery.of()`][`MediaQuery.of()`] em suas funções build
   para obter o tamanho e a orientação do seu aplicativo atual.
 
-Para saber mais, confira [Criando aplicativos responsivos e adaptativos][Creating responsive apps].
+Para saber mais, confira [Criando aplicativos responsivos e adaptativos][Creating responsive and adaptive apps].
 
 ### Gerenciando estado {:#managing-state}
 
@@ -748,13 +749,13 @@ Os seguintes são aproximadamente código Compose e Flutter equivalente para usa
 conforme listado acima.
 
 ```kotlin
-// Arquivos de fonte empacotados com app
+// Font files bundled with app
 val firaSansFamily = FontFamily(
    Font(R.font.firasans_regular, FontWeight.Normal),
    // ...
 )
 
-// Uso
+// Usage
 Text(text = "Compose", fontFamily = firaSansFamily, fontWeight = FontWeight.Normal)
 ```
 
@@ -777,7 +778,7 @@ Após instanciar um provedor que referencia as strings especiais para o serviço
 você usaria a mesma declaração `FontFamily`.
 
 ```kotlin
-// Arquivos de fonte empacotados com app
+// Font files bundled with app
 val provider = GoogleFont.Provider(
     providerAuthority = "com.google.android.gms.fonts",
     providerPackage = "com.google.android.gms",
@@ -791,7 +792,7 @@ val firaSansFamily = FontFamily(
     )
 )
 
-// Uso
+// Usage
 Text(text = "Compose", fontFamily = firaSansFamily, fontWeight = FontWeight.Light)
 ```
 
@@ -804,7 +805,7 @@ import 'package:google_fonts/google_fonts.dart';
 Text(
   'Flutter',
   style: GoogleFonts.firaSans(),
-  // ou
+  // or
   //style: GoogleFonts.getFont('FiraSans')
 ),
 ```
@@ -814,7 +815,7 @@ Text(
 No **Compose**, tipicamente arquivos de imagem vão para o diretório drawable
 em resources `/res/drawable` e usa-se o composable `Image` para exibir
 as imagens. Assets são referenciados usando o localizador de recursos
-no estilo de `R.drawable.<nome do arquivo>` sem a extensão do arquivo.
+no estilo de `R.drawable.<file name>` sem a extensão do arquivo.
 
 No **Flutter**, a localização do recurso é listada em `pubspec.yaml` como mostrado no snippet abaixo.
 
@@ -832,7 +833,7 @@ Para revisar um exemplo completo, confira a documentação do [`Image`][`Image`]
 [Flutter for Android developers]: /flutter-for/android-devs
 [Add Flutter to existing app]: /add-to-app
 [Material]: {{site.material}}/develop/flutter/
-[Platform adaptations]: /platform-integration/platform-adaptations
+[Platform adaptations]: /ui/adaptive-responsive/platform-adaptations
 [widget catalog]: /ui/widgets/layout
 [Understanding constraints]: /ui/layout/constraints
 [`WidgetApp`]: {{site.api}}/flutter/widgets/WidgetsApp-class.html
@@ -853,7 +854,7 @@ Para revisar um exemplo completo, confira a documentação do [`Image`][`Image`]
 [Wonderous]: https://flutter.gskinner.com/wonderous/?utm_source=flutterdocs&utm_medium=docs
 [video_player]: {{site.pub-pkg}}/video_player
 [video_player example]: {{site.pub-pkg}}/video_player/example
-[Creating responsive apps]: /ui/adaptive-responsive
+[Creating responsive and adaptive apps]: /ui/adaptive-responsive
 [`MediaQuery.of()`]: {{site.api}}/flutter/widgets/MediaQuery-class.html
 [`CustomPaint`]: {{site.api}}/flutter/widgets/CustomPaint-class.html
 [`CustomPainter`]: {{site.api}}/flutter/rendering/CustomPainter-class.html

@@ -138,7 +138,7 @@ O lançamento contém um novo Dart SDK que fornece suporte para uma nova sintaxe
 
 [#37](https://github.com/dart-lang/language/issues/37) Set Literal
 
-[#33274]({{site.repo.dart-sdk}}/issues/33274) Add support for "naked" instructions: global object pool, pc-relative static calls, faster indirect calls, potential code sharing
+[#33274](https://github.com/dart-lang/sdk/issues/33274) Add support for "naked" instructions: global object pool, pc-relative static calls, faster indirect calls, potential code sharing
 
 
 ## Tool

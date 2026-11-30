@@ -172,20 +172,20 @@ Caso contrário, crie um usando um dos seguintes métodos:
    não o envie para controle de código público!**
 
    :::note
-   * O comando `keytool` pode não estar em seu path&mdash;ele faz
-     parte do Java, que é instalado como parte do Android Studio.
-     Para o caminho concreto, execute `flutter doctor -v` e
-     localize o caminho impresso após 'Java binary at:'.
-     Em seguida, use esse caminho totalmente qualificado
-     substituindo `java` (no final) por `keytool`.
-     Se seu caminho incluir nomes separados por espaços, como `Program Files`,
-     use notação apropriada da plataforma para os nomes.
-     Por exemplo, no macOS e Linux use `Program\ Files`, e
-     no Windows use `"Program Files"`.
+    * O comando `keytool` pode não estar em seu path&mdash;ele faz
+      parte do Java, que é instalado como parte do Android Studio.
+      Para o caminho concreto, execute `flutter doctor -v` e
+      localize o caminho impresso após 'Java binary at:'.
+      Em seguida, use esse caminho totalmente qualificado
+      substituindo `java` (no final) por `keytool`.
+      Se seu caminho incluir nomes separados por espaços, como `Program Files`,
+      use notação apropriada da plataforma para os nomes.
+      Por exemplo, no macOS e Linux use `Program\ Files`, e
+      no Windows use `"Program Files"`.
 
-   * A tag `-storetype JKS` só é necessária para Java 9
-     ou mais recente. A partir da versão Java 9,
-     o tipo de keystore padrão é PKS12.
+    * A flag `-storetype JKS` especifica o formato de keystore `JKS`, em vez
+      do formato padrão `PKCS12`, usado desde o Java 9 (como o JDK 17 e o
+      JDK 21).
    :::
 
 [as-key-steps]: {{site.android-dev}}/studio/publish/app-signing#generate-key
@@ -394,57 +394,15 @@ Para detalhes, visite [Shrink, obfuscate, and optimize your app][].
 
 ## Habilitar suporte a multidex {:#enable-multidex-support}
 
-Ao escrever apps grandes ou usar plugins grandes,
-você pode encontrar o limite dex do Android de 64k métodos
-ao ter como alvo uma API mínima de 20 ou inferior.
-Isso também pode ser encontrado ao executar versões debug do seu app
-usando `flutter run` que não tem redução habilitada.
+O suporte a multidex já vem embutido no Android API 21 e versões posteriores.
+Como as [plataformas suportadas para deployment][supported-platforms]
+exigem Android API 24 ou posterior, apps Flutter não precisam de configuração
+manual de multidex.
 
-A ferramenta Flutter suporta habilitar multidex facilmente.
-A maneira mais simples é optar pelo suporte multidex quando solicitado.
-A ferramenta detecta erros de build multidex e
-pergunta antes de fazer alterações no seu projeto Android.
-Optar permite que o Flutter dependa automaticamente de
-`androidx.multidex:multidex` e use um
-`FlutterMultiDexApplication` gerado como aplicação do projeto.
-
-Quando você tenta compilar e executar seu app com as opções **Run** e **Debug**
-em sua IDE, seu build pode falhar com a seguinte mensagem:
-
-<img src='/assets/images/docs/deployment/android/ide-build-failure-multidex.png'
-  width="100%" alt='Falha de build porque o suporte a Multidex é necessário'>
-
-Para habilitar multidex da linha de comando,
-execute `flutter run --debug` e selecione um dispositivo com Android:
-
-<img src='/assets/images/docs/deployment/android/cli-select-device.png'
-  width="100%" alt='Selecionando um dispositivo Android com a CLI do flutter.'>
-
-Quando solicitado, digite `y`.
-A ferramenta Flutter habilita o suporte multidex e tenta novamente o build:
-
-<img src='/assets/images/docs/deployment/android/cli-multidex-added-build.png'
-  width="100%" alt='A saída de um build bem-sucedido após adicionar multidex.'>
-
-:::version-note
-O suporte multidex é incluído nativamente ao ter como alvo
-Android SDK 21 ou posterior.
-:::
-
-Você também pode optar por suportar multidex manualmente seguindo os guias do Android
-e modificando a configuração do diretório Android do seu projeto.
-Um [arquivo multidex keep][multidex-keep] deve ser especificado para incluir:
-
-```plaintext
-io/flutter/embedding/engine/loader/FlutterLoader.class
-io/flutter/util/PathUtils.class
-```
-
-Além disso, inclua quaisquer outras classes usadas na inicialização do app.
-Para saber como adicionar suporte multidex manualmente,
+Para saber como o Android trata multidex em níveis de API mais antigos,
 consulte a [documentação oficial do Android][multidex-docs].
 
-[multidex-keep]: {{site.android-dev}}/studio/build/multidex#keep
+[supported-platforms]: /reference/supported-platforms
 [multidex-docs]: {{site.android-dev}}/studio/build/multidex
 
 ## Revisar o manifest do app {:#review-the-app-manifest}
@@ -718,8 +676,8 @@ No Android, `build-name` é usado como `versionName` enquanto
 consulte [Version your app][] na documentação do Android.
 
 Quando você recompila o app para Android, quaisquer atualizações no
-número de versão do arquivo pubspec irão
-atualizar o `versionName` e `versionCode` no arquivo `local.properties`.
+número de versão do arquivo pubspec atualizam o `versionName` e o
+`versionCode` no arquivo `local.properties`.
 
 [Version your app]: {{site.android-dev}}/studio/publish/versioning
 
@@ -785,7 +743,7 @@ Os arquivos resultantes de app bundle ou APK estão localizados em
 Você pode usar a ferramenta [`apkanalyzer`][] e listar os arquivos:
 
 ```sh
-apkanalyzer files list --files-only <SOME-APK> files list --files-only <SOME-APK>
+apkanalyzer files list --files-only <SOME-APK>
 ```
 
 Em seguida, procure um arquivo em `/lib/<ARCH>/libflutter.so`.
@@ -810,8 +768,7 @@ e cuidam da localização da biblioteca entre as arquiteturas.
 #### Avaliação secundária: {:#secondary-evaluation}
 
 Execute `apkanalyzer manifest print <SOME-APK>` e procure uma tag `<meta-data>`
-com `android:name="flutterEmbedding"`.
-O valor pode ser `1` ou `2`.
+com `android:name="flutterEmbedding"` e `android:value="2"`.
 
 Este comando,
 `apkanalyzer manifest print some-flutter-app.apk | grep flutterEmbedding -C 2`,
@@ -824,15 +781,15 @@ retorna a seguinte saída:
 
 **Por que isso funciona**
 
-O Flutter já teve dois embedders diferentes,
-e essa flag era lida para determinar qual embedder era usado.
-O [Flutter 3.22][] removeu a possibilidade de compilar apps com o embedder v1.
-Este mecanismo não é recomendado, porque não está claro por quanto tempo o valor
-`flutterEmbedding` continuará incluído em todos os apps Flutter.
+O embedder Android v2 do Flutter define `flutterEmbedding` como `2`.
+([Flutter 3.22][] removeu o suporte a compilar apps com o embedder v1
+legado, que antes usava `1`.)
+Este mecanismo não é recomendado, porque não está claro por quanto tempo o
+valor `flutterEmbedding` continuará incluído em todos os apps Flutter.
 Além disso, isso não funciona para todas as bibliotecas escritas em Flutter
 que são importadas em apps Android como dependências AAR.
 
-[Flutter 3.22]: {{site.flutter-blog}}/whats-new-in-flutter-3-22-fbde6c164fe3
+[Flutter 3.22]: {{site.flutter-blog}}/whats-new-in-flutter-3-22
 
 #### Avaliação não técnica {:#non-technical-evaluation}
 

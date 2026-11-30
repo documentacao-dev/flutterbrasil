@@ -7,7 +7,7 @@ ia-translate: true
 
 {% render "docs/breaking-changes.md" %}
 
-## Summary
+## Resumo {:#summary}
 
 A biblioteca Material foi atualizada para corresponder à especificação de Design Material 3.
 As mudanças incluem novos componentes e temas de componentes, visuais de componentes atualizados,
@@ -15,7 +15,7 @@ e muito mais. Muitas dessas atualizações são perfeitas. Você verá a nova ve
 de um widget afetado ao recompilar seu app contra a versão 3.16 (ou posterior).
 Mas algum trabalho manual também é necessário para completar a migração.
 
-## Migration guide
+## Guia de migração {:#migration-guide}
 
 Antes da versão 3.16, você podia optar pelas mudanças do Material 3
 definindo a flag `useMaterial3` como true. A partir da versão 3.16 do Flutter
@@ -26,7 +26,7 @@ A propósito, você _pode_ reverter para o comportamento Material 2 no seu app d
 flag `useMaterial3` _e_ a implementação Material 2 eventualmente serão
 removidas como parte da política de descontinuação do Flutter.
 
-### Colors
+### Cores {:#colors}
 
 Os valores padrão para `ThemeData.colorScheme` são atualizados para corresponder
 à especificação de Design Material 3.
@@ -40,7 +40,7 @@ Ao atualizar para a versão 3.16, sua UI pode parecer um pouco estranha
 sem o `ColorScheme` correto. Para corrigir isso, migre para o
 `ColorScheme` gerado a partir do construtor `ColorScheme.fromSeed`.
 
-Code before migration:
+Código antes da migração:
 
 ```dart
 theme: ThemeData(
@@ -48,7 +48,7 @@ theme: ThemeData(
 ),
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```dart
 theme: ThemeData(
@@ -70,10 +70,10 @@ Para retornar a UI do seu app ao comportamento anterior (o que não recomendamos
 
 * Defina `Colors.grey[50]!` para `ColorScheme.background`
   (quando o tema for `Brightness.light`).
-* Defina  `Colors.grey[850]!` para `ColorScheme.background`
+* Defina `Colors.grey[850]!` para `ColorScheme.background`
   (quando o tema for `Brightness.dark`).
 
-Code before migration:
+Código antes da migração:
 
 ```dart
 theme: ThemeData(
@@ -81,7 +81,7 @@ theme: ThemeData(
 ),
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```dart
 theme: ThemeData(
@@ -110,7 +110,7 @@ para `ColorScheme.surfaceTint` no tema. Para diferenciar a sombra de um widget
 do conteúdo (quando não tiver sombra), defina a cor `ColorScheme.shadow` para a
 propriedade `shadowColor` no tema do widget sem uma cor de sombra padrão.
 
-Code before migration:
+Código antes da migração:
 
 ```dart
 theme: ThemeData(
@@ -118,7 +118,7 @@ theme: ThemeData(
 ),
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```dart
 theme: ThemeData(
@@ -138,7 +138,7 @@ se estilizava com `ColorScheme.primary` para o fundo e
 `ColorScheme.onPrimary` para o foreground. Para alcançar os mesmos visuais, mude
 para o novo widget `FilledButton` sem as mudanças de elevação ou sombra.
 
-Code before migration:
+Código antes da migração:
 
 ```dart
 ElevatedButton(
@@ -147,7 +147,7 @@ ElevatedButton(
 ),
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```dart
 ElevatedButton(
@@ -160,7 +160,7 @@ ElevatedButton(
 ),
 ```
 
-### Typography
+### Tipografia {:#typography}
 
 Os valores padrão para `ThemeData.textTheme` são atualizados para corresponder aos
 padrões Material 3. As mudanças incluem tamanho de fonte atualizado, peso de fonte, espaçamento
@@ -172,10 +172,10 @@ quebrava o texto em duas linhas. No entanto, a versão 3.16 quebra o texto em
 três linhas. Se você deve alcançar o comportamento anterior, ajuste o estilo do texto
 e, se necessário, o espaçamento de letras.
 
-Code before migration:
+Código antes da migração:
 
 ```dart
- ConstrainedBox(
+ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 200),
     child: Text(
       'This is a very long text that should wrap to multiple lines.',
@@ -184,10 +184,10 @@ Code before migration:
 ),
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```dart
- ConstrainedBox(
+ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 200),
     child: Text(
       'This is a very long text that should wrap to multiple lines.',
@@ -200,7 +200,7 @@ Code after migration:
 
 [`TextTheme`]: {{site.material_ui}}/TextTheme-class.html
 
-### Components
+### Componentes {:#components}
 
 Alguns componentes não puderam meramente ser atualizados para corresponder à especificação de Design Material 3
 mas precisaram de uma implementação completamente nova. Tais componentes requerem migração manual
@@ -210,7 +210,7 @@ Substitua o widget [`BottomNavigationBar`][] estilo Material 2 pelo novo
 widget [`NavigationBar`][]. É um pouco mais alto, contém
 indicadores de navegação em forma de pílula e usa novos mapeamentos de cores.
 
-Code before migration:
+Código antes da migração:
 
 ```dart
 BottomNavigationBar(
@@ -231,7 +231,7 @@ BottomNavigationBar(
 ),
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```dart
 NavigationBar(
@@ -258,7 +258,7 @@ Confira o exemplo completo sobre
 Substitua o widget [`Drawer`][] por [`NavigationDrawer`][], que fornece
 indicadores de navegação em forma de pílula, cantos arredondados e novos mapeamentos de cores.
 
-Code before migration:
+Código antes da migração:
 
 ```dart
 Drawer(
@@ -290,7 +290,7 @@ Drawer(
 ),
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```dart
 NavigationDrawer(
@@ -384,7 +384,7 @@ AppBar(
 usa cantos totalmente arredondados, difere em altura e
 tamanho de layout, e usa um `Set` Dart para determinar itens selecionados.
 
-Code before migration:
+Código antes da migração:
 
 ```dart
 enum Weather { cloudy, rainy, sunny }
@@ -400,7 +400,7 @@ ToggleButtons(
 ),
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```dart
 enum Weather { cloudy, rainy, sunny }
@@ -432,7 +432,7 @@ Confira o exemplo completo sobre
 [migrating from `Drawer` to `NavigationDrawer`]: {{site.material_ui}}/Drawer-class.html#material.Drawer.2
 [migrating from `ToggleButtons` to `SegmentedButton`]: {{site.material_ui}}/ToggleButtons-class.html#material.ToggleButtons.1
 
-#### New components
+#### Novos componentes {:#new-components}
 
  * "Menu bars and cascading menus" fornecem um sistema de menu estilo desktop que é
     totalmente navegável com o mouse ou teclado. Os menus são ancorados por
@@ -486,25 +486,25 @@ Confira o exemplo completo sobre
 [`ActionChip.elevated`]: {{site.material_ui}}/ActionChip/ActionChip.elevated.html
 [`Dialog.fullscreen`]: {{site.material_ui}}/Dialog/Dialog.fullscreen.html
 
-## Timeline
+## Cronograma {:#timeline}
 
-In stable release: 3.16
+Na versão estável: 3.16
 
-## References
+## Referências {:#references}
 
-Documentation:
+Documentação:
 
 * [Material Design for Flutter][]
 
-API documentation:
+Documentação da API:
 
 * [`ThemeData.useMaterial3`][]
 
-Relevant issues:
+Issues relevantes:
 
 * [Material 3 umbrella issue][]
 
-Relevant PRs:
+PRs relevantes:
 
 * [Change the default for `ThemeData.useMaterial3` to true][]
 * [Updated `ThemeData.useMaterial3` API doc, default is true][]

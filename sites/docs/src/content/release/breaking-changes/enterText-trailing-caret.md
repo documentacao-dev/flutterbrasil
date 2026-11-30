@@ -8,12 +8,12 @@ ia-translate: true
 
 {% render "docs/breaking-changes.md" %}
 
-## Summary
+## Resumo {:#summary}
 
 Os métodos `WidgetTester.enterText` e `TestTextInput.enterText`
 agora movem o cursor para o final do texto de entrada.
 
-## Context
+## Contexto {:#context}
 
 O cursor indica o ponto de inserção dentro do texto atual em um
 campo de entrada ativo. Normalmente, quando um novo caractere é inserido, o
@@ -29,14 +29,14 @@ definiam a seleção para um intervalo inválido (-1, -1), indicando que não h�
 seleção ou cursor. Isso contradiz o comportamento típico de um
 campo de entrada.
 
-## Description of change
+## Descrição da mudança {:#description-of-change}
 
 Além de substituir o texto pelo texto fornecido,
 `WidgetTester.enterText` e `TestTextInput.enterText` agora definem a
 seleção como `TextSelection.collapsed(offset: text.length)`, em vez de
 `TextSelection.collapsed(offset: -1)`.
 
-## Migration guide
+## Guia de migração {:#migration-guide}
 
 Deve ser muito incomum que testes tenham que depender do
 comportamento anterior de `enterText`, já que geralmente a seleção
@@ -96,12 +96,12 @@ await tester.updateEditingValue(TextEditingValue(
 await tester.idle();
 ```
 
-## Timeline
+## Cronograma {:#timeline}
 
 Adicionado na versão: 2.1.0-13.0.pre<br>
 Na versão estável: 2.5
 
-## References
+## Referências {:#references}
 
 Documentação da API:
 

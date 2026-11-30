@@ -8,13 +8,13 @@ ia-translate: true
 
 {% render "docs/breaking-changes.md" %}
 
-## Summary
+## Resumo {:#summary}
 
 Em preparação para adotar o recurso [Android 14 nonlinear font scaling][],
 todas as ocorrências de `textScaleFactor` no framework Flutter foram
 descontinuadas e substituídas por `TextScaler`.
 
-## Context
+## Contexto {:#context}
 
 Muitas plataformas permitem que os usuários escalem conteúdos textuais para cima ou para baixo globalmente nas preferências do sistema. No passado, a estratégia de escala era capturada como um único valor `double` chamado `textScaleFactor`, já que a escala de texto era proporcional:
 `scaledFontSize = textScaleFactor x unScaledFontSize`. Por exemplo, quando
@@ -24,7 +24,7 @@ Com a introdução do [Android 14 nonlinear font scaling][], textos maiores são
 O pull request [Replaces `textScaleFactor` with `TextScaler`][] introduziu uma
 nova classe `TextScaler` para substituir `textScaleFactor` em preparação para este novo recurso. A escala de texto não linear é introduzida em um pull request diferente.
 
-## Description of change
+## Descrição da mudança {:#description-of-change}
 
 Introduzindo uma nova interface `TextScaler`, que
 representa uma estratégia de escala de texto.
@@ -45,9 +45,9 @@ A nova classe substituiu
 `double textScaleFactor` (`double textScaleFactor` -> `TextScaler textScaler`),
 nas seguintes APIs:
 
-### Painting library
+### Biblioteca de pintura {:#painting-library}
 
-| Affected APIs                                                                     | Error Message                                          |
+| APIs afetadas                                                                     | Error Message                                          |
 |-----------------------------------------------------------------------------------|--------------------------------------------------------|
 | `InlineSpan.build({ double textScaleFactor = 1.0 })` argument                     | The named parameter 'textScaleFactor' isn't defined.   |
 | `TextStyle.getParagraphStyle({ double TextScaleFactor = 1.0 })` argument          | The named parameter 'textScaleFactor' isn't defined.   |
@@ -57,18 +57,18 @@ nas seguintes APIs:
 | `TextPainter.computeWidth({ double TextScaleFactor = 1.0 })` argument             | 'textScaleFactor' is deprecated and shouldn't be used. |
 | `TextPainter.computeMaxIntrinsicWidth({ double TextScaleFactor = 1.0 })` argument | 'textScaleFactor' is deprecated and shouldn't be used. |
 
-### Rendering library
+### Biblioteca de renderização {:#rendering-library}
 
-| Affected APIs                                                            | Error Message                                          |
+| APIs afetadas                                                            | Error Message                                          |
 |--------------------------------------------------------------------------|--------------------------------------------------------|
 | `RenderEditable({ double TextScaleFactor = 1.0 })` constructor argument  | 'textScaleFactor' is deprecated and shouldn't be used. |
 | `RenderEditable.textScaleFactor` getter and setter                       | 'textScaleFactor' is deprecated and shouldn't be used. |
 | `RenderParagraph({ double TextScaleFactor = 1.0 })` constructor argument | 'textScaleFactor' is deprecated and shouldn't be used. |
 | `RenderParagraph.textScaleFactor` getter and setter                      | 'textScaleFactor' is deprecated and shouldn't be used. |
 
-### Widgets library
+### Biblioteca de widgets {:#widgets-library}
 
-| Affected APIs                                                           | Error Message                                                 |
+| APIs afetadas                                                           | Error Message                                                 |
 |-------------------------------------------------------------------------|---------------------------------------------------------------|
 | `MediaQueryData({ double TextScaleFactor = 1.0 })` constructor argument | 'textScaleFactor' is deprecated and shouldn't be used.        |
 | `MediaQueryData.textScaleFactor` getter                                 | 'textScaleFactor' is deprecated and shouldn't be used.        |
@@ -83,15 +83,15 @@ nas seguintes APIs:
 | `EditableText({ double? TextScaleFactor = 1.0 })` constructor argument  | 'textScaleFactor' is deprecated and shouldn't be used.        |
 | `EditableText.textScaleFactor` getter                                   | 'textScaleFactor' is deprecated and shouldn't be used.        |
 
-### Material library
+### Biblioteca Material {:#material-library}
 
-| Affected APIs                                                                 | Error Message                                          |
+| APIs afetadas                                                                 | Error Message                                          |
 |-------------------------------------------------------------------------------|--------------------------------------------------------|
 | `SelectableText({ double? TextScaleFactor = 1.0 })` constructor argument      | 'textScaleFactor' is deprecated and shouldn't be used. |
 | `SelectableText.rich({ double? TextScaleFactor = 1.0 })` constructor argument | 'textScaleFactor' is deprecated and shouldn't be used. |
 | `SelectableText.textScaleFactor` getter                                       | 'textScaleFactor' is deprecated and shouldn't be used. |
 
-## Migration guide
+## Guia de migração {:#migration-guide}
 
 Os widgets fornecidos pelo framework Flutter já foram migrados.
 A migração é necessária apenas se você estiver usando algum dos
@@ -99,7 +99,7 @@ símbolos descontinuados listados nas tabelas anteriores.
 
 ### Migrando suas APIs que expõem `textScaleFactor` {:#migrating-your-apis-that-expose-textscalefactor}
 
-Before:
+Antes:
 
 ```dart
 abstract class _MyCustomPaintDelegate {
@@ -108,7 +108,7 @@ abstract class _MyCustomPaintDelegate {
 }
 ```
 
-After:
+Depois:
 
 ```dart
 abstract class _MyCustomPaintDelegate {
@@ -123,7 +123,7 @@ Se você não está usando `textScaleFactor` diretamente, mas sim passando-o
 para uma API diferente que recebe um `textScaleFactor`, e a API receptora já
 foi migrada, então é relativamente simples:
 
-Before:
+Antes:
 
 ```dart
 RichText(
@@ -132,7 +132,7 @@ RichText(
 )
 ```
 
-After:
+Depois:
 
 ```dart
 RichText(
@@ -147,13 +147,13 @@ aguardar pela versão migrada.
 Se você deseja calcular o tamanho da fonte escalado você mesmo, use `TextScaler.scale`
 em vez do operador binário `*`:
 
-Before:
+Antes:
 
 ```dart
 final scaledFontSize = textStyle.fontSize * MediaQuery.textScaleFactorOf(context);
 ```
 
-After:
+Depois:
 
 ```dart
 final scaledFontSize = MediaQuery.textScalerOf(context).scale(textStyle.fontSize);
@@ -180,7 +180,7 @@ redesenhar a UI e deixar o widget assumir seu próprio tamanho intrínseco.
 Para sobrescrever o `TextScaler` existente usado em uma subárvore de widget, sobrescreva
 o `MediaQuery` assim:
 
-Before:
+Antes:
 
 ```dart
 MediaQuery(
@@ -189,7 +189,7 @@ MediaQuery(
 )
 ```
 
-After:
+Depois:
 
 ```dart
 MediaQuery(
@@ -205,11 +205,11 @@ cria um widget que restringe o tamanho da fonte escalado dentro do intervalo
 `[minScaleFactor * fontSize, maxScaleFactor * fontSize]`), são métodos de conveniência
 que cobrem casos comuns onde a estratégia de escala de texto precisa ser sobrescrita.
 
-#### Examples
+#### Exemplos {:#examples}
 
 **Desabilitando a Escala de Texto Para Fontes de Ícones**
 
-Before:
+Antes:
 
 ```dart
 MediaQuery(
@@ -221,7 +221,7 @@ MediaQuery(
 )
 ```
 
-After:
+Depois:
 
 ```dart
 MediaQuery.withNoTextScaling(
@@ -234,7 +234,7 @@ MediaQuery.withNoTextScaling(
 
 **Evitando que Conteúdos Tenham Escala Excessiva**
 
-Before:
+Antes:
 
 ```dart
 final mediaQueryData = MediaQuery.of(context);
@@ -244,7 +244,7 @@ MediaQuery(
 )
 ```
 
-After:
+Depois:
 
 ```dart
 MediaQuery.withClampedTextScaling(
@@ -271,14 +271,14 @@ runApp(
 Este truque usa a API descontinuada `textScaleFactor` e vai parar de funcionar uma vez que
 seja removida da API do Flutter.
 
-## Timeline
+## Cronograma {:#timeline}
 
-Landed in version: 3.13.0-4.0.pre<br>
-In stable release: 3.16
+Incluído na versão: 3.13.0-4.0.pre<br>
+Na versão estável: 3.16
 
-## References
+## Referências {:#references}
 
-API documentation:
+Documentação da API:
 
 * [`TextScaler`][]
 * [`MediaQuery.textScalerOf`][]
@@ -286,11 +286,11 @@ API documentation:
 * [`MediaQuery.withNoTextScaling`][]
 * [`MediaQuery.withClampedTextScaling`][]
 
-Relevant issues:
+Issues relevantes:
 
 * [New font scaling system (Issue 116231)][]
 
-Relevant PRs:
+PRs relevantes:
 
 * [Replaces `textScaleFactor` with `TextScaler`][]
 

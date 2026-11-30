@@ -8,8 +8,10 @@ import 'package:jaspr/client.dart';
 
 import 'package:flutter_website/src/components/common/carousel.dart'
     deferred as _carousel;
-import 'package:flutter_website/src/components/common/newsletter_form.dart'
-    deferred as _newsletter_form;
+import 'package:flutter_website/src/components/common/image_zoombox.dart'
+    deferred as _image_zoombox;
+import 'package:flutter_website/src/components/common/newsletter_signup.dart'
+    deferred as _newsletter_signup;
 import 'package:flutter_website/src/components/common/tabs.dart'
     deferred as _tabs;
 import 'package:flutter_website/src/components/layout/header.dart'
@@ -48,8 +50,6 @@ import 'package:site_shared/components/common/client/back_to_top_button.dart'
     deferred as _back_to_top_button;
 import 'package:site_shared/components/common/client/collapse_button.dart'
     deferred as _collapse_button;
-import 'package:site_shared/components/common/client/copy_button.dart'
-    deferred as _copy_button;
 import 'package:site_shared/components/dartpad/dartpad_injector.dart'
     deferred as _dartpad_injector;
 import 'package:site_shared/components/layout/theme_switcher.dart'
@@ -85,9 +85,13 @@ ClientOptions get defaultClientOptions => ClientOptions(
       ),
       loader: _carousel.loadLibrary,
     ),
-    'newsletter_form': ClientLoader(
-      (p) => _newsletter_form.NewsletterForm(),
-      loader: _newsletter_form.loadLibrary,
+    'image_zoombox': ClientLoader(
+      (p) => _image_zoombox.ImageZoombox(),
+      loader: _image_zoombox.loadLibrary,
+    ),
+    'newsletter_signup': ClientLoader(
+      (p) => _newsletter_signup.NewsletterSignup(),
+      loader: _newsletter_signup.loadLibrary,
     ),
     'tabs': ClientLoader(
       (p) => _tabs.Tabs(
@@ -232,15 +236,6 @@ ClientOptions get defaultClientOptions => ClientOptions(
         title: p.get<String?>('title'),
       ),
       loader: _collapse_button.loadLibrary,
-    ),
-    'site_shared:copy_button': ClientLoader(
-      (p) => _copy_button.CopyButton(
-        buttonText: p.get<String?>('buttonText'),
-        toCopy: p.get<String?>('toCopy'),
-        classes: p.get<List<Object?>>('classes').cast<String>(),
-        title: p.get<String?>('title'),
-      ),
-      loader: _copy_button.loadLibrary,
     ),
     'site_shared:dartpad_injector': ClientLoader(
       (p) => _dartpad_injector.DartPadInjector(

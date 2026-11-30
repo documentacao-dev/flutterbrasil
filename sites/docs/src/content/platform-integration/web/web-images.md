@@ -21,7 +21,7 @@ Para informações sobre como otimizar a velocidade de carregamento web,
 leia o post no blog do Flutter
 [Melhores práticas para otimizar a velocidade de carregamento do Flutter web][article].
 
-[article]: {{site.flutter-blog}}/best-practices-for-optimizing-flutter-web-loading-speed-7cc0df14ce5c
+[article]: {{site.flutter-blog}}/best-practices-for-optimizing-flutter-web-loading-speed
 :::
 
 ## Contexto {:#background}

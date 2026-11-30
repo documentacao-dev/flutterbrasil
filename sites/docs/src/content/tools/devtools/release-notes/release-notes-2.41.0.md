@@ -10,7 +10,7 @@ showToc: false
 A versão 2.41.0 do Dart e Flutter DevTools
 inclui as seguintes alterações entre outras melhorias gerais.
 Para saber mais sobre DevTools, confira a
-[visão geral do DevTools](/tools/devtools/overview).
+[visão geral do DevTools](/tools/devtools).
 
 ## Atualizações gerais {:#general-updates}
 

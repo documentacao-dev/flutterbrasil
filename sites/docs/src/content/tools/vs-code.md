@@ -456,14 +456,14 @@ Antes de registrar novos problemas:
 
 - Faça uma busca rápida nos issue trackers para ver se o
   problema já está sendo rastreado.
-- Certifique-se de estar [atualizado][updating] com a versão mais recente
+- Certifique-se de estar [atualizado](#updating) com a versão mais recente
   do plugin.
 
 Ao registrar novos problemas, inclua a saída do [flutter doctor][flutter doctor].
 
 [Command Palette]: https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette
 [DevTools]: /tools/devtools
-[flutter doctor]: /resources/bug-reports/#provide-some-flutter-diagnostics
+[flutter doctor]: /resources/bug-reports#provide-some-flutter-diagnostics
 [Flutter inspector]: /tools/devtools/inspector
 [Flutter's build modes]: /testing/build-modes
 [Hot reload]: /tools/hot-reload
@@ -471,4 +471,3 @@ Ao registrar novos problemas, inclua a saída do [flutter doctor][flutter doctor
 [issue tracker]: https://github.com/Dart-Code/Dart-Code/issues
 [Running DevTools from VS Code]: /tools/devtools/vscode
 [VS Code status bar]: /assets/images/docs/tools/vs-code/device_status_bar.png
-[updating]: #updating

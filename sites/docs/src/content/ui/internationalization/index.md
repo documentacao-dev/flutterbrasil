@@ -43,13 +43,12 @@ Você pode encontrar o código-fonte deste exemplo em
 
 [`gen_l10n_example`]: {{site.repo.this}}/tree/main/examples/internationalization/gen_l10n_example
 
-### Configurar um app internacionalizado com `flutter_localizations` {:#setting-up}
+### Configurar um app internacionalizado {:#setting-up}
 
 Por padrão, o Flutter fornece apenas localizações em inglês dos EUA.
 Para adicionar suporte para outros idiomas,
-um aplicativo deve especificar propriedades adicionais
-do `MaterialApp` (ou `CupertinoApp`),
-e incluir um pacote chamado `flutter_localizations`.
+configure seu `MaterialApp` (ou `CupertinoApp`) com
+delegates de localização e os locales que seu app suporta.
 
 Para começar, crie um novo aplicativo Flutter
 em um diretório de sua escolha com o comando `flutter create`.
@@ -58,39 +57,38 @@ em um diretório de sua escolha com o comando `flutter create`.
 $ flutter create <name_of_flutter_app>
 ```
 
-Em breve, projetos Flutter serão incentivados a
-usar os pacotes `material_ui` e `cupertino_ui`,
-mas o comando `flutter create` ainda não foi atualizado para fazer isso por padrão.
-Você pode se antecipar e migrar agora executando o seguinte comando:
+Novos projetos criados com `flutter create` dependem do pacote
+[`material_ui`][], que fornece os widgets Material e suas localizações.
+Se você está adicionando localização a um projeto existente que ainda importa
+`package:flutter/material.dart` ou `package:flutter/cupertino.dart`,
+primeiro migre-o para os pacotes de design independentes executando:
 
 ```console
 $ dart fix --apply --code=migrate_design_widgets
 ```
 
-Para usar o `flutter_localizations`, adicione-o e o pacote `intl` como dependências:
+Para saber mais sobre essa migração, confira
+[Migrar para os pacotes independentes material_ui e cupertino_ui][Migrate to standalone material_ui and cupertino_ui packages].
 
-```console
-$ flutter pub add flutter_localizations:"{sdk: flutter}" intl:any
-```
+[`material_ui`]: {{site.pub-pkg}}/material_ui
+[Migrate to standalone material_ui and cupertino_ui packages]: /release/breaking-changes/material-ui-and-cupertino-ui
 
-Isso atualiza seu arquivo `pubspec.yaml` com as seguintes entradas:
-
-<?code-excerpt "gen_l10n_example/pubspec.yaml (flutter-localizations)"?>
-```yaml title="pubspec.yaml" highlightLines=4-6
-dependencies:
-  flutter:
-    sdk: flutter
-  flutter_localizations:
-    sdk: flutter
-  intl: any
-```
-
-Importe o pacote com o prefixo `flutter_localizations`:
+Como o `material_ui` já exporta `GlobalMaterialLocalizations`,
+você não precisa de um import extra:
 
 ```dart
-import 'package:flutter_localizations/flutter_localizations.dart'
-    as flutter_localizations;
+import 'package:material_ui/material_ui.dart';
 ```
+
+:::warning
+Não importe `package:flutter_localizations/flutter_localizations.dart`
+junto com `package:material_ui/material_ui.dart` ou
+`package:cupertino_ui/cupertino_ui.dart` sem `show` ou `hide`.
+`flutter_localizations` exporta cópias obsoletas de
+`GlobalMaterialLocalizations` e `GlobalCupertinoLocalizations`
+(a partir do Flutter 3.50), que entram em conflito com os pacotes
+independentes e causam um erro `ambiguous_import`.
+:::
 
 Em seguida, especifique `localizationsDelegates` e `supportedLocales` para
 seu `MaterialApp`, `CupertinoApp` ou `WidgetsApp`:
@@ -110,13 +108,29 @@ return const MaterialApp(
 
 :::note
 Se o seu app é baseado em `CupertinoApp` em vez de `MaterialApp`,
-use `GlobalCupertinoLocalizations.delegates`.
+use `GlobalCupertinoLocalizations.delegates` do pacote [`cupertino_ui`][].
+Se o seu `CupertinoApp` também usa widgets Material do `material_ui`,
+use `GlobalMaterialLocalizations.delegates`,
+que inclui também os delegates de Cupertino e Widgets.
 
 Se o seu app é baseado em `WidgetsApp` em vez de `MaterialApp`,
-use `flutter_localizations.GlobalWidgetsLocalizations.delegate`.
+adicione `flutter_localizations` como dependência e passe
+`[GlobalWidgetsLocalizations.delegate]` para `localizationsDelegates`:
+
+```dart
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+```
+
+A cláusula `show` não é obrigatória em um arquivo que não importa
+`material_ui` ou `cupertino_ui`, mas ela mantém as classes obsoletas
+`GlobalMaterialLocalizations` e `GlobalCupertinoLocalizations`
+fora do escopo.
 :::
 
-Após depender do `flutter_localizations` e adicionar o código anterior,
+[`cupertino_ui`]: {{site.pub-pkg}}/cupertino_ui
+
+Após adicionar o código anterior,
 o Flutter localiza as bibliotecas Material e Cupertino
 no locale suportado selecionado.
 Os widgets devem ser adaptados às mensagens localizadas e usar
@@ -133,9 +147,9 @@ ainda seja totalmente válido.
 
 Os elementos da lista `localizationsDelegates` são
 factories que produzem coleções de valores localizados.
-`GlobalMaterialLocalizations.delegate` fornece strings
+[`GlobalMaterialLocalizations.delegate`][] fornece strings
 localizadas e outros valores para a biblioteca Material Components.
-`flutter_localizations.GlobalWidgetsLocalizations.delegate`
+`GlobalWidgetsLocalizations.delegate`
 define a direção padrão do texto,
 da esquerda para a direita ou da direita para a esquerda,
 para a biblioteca `widgets.dart`.
@@ -144,7 +158,7 @@ Mais informações sobre essas propriedades do app, os tipos dos quais elas
 dependem, e como os apps Flutter internacionalizados são tipicamente
 estruturados, são cobertas nesta página.
 
-[language-count]: {{site.api}}/flutter/flutter_localizations/GlobalMaterialLocalizations-class.html
+[`GlobalMaterialLocalizations.delegate`]: {{site.material_ui}}/GlobalMaterialLocalizations/delegate-constant.html
 
 <FragmentTarget id="overriding-locale" />
 <FragmentTarget id="overriding-the-locale" />
@@ -325,6 +339,27 @@ complete as seguintes instruções:
    );
    ```
 
+   :::warning
+   `gen-l10n` também gera uma lista `AppLocalizations.localizationsDelegates`,
+   mas no Flutter 3.50 ela ainda preenche essa lista com os delegates
+   obsoletos de `flutter_localizations` em vez dos de `material_ui`.
+   Esses delegates não fornecem o `MaterialLocalizations` do `material_ui`:
+   o inglês ainda funciona porque o `MaterialApp` usa seu delegate padrão
+   somente em inglês, mas locales que não são inglês falham em tempo de execução.
+   Até que [flutter/flutter#191072][] seja resolvido, monte a lista você mesmo
+   a partir de `AppLocalizations.delegate` e
+   `GlobalMaterialLocalizations.delegates`, como no exemplo anterior.
+
+   O arquivo gerado também dispara avisos `deprecated_member_use`.
+   Para ignorá-los até que `gen-l10n` seja atualizado, adicione um `header` ao
+   `l10n.yaml` e rode `flutter gen-l10n` novamente:
+
+   <?code-excerpt "gen_l10n_example/l10n.yaml (header)"?>
+   ```yaml title="l10n.yaml"
+   header: '// ignore_for_file: deprecated_member_use'
+   ```
+   :::
+
 8. Uma vez que o app Material tenha iniciado,
    você pode usar `AppLocalizations` em qualquer lugar do seu app:
 
@@ -365,6 +400,7 @@ return MaterialApp(
 ```
 
 [App Resource Bundle]: https://github.com/google/app-resource-bundle
+[flutter/flutter#191072]: {{site.repo.flutter}}/issues/191072
 [`gen_l10n_example`]: {{site.repo.this}}/tree/main/examples/internationalization/gen_l10n_example
 [`MaterialApp.onGenerateTitle`]: {{site.material_ui}}/MaterialApp/onGenerateTitle.html
 
@@ -576,10 +612,9 @@ A string resultante é a seguinte:
 
 Números, incluindo aqueles que representam valores monetários,
 são exibidos de maneira muito diferente em diferentes locales.
-A ferramenta de geração de localizações em
-`flutter_localizations` usa a
+A ferramenta `gen-l10n` usa a
 classe [`NumberFormat`]({{site.api}}/flutter/package-intl_intl/NumberFormat-class.html)
-no pacote `intl` para formatar
+do pacote `intl` para formatar
 números com base no locale e no formato desejado.
 
 Os tipos `int`, `double` e `num` podem usar qualquer um dos
@@ -793,14 +828,15 @@ Locale myLocale = Localizations.localeOf(context);
 
 [`Locale`]: {{site.api}}/flutter/dart-ui/Locale-class.html
 [`WidgetsApp`]: {{site.api}}/flutter/widgets/WidgetsApp-class.html
-[widgets-global]: {{site.api}}/flutter/flutter_localizations/GlobalWidgetsLocalizations-class.html
+[widgets-global]: {{site.api}}/flutter/widgets/Localizations-class.html
 
 <FragmentTarget id="specifying-supportedlocales" />
 
 ### Especificando o parâmetro supported&shy;Locales do app {:#specifying-the-apps-supportedshylocales-parameter}
 
-Embora a biblioteca `flutter_localizations`
-suporte muitos idiomas e variantes de idioma,
+Embora as bibliotecas `material_ui`, `cupertino_ui` e
+`flutter_localizations`
+suportem muitos idiomas e variantes de idioma,
 apenas traduções em inglês estão disponíveis por padrão.
 Cabe ao desenvolvedor decidir exatamente quais idiomas suportar.
 
@@ -1077,7 +1113,7 @@ Os padrões e símbolos de data do locale também precisam ser
 especificados, que são definidos no código-fonte da seguinte forma:
 
 {% comment %}
-RegEx adds last two lines with commented out code and closing bracket.
+RegEx adiciona as duas últimas linhas com código comentado e a chave de fechamento.
 {% endcomment %}
 
 <?code-excerpt "add_language/lib/nn_intl.dart (date-patterns)" replace="/  'LLL': 'LLL',/  'LLL': 'LLL',\n  \/\/ ...\n}/g"?>
@@ -1092,7 +1128,7 @@ const nnLocaleDatePatterns = {
 ```
 
 {% comment %}
-RegEx adds last two lines with commented out code and closing bracket.
+RegEx adiciona as duas últimas linhas com código comentado e a chave de fechamento.
 {% endcomment %}
 
 <?code-excerpt "add_language/lib/nn_intl.dart (date-symbols)" replace="/  ],/  ],\n  \/\/ ...\n}/g"?>
@@ -1161,7 +1197,7 @@ class _NnMaterialLocalizationsDelegate
 ```
 
 Para mais informações sobre strings de localização,
-confira o [README do flutter_localizations][flutter_localizations README].
+confira o [README de localizações do material_ui][material_ui localizations README].
 
 Uma vez que você implementou suas subclasses específicas de idioma de
 `GlobalMaterialLocalizations` e `LocalizationsDelegate`,
@@ -1183,10 +1219,25 @@ const MaterialApp(
 ),
 ```
 
+:::note
+`GlobalWidgetsLocalizations` é exportado apenas por
+`package:flutter_localizations`, que também exporta um
+`GlobalMaterialLocalizations` obsoleto.
+Para evitar um erro `ambiguous_import` com `package:material_ui`,
+o exemplo usa `show` para importar apenas `GlobalWidgetsLocalizations`:
+
+<?code-excerpt "add_language/lib/main.dart (imports)"?>
+```dart
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
+```
+:::
+
 [`add_language`]: {{site.repo.this}}/tree/main/examples/internationalization/add_language/lib/main.dart
 
-[flutter_localizations README]: {{site.repo.flutter}}/blob/main/packages/flutter_localizations/lib/src/l10n/README.md
-[`GlobalMaterialLocalizations`]: {{site.api}}/flutter/flutter_localizations/GlobalMaterialLocalizations-class.html
+[material_ui localizations README]: {{site.repo.packages}}/blob/main/packages/material_ui/lib/src/l10n/README.md
+[`GlobalMaterialLocalizations`]: {{site.material_ui}}/GlobalMaterialLocalizations-class.html
 
 ## Fluxos de trabalho alternativos de internacionalização {:#alternative-internationalization-workflows}
 

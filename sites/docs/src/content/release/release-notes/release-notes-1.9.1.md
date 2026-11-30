@@ -20,7 +20,7 @@ E para ser claro, quando digo "nós", quero dizer a comunidade Flutter como um t
 
 ## Regressões {:#regressions}
 
-Nesta versão, corrigimos uma regressão ([37955](https://github.com/flutter/flutter/pull/37955) Update shader warm-up for recent Skia changes) e causamos outra ([38167]({{site.repo.dart-sdk}}/issues/38167) Incremental compiler re-issuing of errors from constant evaluator). A nova regressão é corrigida após a versão estável 1.9.1 ([00d14e7]({{site.repo.dart-sdk}}/commit/00d14e7) [CFE] Always start constant evaluation error where we are asked to evaluate), então se você estiver vendo isso, pode escolher uma compilação mais recente para trazê-la para seus apps Flutter.
+Nesta versão, corrigimos uma regressão ([37955](https://github.com/flutter/flutter/pull/37955) Update shader warm-up for recent Skia changes) e causamos outra ([38167](https://github.com/dart-lang/sdk/issues/38167) Incremental compiler re-issuing of errors from constant evaluator). A nova regressão é corrigida após a versão estável 1.9.1 ([00d14e7](https://github.com/dart-lang/sdk/commit/00d14e7) [CFE] Always start constant evaluation error where we are asked to evaluate), então se você estiver vendo isso, pode escolher uma compilação mais recente para trazê-la para seus apps Flutter.
 
 
 ## Mudanças de API Incompatíveis {:#breaking-api-changes}
@@ -114,7 +114,7 @@ Com o lançamento do macOS Catalina chegando, garantimos que nossas ferramentas 
 
 [38325](https://github.com/flutter/flutter/pull/38325) refactor flutter upgrade to be 2 part, with the second part re-entrant
 
-[cd70b]({{site.repo.dart-sdk}}/commit/ec2d06d4b9f4f0accad2b4aa841499e8e93cd70b) Use MAP_JIT when doing an mmap for executable pages (needed for macOS Catalina).
+[cd70b](https://github.com/dart-lang/sdk/commit/ec2d06d4b9f4f0accad2b4aa841499e8e93cd70b) Use MAP_JIT when doing an mmap for executable pages (needed for macOS Catalina).
 
 [38662](https://github.com/flutter/flutter/pull/38662) Change from using defaults to plutil for Plist parsing
 
@@ -1024,7 +1024,7 @@ Como sempre, a experiência de ponta a ponta do Flutter depende muito de suas fe
 *   [Notas de Lançamento do DevTools 0.1.4](https://groups.google.com/forum/#!searchin/flutter-announce/release$20notes|sort:date/flutter-announce/ZUcqjzEDTKc/ABZtXXOpCgAJ) - 19 de julho de 2019
 *   [Plugin VSCode v3.2](https://dartcode.org/releases/v3-2/) - 28 de junho de 2019
 
-Além disso, esta versão também tem muito acontecendo nos bastidores para fornecer mensagens de erro melhores e mais acionáveis. Você pode ler sobre esses detalhes [neste post do blog](https://blog.flutter.dev/improving-flutters-error-messages-e098513cecf9) da equipe de Experiência do Usuário do Flutter.
+Além disso, esta versão também tem muito acontecendo nos bastidores para fornecer mensagens de erro melhores e mais acionáveis. Você pode ler sobre esses detalhes [neste post do blog](https://flutter.dev/blog/improving-flutters-error-messages) da equipe de Experiência do Usuário do Flutter.
 
 [32511](https://github.com/flutter/flutter/pull/32511) Rendering errors with root causes in the widget layer should have a reference to the widget
 

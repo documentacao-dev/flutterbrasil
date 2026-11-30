@@ -51,10 +51,9 @@ O [W3C recomenda][W3C recommends]:
   acima negrito)
 
 Você pode testar o contraste usando a [API Accessibility Guideline][Accessibility Guideline API] do Flutter.
-Para mais detalhes sobre testes, confira a [página de testes de acessibilidade][accessibility testing page].
+Para mais detalhes sobre testes, confira a [página de testes de acessibilidade](/ui/accessibility/accessibility-testing).
 
 [W3C recommends]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html
-[accessibility testing page]: /ui/accessibility/accessibility-testing/
 
 ## Tamanho do alvo de toque {:#tap-target-size}
 
@@ -67,7 +66,7 @@ Tanto [Android][] quanto [iOS][] recomendam um tamanho mínimo de alvo de toque 
 O [W3C][] recomenda um tamanho mínimo de alvo de 44 por 44 pixels CSS.
 
 Você pode testar o tamanho do alvo de toque usando a [API Accessibility Guideline][Accessibility Guideline API] do Flutter.
-Para mais detalhes sobre testes, confira a [página de testes de acessibilidade][accessibility testing page].
+Para mais detalhes sobre testes, confira a [página de testes de acessibilidade](/ui/accessibility/accessibility-testing).
 
 [Android]: https://developer.android.com/guide/topics/ui/accessibility/apps#large-controls
 [iOS]: https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility

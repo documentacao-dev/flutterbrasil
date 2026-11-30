@@ -26,7 +26,7 @@ Esta seção lista as obsolescências pela classe afetada.
 
 ---
 
-### `maxLengthEnforced` of `TextField` & related classes
+### `maxLengthEnforced` de `TextField` e classes relacionadas {:#maxlengthenforced-of-textfield-related-classes}
 
 Suportado pelo Flutter Fix: sim
 
@@ -45,9 +45,9 @@ As seguintes classes têm a mesma mudança de API:
 - `TextFormField`
 - `CupertinoTextField`
 
-**Migration guide**
+**Guia de migração**
 
-[Guia de migração detalhado disponível][]
+[Guia de migração detalhado disponível][In-depth migration guide available]
 
 Código antes da migração:
 
@@ -81,7 +81,7 @@ const CupertinoTextField cupertinoTextField = CupertinoTextField(maxLengthEnforc
 final lengthEnforced = cupertinoTextField.maxLengthEnforcement;
 ```
 
-**References**
+**Referências**
 
 Documentação da API:
 
@@ -98,14 +98,14 @@ PRs relevantes:
 * Obsoleto em [#68086]({{site.repo.flutter}}/pull/68086)
 * Removido em [#98539]({{site.repo.flutter}}/pull/98539)
 
-[Guia de migração detalhado disponível]: /release/breaking-changes/use-maxLengthEnforcement-instead-of-maxLengthEnforced
+[In-depth migration guide available]: /release/breaking-changes/use-maxLengthEnforcement-instead-of-maxLengthEnforced
 [`TextField`]: {{site.material_ui}}/TextField-class.html
 [`TextFormField`]: {{site.material_ui}}/TextFormField-class.html
 [`CupertinoTextField`]: {{site.cupertino_ui}}/CupertinoTextField-class.html
 
 ---
 
-### `VelocityTracker` constructor
+### Construtor de `VelocityTracker` {:#velocitytracker-constructor}
 
 Suportado pelo Flutter Fix: sim
 
@@ -115,7 +115,7 @@ O `VelocityTracker.withKind()` deve ser usado em vez disso. Isso permite que um
 `PointerDeviceKind` seja especificado para o rastreador. O padrão anterior para
 `VelocityTracker.kind` era `PointerDeviceKind.touch`.
 
-**Migration guide**
+**Guia de migração**
 
 Código antes da migração:
 
@@ -129,7 +129,7 @@ Código após a migração:
 final VelocityTracker tracker = VelocityTracker.withKind(PointerDeviceKind.touch);
 ```
 
-**References**
+**Referências**
 
 Documentação da API:
 
@@ -146,7 +146,7 @@ PRs relevantes:
 
 ---
 
-### `DayPicker` & `MonthPicker`
+### `DayPicker` e `MonthPicker` {:#daypicker-monthpicker}
 
 Suportado pelo Flutter Fix: não
 
@@ -159,9 +159,9 @@ Esses widgets eram exibidos usando o método `showDatePicker`. Este método foi
 migrado para apresentar o novo `CalendarDatePicker` antes deste lançamento, e portanto
 sua remoção final não deve necessitar ação adicional.
 
-**References**
+**Referências**
 
-Design document:
+Documento de design:
 
 * [Material Date Picker Redesign][]
 
@@ -196,7 +196,7 @@ Eles são substituídos por novos botões, `TextButton`, `ElevatedButton` e
 `OutlinedButton`. Esses novos widgets também usam novos temas associados, em vez do
 `ButtonTheme` genérico.
 
-| Old Widget      | Old Theme     | New Widget       | New Theme             |
+| Widget antigo   | Tema antigo   | Novo widget      | Novo tema             |
 |-----------------|---------------|------------------|-----------------------|
 | `FlatButton`    | `ButtonTheme` | `TextButton`     | `TextButtonTheme`     |
 | `RaisedButton`  | `ButtonTheme` | `ElevatedButton` | `ElevatedButtonTheme` |
@@ -204,9 +204,9 @@ Eles são substituídos por novos botões, `TextButton`, `ElevatedButton` e
 
 {:.table .table-striped .nowrap}
 
-**Migration guide**
+**Guia de migração**
 
-[Guia de migração detalhado disponível for detailed styling][]
+[Guia de migração detalhado disponível para estilização detalhada][In-depth migration guide available for detailed styling]
 
 Código antes da migração:
 
@@ -252,9 +252,9 @@ OutlinedButton(
 );
 ```
 
-**References**
+**Referências**
 
-Design document:
+Documento de design:
 
 * [New Material buttons and themes][]
 
@@ -274,11 +274,11 @@ Documentação da API:
 
 PRs relevantes:
 
-* New API added in [#59702]({{site.repo.flutter}}/issues/59702)
+* Nova API adicionada em [#59702]({{site.repo.flutter}}/issues/59702)
 * Obsoleto em [#73352]({{site.repo.flutter}}/issues/73352)
 * Removido em [#98546]({{site.repo.flutter}}/issues/98546)
 
-[Guia de migração detalhado disponível for detailed styling]: /release/breaking-changes/buttons
+[In-depth migration guide available for detailed styling]: /release/breaking-changes/buttons
 [New Material buttons and themes]: /go/material-button-migration-guide
 [`ButtonStyle`]: {{site.material_ui}}/ButtonStyle-class.html
 [`ButtonStyleButton`]: {{site.material_ui}}/ButtonStyleButton-class.html
@@ -294,7 +294,7 @@ PRs relevantes:
 
 ---
 
-### `Scaffold` `SnackBar` methods
+### Métodos `SnackBar` de `Scaffold` {:#scaffold-snackbar-methods}
 
 Suportado pelo Flutter Fix: não
 
@@ -307,9 +307,9 @@ Os seguintes métodos `SnackBar` de `Scaffold` foram obsoletos em v1.23.
 Os métodos de mesmo nome de `ScaffoldMessenger` devem ser usados em vez disso. Um
 `ScaffoldMessenger` padrão já é criado em todo `MaterialApp`.
 
-**Migration guide**
+**Guia de migração**
 
-[Guia de migração detalhado disponível][]
+[Guia de migração detalhado disponível][In-depth migration guide available]
 
 Código antes da migração:
 
@@ -327,12 +327,12 @@ ScaffoldMessenger.of(context).removeCurrentSnackBar(mySnackBar);
 ScaffoldMessenger.of(context).hideCurrentSnackBar(mySnackBar);
 ```
 
-**References**
+**Referências**
 
-Design document:
+Documento de design:
 * [ScaffoldMessenger Design][]
 
-Video content:
+Conteúdo em vídeo:
 
 * [SnackBar Delivery][]
 * [Widget of the Week][]
@@ -349,11 +349,11 @@ Issues relevantes:
 
 PRs relevantes:
 
-* New API added in [#64101]({{site.repo.flutter}}/issues/64101)
+* Nova API adicionada em [#64101]({{site.repo.flutter}}/issues/64101)
 * Obsoleto em [#67947]({{site.repo.flutter}}/issues/67947)
 * Removido em [#98549]({{site.repo.flutter}}/issues/98549)
 
-[Guia de migração detalhado disponível]: /release/breaking-changes/scaffold-messenger
+[In-depth migration guide available]: /release/breaking-changes/scaffold-messenger
 [ScaffoldMessenger Design]: /go/scaffold-messenger
 [SnackBar Delivery]: https://youtu.be/sYG7HAGu_Eg?t=10271
 [Widget of the Week]: https://youtu.be/lytQi-slT5Y
@@ -372,7 +372,7 @@ v1.5, e então estendido em v1.26.
 Isso não era mais usado pelo framework, pois a animação do thumb do slider
 não ocorre mais quando desabilitado.
 
-**Migration guide**
+**Guia de migração**
 
 Código antes da migração:
 
@@ -386,13 +386,13 @@ Código após a migração:
 RectangularSliderTrackShape();
 ```
 
-**References**
+**Referências**
 
 Documentação da API:
 * [`RectangularSliderTrackShape`][]
 
 PRs relevantes:
-* Animation changed in [#30390]({{site.repo.flutter}}/issues/30390)
+* Animação alterada em [#30390]({{site.repo.flutter}}/issues/30390)
 * Obsoleto em [#65246]({{site.repo.flutter}}/issues/65246)
 * Removido em [#98613]({{site.repo.flutter}}/issues/98613)
 
@@ -400,7 +400,7 @@ PRs relevantes:
 
 ---
 
-### Text selection of `ThemeData` to `TextSelectionThemeData`
+### Seleção de texto de `ThemeData` para `TextSelectionThemeData` {:#text-selection-of-themedata-to-textselectionthemedata}
 
 Suportado pelo Flutter Fix: sim
 
@@ -418,9 +418,9 @@ que agora é especificado no próprio `ThemeData`.
 A flag `useTextSelectionTheme` serviu como uma flag de migração temporária para
 distinguir as duas APIs, ela pode ser removida agora.
 
-**Migration guide**
+**Guia de migração**
 
-[Guia de migração detalhado disponível][]
+[Guia de migração detalhado disponível][In-depth migration guide available]
 
 Código antes da migração:
 
@@ -445,9 +445,9 @@ ThemeData(
 );
 ```
 
-**References**
+**Referências**
 
-Design document:
+Documento de design:
 
 * [Text Selection Theme][]
 
@@ -464,18 +464,18 @@ Issues relevantes:
 
 PRs relevantes:
 
-* New API added in [#62014]({{site.repo.flutter}}/issues/62014)
+* Nova API adicionada em [#62014]({{site.repo.flutter}}/issues/62014)
 * Obsoleto em [#66485]({{site.repo.flutter}}/issues/66482)
 * Removido em [#98578]({{site.repo.flutter}}/issues/98578)
 
-[Guia de migração detalhado disponível]: /release/breaking-changes/text-selection-theme
+[In-depth migration guide available]: /release/breaking-changes/text-selection-theme
 [Text Selection Theme]: /go/text-selection-theme
 [`ThemeData`]: {{site.material_ui}}/ThemeData-class.html
 [`TextSelectionThemeData`]: {{site.material_ui}}/TextSelectionThemeData-class.html
 
 ---
 
-### `RenderEditable.onSelectionChanged` to `TextSelectionDelegate.textEditingValue`
+### De `RenderEditable.onSelectionChanged` para `TextSelectionDelegate.textEditingValue` {:#rendereditable-onselectionchanged-to-textselectiondelegate-texteditingvalue}
 
 Suportado pelo Flutter Fix: não
 
@@ -486,7 +486,7 @@ Em vez de chamar um ou ambos esses métodos, chame
 `TextSelectionDelegate.userUpdateTextEditingValue`. Isso corrigiu um bug onde o
 `TextInputFormatter` receberia o valor de seleção errado.
 
-**Migration guide**
+**Guia de migração**
 
 Código antes da migração:
 
@@ -501,7 +501,7 @@ Código após a migração:
 textSelectionDelegate.userUpdateTextEditingValue(value, cause);
 ```
 
-**References**
+**Referências**
 
 Documentação da API:
 
@@ -510,7 +510,7 @@ Documentação da API:
 
 Issues relevantes:
 
-* Resolved [#75505]({{site.repo.flutter}}/issues/75502)
+* Resolvido [#75505]({{site.repo.flutter}}/issues/75502)
 
 PRs relevantes:
 
@@ -532,9 +532,9 @@ A substituição é `Stack.clipBehavior`, uma mudança feita como parte da unifi
 comportamentos e semântica de clip em todo o framework. Onde `Overflow.visible` era usado,
 use `Clip.none`. Onde `Overflow.clip` era usado, use `Clip.hardEdge`.
 
-**Migration guide**
+**Guia de migração**
 
-[Guia de migração detalhado disponível][]
+[Guia de migração detalhado disponível][In-depth migration guide available]
 
 Código antes da migração:
 
@@ -550,7 +550,7 @@ const Stack stack = Stack(clipBehavior: Clip.none);
 const Stack stack = Stack(clipBehavior: Clip.hardEdge);
 ```
 
-**References**
+**Referências**
 
 Documentação da API:
 
@@ -559,14 +559,14 @@ Documentação da API:
 
 Issues relevantes:
 
-* Resolved [#66030]({{site.repo.flutter}}/issues/66030)
+* Resolvido [#66030]({{site.repo.flutter}}/issues/66030)
 
 PRs relevantes:
 
 * Obsoleto em [#66305]({{site.repo.flutter}}/issues/66305)
 * Removido em [#98583]({{site.repo.flutter}}/issues/98583)
 
-[Guia de migração detalhado disponível]: /release/breaking-changes/clip-behavior
+[In-depth migration guide available]: /release/breaking-changes/clip-behavior
 [`Stack`]: {{site.api}}/flutter/widgets/Stack-class.html
 [`Clip`]: {{site.api}}/flutter/dart-ui/Clip.html
 
@@ -582,7 +582,7 @@ então estendido em v1.26.
 Isso nunca foi implementado pelo framework, e quaisquer referências devem ser
 removidas.
 
-**References**
+**Referências**
 
 Documentação da API:
 
@@ -597,7 +597,7 @@ PRs relevantes:
 
 ---
 
-### `RenderObjectElement` methods
+### Métodos de `RenderObjectElement` {:#renderobjectelement-methods}
 
 Suportado pelo Flutter Fix: sim
 
@@ -616,7 +616,7 @@ Esses métodos são substituídos, respectivamente, por:
 Essas mudanças foram feitas como uma obsolescência de quebra suave para mudar a
 assinatura da função.
 
-**Migration guide**
+**Guia de migração**
 
 Código antes da migração:
 
@@ -634,7 +634,7 @@ element.moveRenderObjectChild(child, oldSlot, newSlot);
 element.removeRenderObjectChild(child, slot);
 ```
 
-**References**
+**Referências**
 
 Documentação da API:
 

@@ -8,7 +8,7 @@ ia-translate: true
 
 {% render "docs/breaking-changes.md" %}
 
-## Resumo
+## Resumo {:#summary}
 
 Instâncias de `CupertinoTabBar` devem ter um
 parent `Localizations` para fornecer uma dica de
@@ -24,7 +24,7 @@ instantiate your own Localizations.
 Failed assertion: line 213 pos 7: 'localizations != null'
 ```
 
-## Contexto
+## Contexto {:#context}
 
 Para suportar informações de semântica localizadas,
 o `CupertinoTabBar` requer localizações.
@@ -44,7 +44,7 @@ Se seu `CupertinoTabBar` não está dentro de um `CupertinoApp`,
 você pode fornecer as localizações de
 sua escolha usando o widget `Localizations`.
 
-## Guia de migração
+## Guia de migração {:#migration-guide}
 
 Se você está vendo um erro de asserção `'localizations != null'`,
 certifique-se de que informações de locale estão sendo
@@ -147,12 +147,12 @@ class Foo extends StatelessWidget {
 }
 ```
 
-## Cronograma
+## Cronograma {:#timeline}
 
 Incluído na versão: 1.18.0-9.0.pre<br>
 Na versão estável: 1.20.0
 
-## Referências
+## Referências {:#references}
 
 Documentação da API:
 

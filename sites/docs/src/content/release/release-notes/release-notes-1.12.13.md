@@ -97,8 +97,8 @@ Em cada versão estável, nos esforçamos para melhorar a qualidade do Flutter. 
 ## Novos recursos {:#new-features}
 
 O Flutter 1.12 traz vários novos recursos, incluindo o widget
-[SliverOpacity]({{site.api}}/flutter/widgets/SliverOpacity-class.html),
-o [SliverAnimatedList]({{site.api}}/flutter/widgets/SliverAnimatedList-class.html),
+[SliverOpacity](https://api.flutter.dev/flutter/widgets/SliverOpacity-class.html),
+o [SliverAnimatedList](https://api.flutter.dev/flutter/widgets/SliverAnimatedList-class.html),
 e a possibilidade de configurar um efeito de esticamento para um SliverAppBar.
 
 [37416](https://github.com/flutter/flutter/pull/37416) Add MediaQuery.systemGestureInsets to support Android Q
@@ -130,10 +130,10 @@ e a possibilidade de configurar um efeito de esticamento para um SliverAppBar.
 
 O iOS continua sendo uma grande área de investimento para o Flutter.
 Nesta versão, fizemos uma renovação visual da biblioteca Cupertino para corresponder ao visual do iOS 13. Agora oferecemos suporte ao modo escuro nos widgets Cupertino e adicionamos dois novos widgets, o
-[CupertinoContextMenu]({{site.cupertino_ui}}/CupertinoContextMenu-class.html)
-e o [CupertinoSlidingSegmentedControl]({{site.cupertino_ui}}/CupertinoSlidingSegmentedControl-class.html), além de melhorias nos widgets de controle segmentado,
-[CupertinoAlertDialog]({{site.cupertino_ui}}/CupertinoAlertDialog-class.html),
-e [CupertinoDatePicker]({{site.cupertino_ui}}/CupertinoDatePicker-class.html)
+[CupertinoContextMenu](https://pub.dev/documentation/cupertino_ui/latest/cupertino_ui/CupertinoContextMenu-class.html)
+e o [CupertinoSlidingSegmentedControl](https://pub.dev/documentation/cupertino_ui/latest/cupertino_ui/CupertinoSlidingSegmentedControl-class.html), além de melhorias nos widgets de controle segmentado,
+[CupertinoAlertDialog](https://pub.dev/documentation/cupertino_ui/latest/cupertino_ui/CupertinoAlertDialog-class.html),
+e [CupertinoDatePicker](https://pub.dev/documentation/cupertino_ui/latest/cupertino_ui/CupertinoDatePicker-class.html)
 
 [36871](https://github.com/flutter/flutter/pull/36871) Audit use of defaultTargetPlatform
 
@@ -1096,7 +1096,7 @@ Em Texto e acessibilidade, fizemos várias melhorias no ButtonBar e no AlertDial
 
 ## Animação e rolagem {:#animation-scroll}
 
-Para animações, lançamos o [TweenAnimationBuilder]({{site.api}}/flutter/widgets/TweenAnimationBuilder-class.html)
+Para animações, lançamos o [TweenAnimationBuilder](https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html)
 para criar animações implícitas personalizadas. Para mais informações, confira este [vídeo sobre o TweenAnimationBuilder](https://www.youtube.com/watch?reload=9&v=6KiPEqzJIKQ) no YouTube.
 
 [38317](https://github.com/flutter/flutter/pull/38317) TweenAnimationBuilder for building custom animations without managing an AnimationController

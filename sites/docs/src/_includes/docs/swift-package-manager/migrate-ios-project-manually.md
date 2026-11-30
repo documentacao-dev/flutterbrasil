@@ -58,5 +58,5 @@ Migrar para o SwiftPM requer atualizar os arquivos
 
 1. Certifique-se de que o app é executado na linha de comando com `flutter run`.
 
-[turn on Swift Package Manager]: /packages-and-plugins/swift-package-manager/for-app-developers/#how-to-turn-on-swift-package-manager
+[turn on Swift Package Manager]: /packages-and-plugins/swift-package-manager/for-app-developers#how-to-turn-on-swift-package-manager
 [file an issue]: {{site.repo.flutter}}/issues/new?template=2_bug.yml

@@ -158,4 +158,4 @@ confira [Playful typography with Flutter][article],
 um post no blog do Flutter. O exemplo associado também
 usa um custom shader.
 
-[article]: {{site.flutter-blog}}/playful-typography-with-flutter-f030385058b4
+[article]: {{site.flutter-blog}}/playful-typography-with-flutter

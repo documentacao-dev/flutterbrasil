@@ -43,5 +43,5 @@ O arquivo e o nome da classe exatos dependem da implementação do seu app.
   }
 ```
 
-[documentation of this breaking change.]: /release/breaking-changes/win_lifecycle_process_function
+[documentation of this breaking change.]: /release/breaking-changes/win-lifecycle-process-function
 [WidgetsBindingObserver.didChangeAppLifecycle]: {{site.api}}/flutter/widgets/WidgetsBindingObserver/didChangeAppLifecycleState.html

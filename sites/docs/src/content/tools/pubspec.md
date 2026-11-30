@@ -494,7 +494,7 @@ flutter:
 
 Para saber mais, visite [Internacionalizando apps Flutter][Internationalizing Flutter apps].
 
-[Internationalizing Flutter apps]: /ui/accessibility-and-internationalization/internationalization
+[Internationalizing Flutter apps]: /ui/internationalization
 
 ### campo licenses {: #licenses }
 

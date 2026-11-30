@@ -83,6 +83,6 @@ Para mais informações sobre descontinuações do Flutter,
 leia [Deprecation lifetime in Flutter][Deprecation lifetime in Flutter] no blog do Flutter.
 
 
-[Deprecation lifetime in Flutter]: {{site.flutter-blog}}/deprecation-lifetime-in-flutter-e4d76ee738ad
+[Deprecation lifetime in Flutter]: {{site.flutter-blog}}/deprecation-lifetime-in-flutter
 [`dart fix`]: {{site.dart-site}}/tools/dart-fix
 [dart fix Decoding Flutter]: {{site.yt.watch}}?v=OBIuSrg_Quo

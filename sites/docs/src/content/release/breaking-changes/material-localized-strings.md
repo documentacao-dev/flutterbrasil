@@ -1,55 +1,54 @@
 ---
-title: Guia de migração para strings localizadas do Material
+title: Migration guide for material localized strings
 description: >
-  As strings localizadas do ReorderableListView foram movidas das
-  localizações do material para as localizações de widgets.
-ia-translate: true
+  ReorderableListView's localized strings are moved from
+  material localizations to widgets localizations.
 ---
 
 {% render "docs/breaking-changes.md" %}
 
-## Resumo {:#summary}
+## Summary
 
-As strings localizadas do `ReorderableListView` foram movidas das
-localizações do material para as localizações de widgets.
-Essas strings foram obsoletas nas localizações do material.
+`ReorderableListView`'s localized strings were moved from
+material localizations to widgets localizations.
+These strings were deprecated in material localizations.
 
-## Contexto {:#context}
+## Context
 
-[`ReorderableListView`][] usa essas strings para anotar suas ações de
-semântica. Para aplicar as mesmas anotações ao
-[`ReorderableList`][] e ao [`SliverReorderableList`][], eles precisam
-acessar essas strings a partir da biblioteca de widgets.
+[`ReorderableListView`][] uses these strings to annotate its semantics actions.
+To apply the same annotations to [`ReorderableList`][]
+and [`SliverReorderableList`][], they need to
+access these strings from widgets library.
 
-## Descrição da mudança {:#description-of-change}
+## Description of change
 
-As strings de [`MaterialLocalizations`][] `reorderItemToStart`,
-`reorderItemToEnd`, `reorderItemUp`, `reorderItemDown`, `reorderItemLeft` e
-`reorderItemRight` estão obsoletas e foram substituídas pelas mesmas strings em
-[`WidgetsLocalizations`][].
+The [`MaterialLocalizations`][] strings for
+`reorderItemToStart`, `reorderItemToEnd`, `reorderItemUp`,
+`reorderItemDown`, `reorderItemLeft`, and `reorderItemRight` are deprecated and
+replaced by the same strings in [`WidgetsLocalizations`][].
 
-## Guia de migração {:#migration-guide}
+## Migration guide
 
-Se você usa essas strings no seu código,
-pode acessá-las a partir de `WidgetsLocalizations`.
+If you use these strings in your code,
+you can access them from `WidgetsLocalizations` instead.
 
-Código antes da migração:
+Code before migration:
 
 ```dart
 MaterialLocalizations.of(context).reorderItemToStart;
 ```
 
-Código após a migração:
+Code after migration:
 
 ```dart
 WidgetsLocalizations.of(context).reorderItemToStart;
 ```
 
-Se você sobrescreve `MaterialLocalizations` ou `WidgetsLocalizations`,
-remova as traduções da subclasse de `MaterialLocalizations`
-e mova-as para a subclasse de `WidgetsLocalizations`.
+If you override `MaterialLocalizations` or `WidgetsLocalizations`,
+make sure to remove the translations from the `MaterialLocalizations`
+subclass and move them to the `WidgetsLocalizations` subclass.
 
-Código antes da migração:
+Code before migration:
 
 ```dart
 class MaterialLocalizationsMyLanguage extends MaterialLocalizationsEn {
@@ -59,7 +58,7 @@ class MaterialLocalizationsMyLanguage extends MaterialLocalizationsEn {
 }
 ```
 
-Código após a migração:
+Code after migration:
 
 ```dart
 class MaterialLocalizationsMyLanguage extends MaterialLocalizationsEn {
@@ -73,17 +72,17 @@ class WidgetsLocalizationsMyLanguage extends WidgetsLocalizationsEn {
 }
 ```
 
-## Linha do tempo {:#timeline}
+## Timeline
 
-Incluído na versão: v3.10.0-2.0.pre<br>
-Na versão estável: 3.13.0
+Landed in version: v3.10.0-2.0.pre<br>
+In stable release: 3.13.0
 
-## Referências {:#references}
+## References
 
-PR relevante:
+Relevant PR:
 
-* [PR 124711][]: obsoleta a string para
-  ReorderableList em material_localizations.
+* [PR 124711][]: Deprecates string for
+  ReorderableList in material_localizations.
 
 [PR 124711]: {{site.repo.flutter}}/pull/124711
 [`ReorderableListView`]: {{site.material_ui}}/ReorderableListView-class.html

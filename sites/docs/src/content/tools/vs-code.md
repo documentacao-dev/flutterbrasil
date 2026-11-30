@@ -1,8 +1,7 @@
 ---
-ia-translate: true
 title: Visual Studio Code
 shortTitle: VS Code
-description: Como desenvolver apps Flutter no Visual Studio Code.
+description: How to develop Flutter apps in Visual Studio Code.
 ---
 
 <ul class="nav nav-tabs" id="ide-tabs" role="tablist">
@@ -16,225 +15,225 @@ description: Como desenvolver apps Flutter no Visual Studio Code.
 
 <FragmentTarget id="installation-and-setup" />
 
-## Instalação e configuração {: #setup}
+## Installation and setup {: #setup}
 
-[VS Code][VS Code] é um editor de código para compilar e depurar apps.
-Com a extensão Flutter instalada, você pode compilar, implantar e depurar
-apps Flutter.
+[VS Code][] is a code editor to build and debug apps.
+With the Flutter extension installed, you can compile, deploy, and debug
+Flutter apps.
 
-Para instalar a versão mais recente do VS Code,
-siga as instruções da Microsoft para a plataforma relevante:
+To install the latest version of VS Code,
+follow Microsoft's instructions for the relevant platform:
 
-- [Instalar no macOS][Install on macOS]
-- [Instalar no Windows][Install on Windows]
-- [Instalar no Linux][Install on Linux]
+- [Install on macOS][]
+- [Install on Windows][]
+- [Install on Linux][]
 
 [VS Code]: https://code.visualstudio.com/
 [Install on macOS]: https://code.visualstudio.com/docs/setup/mac
 [Install on Windows]: https://code.visualstudio.com/docs/setup/windows
 [Install on Linux]: https://code.visualstudio.com/docs/setup/linux
 
-### Instalar a extensão Flutter {: #install-extension}
+### Install the Flutter extension {: #install-extension}
 
-1. Inicie o **VS Code**.
+1. Start **VS Code**.
 
-1. Abra um navegador e vá para a página da [extensão Flutter][Flutter extension]
-   no Visual Studio Marketplace.
+1. Open a browser and go to the [Flutter extension][] page
+   on the Visual Studio Marketplace.
 
-1. Clique em **Install**.
-   Instalar a extensão Flutter também instala a extensão Dart.
+1. Click **Install**.
+   Installing the Flutter extension also installs the Dart extension.
 
 [Flutter extension]: https://marketplace.visualstudio.com/items?itemName=Dart-Code.flutter
 
-### Validar sua configuração do VS Code {: #validate-setup}
+### Validate your VS Code setup {: #validate-setup}
 
-1. Vá para **View** <span aria-label="and then">></span>
+1. Go to **View** <span aria-label="and then">></span>
    **Command Palette...**.
 
-   Você também pode pressionar <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
+   You can also press <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
    <kbd>Shift</kbd> + <kbd>P</kbd>.
 
-1. Digite `doctor`.
+1. Type `doctor`.
 
-1. Selecione **Flutter: Run Flutter Doctor**.
+1. Select **Flutter: Run Flutter Doctor**.
 
-   Uma vez que você seleciona este comando, o VS Code faz o seguinte:
+   Once you select this command, VS Code does the following:
 
-   - Abre o painel **Output**.
-   - Exibe **flutter (flutter)** no dropdown no canto superior direito
-     deste painel.
-   - Exibe a saída do comando `flutter doctor`.
+   - Opens the **Output** panel.
+   - Displays **flutter (flutter)** in the dropdown on the upper right
+     of this panel.
+   - Displays the output of `flutter doctor` command.
 
-### Atualizando a extensão {:#updating}
+### Updating the extension {:#updating}
 
-Atualizações para as extensões são enviadas regularmente.
-Por padrão, o VS Code atualiza automaticamente as extensões quando
-atualizações estão disponíveis.
+Updates to the extensions are shipped on a regular basis.
+By default, VS Code automatically updates extensions when
+updates are available.
 
-Para instalar atualizações você mesmo:
+To install updates yourself:
 
-1. Clique em **Extensions** na Barra Lateral.
-1. Se a extensão Flutter tiver uma atualização disponível,
-   clique em **Update** e depois em **Reload**.
-1. Reinicie o VS Code.
+1. Click **Extensions** in the Side Bar.
+1. If the Flutter extension has an available update,
+   click **Update** and then **Reload**.
+1. Restart VS Code.
 
-## Criando projetos {:#creating-projects}
+## Creating projects
 
-Existem algumas maneiras de criar um novo projeto.
+There are a couple ways to create a new project.
 
-### Criando um novo projeto {:#creating-a-new-project}
+### Creating a new project
 
-Para criar um novo projeto Flutter a partir do
-template de app inicial do Flutter:
+To create a new Flutter project from the Flutter
+starter app template:
 
-1. Vá para **View** <span aria-label="and then">></span>
+1. Go to **View** <span aria-label="and then">></span>
    **Command Palette...**.
 
-   Você também pode pressionar <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
+   You can also press <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
    <kbd>Shift</kbd> + <kbd>P</kbd>.
 
-1. Digite `flutter`.
-1. Selecione o **Flutter: New Project**.
-1. Pressione <kbd>Enter</kbd>.
-1. Selecione **Application**.
-1. Pressione <kbd>Enter</kbd>.
-1. Selecione uma **Project location**.
-1. Digite o **Project name** desejado.
+1. Type `flutter`.
+1. Select the **Flutter: New Project**.
+1. Press <kbd>Enter</kbd>.
+1. Select **Application**.
+1. Press <kbd>Enter</kbd>.
+1. Select a **Project location**.
+1. Enter your desired **Project name**.
 
-### Abrindo um projeto a partir de código-fonte existente {:#opening-a-project-from-existing-source-code}
+### Opening a project from existing source code
 
-Para abrir um projeto Flutter existente:
+To open an existing Flutter project:
 
-1. Vá para **File** <span aria-label="and then">></span> **Open**.
+1. Go to **File** <span aria-label="and then">></span> **Open**.
 
-   Você também pode pressionar <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>O</kbd>
+   You can also press <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>O</kbd>
 
-1. Navegue até o diretório que contém seus
-   arquivos de código-fonte Flutter existentes.
-1. Clique em **Open**.
+1. Browse to the directory holding your existing
+   Flutter source code files.
+1. Click **Open**.
 
-## Editando código e visualizando problemas {:#editing-code-and-viewing-issues}
+## Editing code and viewing issues
 
-A extensão Flutter realiza análise de código.
-A análise de código pode:
+The Flutter extension performs code analysis.
+The code analysis can:
 
-- Destacar sintaxe da linguagem
-- Completar código baseado em análise de tipo rica
-- Navegar para declarações de tipo
+- Highlight language syntax
+- Complete code based on rich type analysis
+- Navigate to type declarations
 
-  - Vá para **Go** <span aria-label="and then">></span> **Go to Definition**.
-  - Você também pode pressionar <kbd>F12</kbd>.
+  - Go to **Go** <span aria-label="and then">></span> **Go to Definition**.
+  - You can also press <kbd>F12</kbd>.
 
-- Encontrar usos de tipo.
+- Find type usages.
 
-  - Pressione <kbd>Shift</kbd> + <kbd>F12</kbd>.
+  - Press <kbd>Shift</kbd> + <kbd>F12</kbd>.
 
-- Visualizar todos os problemas atuais de código-fonte.
+- View all current source code problems.
 
-  - Vá para **View** <span aria-label="and then">></span> **Problems**.
-  - Você também pode pressionar <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
+  - Go to **View** <span aria-label="and then">></span> **Problems**.
+  - You can also press <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
     <kbd>Shift</kbd> + <kbd>M</kbd>.
-  - O painel Problems exibe quaisquer problemas de análise:<br>
+  - The Problems pane displays any analysis issues:<br>
     ![Problems pane](/assets/images/docs/tools/vs-code/problems.png)
 
-## Executando e depurando {:#running-and-debugging}
+## Running and debugging
 
 :::note
-Você pode depurar seu app de algumas maneiras.
+You can debug your app in a couple of ways.
 
-- Usando [DevTools][DevTools], um conjunto de ferramentas de depuração e profiling
-  que executam em um navegador.
-- Usando recursos de depuração integrados do VS Code,
-  como definir breakpoints.
+- Using [DevTools][], a suite of debugging and profiling
+  tools that run in a browser.
+- Using VS Code's built-in debugging features,
+  such as setting breakpoints.
 
-As instruções abaixo descrevem recursos disponíveis no VS Code.
-Para informações sobre como iniciar e usar o DevTools, veja
-[Running DevTools from VS Code][Running DevTools from VS Code] na documentação do [DevTools][DevTools].
+The instructions below describe features available in VS Code.
+For information on launching and using DevTools, see
+[Running DevTools from VS Code][] in the [DevTools][] docs.
 :::
 
-Comece a depurar clicando em **Run > Start Debugging**
-na janela principal da IDE, ou pressione <kbd>F5</kbd>.
+Start debugging by clicking **Run > Start Debugging**
+from the main IDE window, or press <kbd>F5</kbd>.
 
-### Selecionando um dispositivo alvo {:#selecting-a-target-device}
+### Selecting a target device
 
-Quando um projeto Flutter está aberto no VS Code,
-você deve ver um conjunto de entradas específicas do Flutter na barra de status,
-incluindo uma versão do Flutter SDK e um
-nome de dispositivo (ou a mensagem **No Devices**):<br>
-![VS Code status bar][VS Code status bar]
+When a Flutter project is open in VS Code,
+you should see a set of Flutter specific entries in the status bar,
+including a Flutter SDK version and a
+device name (or the message **No Devices**):<br>
+![VS Code status bar][]
 
 :::note
-- Se você não vê um número de versão do Flutter ou informações de dispositivo,
-  seu projeto pode não ter sido detectado como um projeto Flutter.
-  Certifique-se de que a pasta que contém seu `pubspec.yaml` está
-  dentro de um **Workspace Folder** do VS Code.
-- Se a barra de status mostra **No Devices**, o Flutter não conseguiu
-  descobrir quaisquer dispositivos iOS ou Android conectados ou simuladores.
-  Você precisa conectar um dispositivo, ou iniciar um simulador ou emulador,
-  para prosseguir.
+- If you do not see a Flutter version number or device info,
+  your project might not have been detected as a Flutter project.
+  Ensure that the folder that contains your `pubspec.yaml` is
+  inside a VS Code **Workspace Folder**.
+- If the status bar reads **No Devices**, Flutter has not been
+  able to discover any connected iOS or Android devices or simulators.
+  You need to connect a device, or start a simulator or emulator,
+  to proceed.
 :::
 
-A extensão Flutter seleciona automaticamente o último dispositivo conectado.
-No entanto, se você tiver múltiplos dispositivos/simuladores conectados, clique em
-**device** na barra de status para ver uma lista de escolha
-no topo da tela. Selecione o dispositivo que você deseja usar para
-executar ou depurar.
+The Flutter extension automatically selects the last device connected.
+However, if you have multiple devices/simulators connected, click
+**device** in the status bar to see a pick-list
+at the top of the screen. Select the device you want to use for
+running or debugging.
 
 :::secondary
-**Você está desenvolvendo para macOS ou iOS remotamente usando
-Visual Studio Code Remote?** Se sim, você pode precisar desbloquear manualmente
-o keychain. Para mais informações, veja esta
-[pergunta no StackExchange][question on StackExchange].
+**Are you developing for macOS or iOS remotely using
+Visual Studio Code Remote?** If so, you might need to manually
+unlock the keychain. For more information, see this
+[question on StackExchange][].
 :::
 
 [question on StackExchange]: https://superuser.com/questions/270095/when-i-ssh-into-os-x-i-dont-have-my-keychain-when-i-use-terminal-i-do/363840#363840
 
-### Executar app sem breakpoints {:#run-app-without-breakpoints}
+### Run app without breakpoints
 
-Vá para **Run** > **Start Without Debugging**.
+Go to **Run** > **Start Without Debugging**.
 
-Você também pode pressionar <kbd>Ctrl</kbd> + <kbd>F5</kbd>.
+You can also press <kbd>Ctrl</kbd> + <kbd>F5</kbd>.
 
-### Executar app com breakpoints {:#run-app-with-breakpoints}
+### Run app with breakpoints
 
-1. Se desejar, defina breakpoints em seu código-fonte.
-1. Clique em **Run** <span aria-label="and then">></span> **Start Debugging**.
-   Você também pode pressionar <kbd>F5</kbd>.
-   A barra de status fica laranja para mostrar que você está em uma sessão de depuração.<br>
+1. If desired, set breakpoints in your source code.
+1. Click **Run** <span aria-label="and then">></span> **Start Debugging**.
+   You can also press <kbd>F5</kbd>.
+   The status bar turns orange to show you are in a debug session.<br>
    ![Debug console](/assets/images/docs/tools/vs-code/debug_console.png)
 
-   - A **Debug Sidebar** à esquerda mostra stack frames e variáveis.
-   - O painel **Debug Console** inferior mostra saída de log detalhada.
-   - A depuração é baseada em uma configuração de lançamento padrão.
-     Para personalizar, clique na engrenagem no topo da
-     **Debug Sidebar** para criar um arquivo `launch.json`.
-     Você pode então modificar os valores.
+   - The left **Debug Sidebar** shows stack frames and variables.
+   - The bottom **Debug Console** pane shows detailed logging output.
+   - Debugging is based on a default launch configuration.
+     To customize, click the cog at the top of the
+     **Debug Sidebar** to create a `launch.json` file.
+     You can then modify the values.
 
-### Executar app em modo debug, profile ou release {:#run-app-in-debug-profile-or-release-mode}
+### Run app in debug, profile, or release mode
 
-O Flutter oferece muitos modos de compilação diferentes para executar seu app.
-Você pode ler mais sobre eles em [modos de compilação do Flutter][Flutter's build modes].
+Flutter offers many different build modes to run your app in.
+You can read more about them in [Flutter's build modes][].
 
-1. Abra o arquivo `launch.json` no VS Code.
+1. Open the `launch.json` file in VS Code.
 
-   Se você não tiver um arquivo `launch.json`:
+   If you don't have a `launch.json` file:
 
    {: type="a"}
-   1. Vá para **View** <span aria-label="and then">></span> **Run**.
+   1. Go to **View** <span aria-label="and then">></span> **Run**.
 
-      Você também pode pressionar <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
+      You can also press <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
       <kbd>Shift</kbd> + <kbd>D</kbd>
 
-      O painel **Run and Debug** é exibido.
+      The **Run and Debug** panel displays.
 
-   1. Clique em **create a launch.json file**.
+   1. Click **create a launch.json file**.
 
-1. Na seção `configurations`,
-   altere a propriedade `flutterMode` para
-   o modo de compilação que você deseja atingir.
+1. In the `configurations` section,
+   change the `flutterMode` property to
+   the build mode you want to target.
 
-   Por exemplo, se você quiser executar em modo debug,
-   seu `launch.json` pode parecer com isto:
+   For example, if you want to run in debug mode,
+   your `launch.json` might look like this:
 
     ```json
     "configurations": [
@@ -247,172 +246,172 @@ Você pode ler mais sobre eles em [modos de compilação do Flutter][Flutter's b
     ]
     ```
 
-1. Execute o app através do painel **Run**.
+1. Run the app through the **Run** panel.
 
-## Ciclo de desenvolvimento de edição e atualização rápida {:#fast-edit-and-refresh-development-cycle}
+## Fast edit and refresh development cycle
 
-Flutter oferece um ciclo de desenvolvedor de primeira classe que permite
-ver o efeito de suas mudanças quase instantaneamente com o
-recurso _Stateful Hot Reload_.
-Para aprender mais, confira [Hot reload][Hot reload].
+Flutter offers a best-in-class developer cycle enabling you
+to see the effect of your changes almost instantly with the
+_Stateful Hot Reload_ feature.
+To learn more, check out [Hot reload][].
 
-## Depuração avançada {:#advanced-debugging}
+## Advanced debugging
 
-Você pode achar as seguintes dicas de depuração avançada úteis:
+You might find the following advanced debugging tips useful:
 
-### Depurando problemas de layout visual {:#debugging-visual-layout-issues}
+### Debugging visual layout issues
 
-Durante uma sessão de depuração,
-vários comandos de depuração adicionais são adicionados à
-[Command Palette][Command Palette] e ao [Flutter inspector][Flutter inspector].
-Quando o espaço é limitado, o ícone é usado como a versão visual
-do rótulo.
+During a debug session,
+several additional debugging commands are added to the
+[Command Palette][] and to the [Flutter inspector][].
+When space is limited, the icon is used as the visual
+version of the label.
 
 **Toggle Baseline Painting** ![Baseline painting icon](/assets/images/docs/tools/devtools/paint-baselines-icon.png){:.theme-icon width="20px"}
-: Faz com que cada RenderBox pinte uma linha em cada uma de suas baselines.
+: Causes each RenderBox to paint a line at each of its baselines.
 
 **Toggle Repaint Rainbow** ![Repaint rainbow icon](/assets/images/docs/tools/devtools/repaint-rainbow-icon.png){:.theme-icon width="20px"}
-: Mostra cores rotativas em camadas ao repintar.
+: Shows rotating colors on layers when repainting.
 
 **Toggle Slow Animations** ![Slow animations icon](/assets/images/docs/tools/devtools/slow-animations-icon.png){:.theme-icon width="20px"}
-: Diminui a velocidade das animações para permitir inspeção visual.
+: Slows down animations to enable visual inspection.
 
 **Toggle Debug Mode Banner** ![Debug mode banner icon](/assets/images/docs/tools/devtools/debug-mode-banner-icon.png){:width="20px"}
-: Oculta o banner de modo debug mesmo ao executar uma compilação de debug.
+: Hides the debug mode banner even when running a debug build.
 
-### Depurando bibliotecas externas {:#debugging-external-libraries}
+### Debugging external libraries
 
-Por padrão, a depuração de uma biblioteca externa está desabilitada
-na extensão Flutter. Para habilitar:
+By default, debugging an external library is disabled
+in the Flutter extension. To enable:
 
-1. Selecione **Settings > Extensions > Dart Configuration**.
-2. Marque a opção `Debug External Libraries`.
+1. Select **Settings > Extensions > Dart Configuration**.
+2. Check the `Debug External Libraries` option.
 
-## Dicas de edição para código Flutter {:#editing-tips-for-flutter-code}
+## Editing tips for Flutter code
 
-Se você tiver dicas adicionais que devemos compartilhar, [nos avise][let us know]!
+If you have additional tips we should share, [let us know][]!
 
 ### Assists & quick fixes
 
-Assists são mudanças de código relacionadas a um certo identificador de código.
-Vários destes estão disponíveis quando o cursor é colocado em um
-identificador de widget Flutter, conforme indicado pelo ícone de lâmpada amarela.
-Para invocar o assist, clique na lâmpada conforme mostrado na seguinte captura de tela:
+Assists are code changes related to a certain code identifier.
+A number of these are available when the cursor is placed on a
+Flutter widget identifier, as indicated by the yellow lightbulb icon.
+To invoke the assist, click the lightbulb as shown in the following screenshot:
 
 ![Code assists](/assets/images/docs/tools/vs-code/assists.png){:width="467px"}
 
-Você também pode pressionar <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>.</kbd>
+You can also press <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>.</kbd>
 
-Quick fixes são similares,
-apenas eles são mostrados com um pedaço de código que tem um erro e podem
-auxiliar na correção.
+Quick fixes are similar,
+only they are shown with a piece of code has an error and they
+can assist in correcting it.
 
 **Wrap with new widget assist**
-: Isso pode ser usado quando você tem um widget que deseja envolver
-  em um widget envolvente, por exemplo se você quiser envolver um
-  widget em um `Row` ou `Column`.
+: This can be used when you have a widget that you want to wrap
+  in a surrounding widget, for example if you want to wrap a
+  widget in a `Row` or `Column`.
 
 **Wrap widget list with new widget assist**
-: Similar ao assist acima, mas para envolver uma
-  lista de widgets existente ao invés de um widget individual.
+: Similar to the assist above, but for wrapping an existing
+  list of widgets rather than an individual widget.
 
 **Convert child to children assist**
-: Altera um argumento child para um argumento children,
-  e envolve o valor do argumento em uma lista.
+: Changes a child argument to a children argument,
+  and wraps the argument value in a list.
 
 **Convert StatelessWidget to StatefulWidget assist**
-: Altera a implementação de um `StatelessWidget` para a de
-  um `StatefulWidget`, criando a classe `State` e movendo
-  o código para lá.
+: Changes the implementation of a `StatelessWidget` to that of
+  a `StatefulWidget`, by creating the `State` class and moving
+  the code there.
 
 ### Snippets
 
-Snippets podem ser usados para acelerar a digitação de estruturas de código típicas.
-Eles são invocados digitando seu prefixo,
-e então selecionando na janela de completar código:
+Snippets can be used to speed up entering typical code structures.
+They are invoked by typing their prefix,
+and then selecting from the code completion window:
 ![Snippets](/assets/images/docs/tools/vs-code/snippets.png){:width="100%"}
 
-A extensão Flutter inclui os seguintes snippets:
+The Flutter extension includes the following snippets:
 
-- Prefixo `stless`: Crie uma nova subclasse de `StatelessWidget`.
-- Prefixo `stful`: Crie uma nova subclasse de `StatefulWidget`
-  e sua subclasse State associada.
-- Prefixo `stanim`: Crie uma nova subclasse de `StatefulWidget`,
-  e sua subclasse State associada incluindo um campo inicializado
-  com um `AnimationController`.
+- Prefix `stless`: Create a new subclass of `StatelessWidget`.
+- Prefix `stful`: Create a new subclass of `StatefulWidget`
+  and its associated State subclass.
+- Prefix `stanim`: Create a new subclass of `StatefulWidget`,
+  and its associated State subclass including a field initialized
+  with an `AnimationController`.
 
-A extensão Dart inclui os seguintes snippets:
+The Dart extension includes the following snippets:
 
-| Prefixo | Descrição | Exemplo de Código |
+| Prefix | Description | Code Example |
 |---|---|---|
-| `main` | Insere uma função main, usada como ponto de entrada. | `void main(List<String> args) {  }` |
-| `try` | Insere um bloco try/catch. | `try {  } catch (e) {  }` |
-| `if` | Insere uma declaração if. | `if (condition) {  }` |
-| `ife` | Insere uma declaração if com um bloco else. | `if (condition) {  } else {  }` |
-| `switch` | Insere uma declaração switch. | `switch (variable) { case value1:  break; case value2:  break; default:  }` |
-| `for` | Insere um loop for. | `for (var i = 0; i < 10; i++) {  }` |
-| `fori` | Insere um loop for-in. | `for (var item in list) {  }` |
-| `while` | Insere um loop while. | `while (condition) {  }` |
-| `do` | Insere um loop do-while. | `do {  } while (condition);` |
-| `fun` | Insere uma definição de função. | `void myFunction(String name) {  }` |
-| `class` | Insere uma definição de classe. | `class MyClass {  }` |
-| `typedef` | Insere um typedef. | `typedef MyFunction = void Function(String);` |
-| `test` | Insere um bloco de teste. | `test('My test description', () {  });` |
-| `group` | Insere um bloco de grupo de teste. | `group('My test group', () {  });` |
+| `main` | Insert a main function, used as an entry point. | `void main(List<String> args) {  }` |
+| `try` | Insert a try/catch block. | `try {  } catch (e) {  }` |
+| `if` | Insert an if statement. | `if (condition) {  }` |
+| `ife` | Insert an if statement with an else block. | `if (condition) {  } else {  }` |
+| `switch` | Insert a switch statement. | `switch (variable) { case value1:  break; case value2:  break; default:  }` |
+| `for` | Insert a for loop. | `for (var i = 0; i < 10; i++) {  }` |
+| `fori` | Insert a for-in loop. | `for (var item in list) {  }` |
+| `while` | Insert a while loop. | `while (condition) {  }` |
+| `do` | Insert a do-while loop. | `do {  } while (condition);` |
+| `fun` | Insert a function definition. | `void myFunction(String name) {  }` |
+| `class` | Insert a class definition. | `class MyClass {  }` |
+| `typedef` | Insert a typedef. | `typedef MyFunction = void Function(String);` |
+| `test` | Insert a test block. | `test('My test description', () {  });` |
+| `group` | Insert a test group block. | `group('My test group', () {  });` |
 
-Você também pode definir snippets customizados executando
-**Configure User Snippets** a partir da [Command Palette][Command Palette].
+You can also define custom snippets by executing
+**Configure User Snippets** from the [Command Palette][].
 
-### Atalhos de teclado {:#keyboard-shortcuts}
+### Keyboard shortcuts
 
 **Hot reload**
-: Para executar um hot reload durante uma sessão de depuração,
-  clique em **Hot Reload** na **Debug Toolbar**.
+: To perform a hot reload during a debug session,
+  click **Hot Reload** on the **Debug Toolbar**.
 
-  Você também pode pressionar <kbd>Ctrl</kbd> + <kbd>F5</kbd>
-  (<kbd>Cmd</kbd> + <kbd>F5</kbd>  no macOS).
+  You can also press <kbd>Ctrl</kbd> + <kbd>F5</kbd>
+  (<kbd>Cmd</kbd> + <kbd>F5</kbd>  on macOS).
 
-  Mapeamentos de teclado podem ser alterados executando o
-  comando **Open Keyboard Shortcuts** a partir da [Command Palette][Command Palette].
+  Keyboard mappings can be changed by executing the
+  **Open Keyboard Shortcuts** command from the [Command Palette][].
 
 ### Hot reload vs. hot restart
 
-Hot reload funciona injetando arquivos de código-fonte atualizados no
-Dart VM (Virtual Machine) em execução. Isso inclui não apenas
-adicionar novas classes, mas também adicionar métodos e campos a
-classes existentes, e alterar funções existentes.
-Alguns tipos de mudanças de código não podem ter hot reload, no entanto:
+Hot reload works by injecting updated source code files into the
+running Dart VM (Virtual Machine). This includes not only
+adding new classes, but also adding methods and fields to
+existing classes, and changing existing functions.
+A few types of code changes cannot be hot reloaded though:
 
-- Inicializadores de variáveis globais
-- Inicializadores de campos estáticos
-- O método `main()` do app
+- Global variable initializers
+- Static field initializers
+- The `main()` method of the app
 
-Para essas mudanças, reinicie seu app sem
-encerrar sua sessão de depuração. Para executar um hot restart,
-execute o comando **Flutter: Hot Restart** a partir da [Command Palette][Command Palette].
+For these changes, restart your app without
+ending your debugging session. To perform a hot restart,
+run the **Flutter: Hot Restart** command from the [Command Palette][].
 
-Você também pode pressionar
+You can also press
 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F5</kbd>
-ou <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>F5</kbd> no macOS.
+or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>F5</kbd> on macOS.
 
-### Personalize os rótulos de fechamento {: #closing-labels}
+### Customize closing labels {: #closing-labels}
 
-A extensão Dart exibe rótulos depois
-dos delimitadores de fechamento de construções de várias linhas, como
-invocações de construtores, chamadas de métodos e literais de lista.
-Os rótulos de fechamento são anotações do editor e não alteram o seu código-fonte,
-mesmo que o prefixo padrão ` // ` faça com que eles pareçam comentários.
+The Dart extension displays labels after
+the closing delimiters of multi-line constructs, such as
+constructor invocations, method calls, and list literals.
+Closing labels are editor annotations and don't change your source code,
+even though the default ` // ` prefix makes them look similar to comments.
 
-Para mudar o prefixo:
+To change the prefix:
 
-1.  Abra a [Command Palette][].
-1.  Selecione **Preferences: Open Settings (UI)**.
-1.  Pesquise por `dart.closingLabels`.
-1.  Em **Dart: Closing Labels Prefix**, digite o prefixo de sua preferência.
+1.  Open the [Command Palette][].
+1.  Select **Preferences: Open Settings (UI)**.
+1.  Search for `dart.closingLabels`.
+1.  In **Dart: Closing Labels Prefix**, enter your preferred prefix.
 
-Por exemplo, para remover a marcação de comentário mantendo
-o espaço entre o código e o rótulo,
-defina o prefixo como um único espaço (` `):
+For example, to remove the comment marker while
+keeping space between the code and label,
+set the prefix to a single space (` `):
 
 ```json
 {
@@ -420,50 +419,50 @@ defina o prefixo como um único espaço (` `):
 }
 ```
 
-Para ocultar os rótulos de fechamento, desative **Dart: Closing Labels**.
-Para a lista completa de opções dos rótulos de fechamento,
-consulte a [referência de configurações da extensão][closing-label-options].
+To hide closing labels, turn off **Dart: Closing Labels**.
+For the complete list of closing label options,
+see the [extension's settings reference][closing-label-options].
 
 [closing-label-options]: https://dartcode.org/docs/settings/#dartclosinglabels
 
 ## Flutter Property Editor {: #property-editor}
 
-O Flutter Property Editor é uma ferramenta poderosa fornecida pela [extensão
-Flutter][Flutter extension] que permite visualizar e modificar propriedades de widget diretamente de sua
-interface visual.
+The Flutter Property Editor is a powerful tool provided by the [Flutter
+extension][] that lets you view and modify widget properties directly from its
+visual interface.
 
-### Como abrir o Flutter Property Editor no VS Code {:#how-to-open-the-flutter-property-editor-in-vs-code}
+### How to open the Flutter Property Editor in VS Code
 
-1. Clique no **ícone** do Flutter Property Editor ![Flutter Property Editor VS Code icon](/assets/images/docs/tools/devtools/property-editor-icon-vscode.png){:width="20px"} na barra lateral do VS Code.
-2. O Flutter Property Editor será carregado no painel lateral.
-3. Por favor, consulte a [documentação][documentation] do Flutter Property Editor para um guia de uso detalhado.
+1. Click on the Flutter Property Editor **icon** ![Flutter Property Editor VS Code icon](/assets/images/docs/tools/devtools/property-editor-icon-vscode.png){:width="20px"} in the VS Code sidebar.
+2. The Flutter Property Editor will load in the side panel.
+3. Please refer to the Flutter Property Editor [documentation][] for a detailed usage guide.
 
 ![Flutter Property Editor side panel in VS Code](/assets/images/docs/tools/devtools/property-editor-vscode.png){:width="600px"}
 
 [Flutter extension]: https://marketplace.visualstudio.com/items?itemName=Dart-Code.flutter
 [documentation]: /tools/property-editor
 
-## Solução de problemas {:#troubleshooting}
+## Troubleshooting
 
-### Problemas conhecidos e feedback {:#known-issues-and-feedback}
+### Known issues and feedback
 
-Todos os bugs conhecidos são rastreados no issue tracker:
-[issue tracker de extensões Dart e Flutter no GitHub][issue tracker].
-Aceitamos feedback,
-tanto sobre bugs/problemas quanto solicitações de recursos.
+All known bugs are tracked in the issue tracker:
+[Dart and Flutter extensions GitHub issue tracker][issue tracker].
+We welcome feedback,
+both on bugs/issues and feature requests.
 
-Antes de registrar novos problemas:
+Prior to filing new issues:
 
-- Faça uma busca rápida nos issue trackers para ver se o
-  problema já está sendo rastreado.
-- Certifique-se de estar [atualizado][updating] com a versão mais recente
-  do plugin.
+- Do a quick search in the issue trackers to see if the
+  issue is already tracked.
+- Make sure you are [up to date](#updating) with the most recent
+  version of the plugin.
 
-Ao registrar novos problemas, inclua a saída do [flutter doctor][flutter doctor].
+When filing new issues, include [flutter doctor][] output.
 
 [Command Palette]: https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette
 [DevTools]: /tools/devtools
-[flutter doctor]: /resources/bug-reports/#provide-some-flutter-diagnostics
+[flutter doctor]: /resources/bug-reports#provide-some-flutter-diagnostics
 [Flutter inspector]: /tools/devtools/inspector
 [Flutter's build modes]: /testing/build-modes
 [Hot reload]: /tools/hot-reload
@@ -471,4 +470,3 @@ Ao registrar novos problemas, inclua a saída do [flutter doctor][flutter doctor
 [issue tracker]: https://github.com/Dart-Code/Dart-Code/issues
 [Running DevTools from VS Code]: /tools/devtools/vscode
 [VS Code status bar]: /assets/images/docs/tools/vs-code/device_status_bar.png
-[updating]: #updating

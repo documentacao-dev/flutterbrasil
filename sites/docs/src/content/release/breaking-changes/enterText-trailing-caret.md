@@ -1,76 +1,75 @@
 ---
-title: Alterar o método enterText para mover o cursor para o final do texto de entrada
+title: Change the enterText method to move the caret to the end of the input text
 description: >
-  WidgetTester.enterText e TestTextInput.enterText agora
-  movem o cursor para o final do texto de entrada.
-ia-translate: true
+  WidgetTester.enterText and TestTextInput.enterText now
+  move the caret to the end of the input text.
 ---
 
 {% render "docs/breaking-changes.md" %}
 
 ## Summary
 
-Os métodos `WidgetTester.enterText` e `TestTextInput.enterText`
-agora movem o cursor para o final do texto de entrada.
+The `WidgetTester.enterText` and `TestTextInput.enterText` methods
+now move the caret to the end of the input text.
 
 ## Context
 
-O cursor indica o ponto de inserção dentro do texto atual em um
-campo de entrada ativo. Normalmente, quando um novo caractere é inserido, o
-cursor permanece imediatamente após ele. No Flutter, a posição do cursor é
-representada por uma seleção colapsada. Quando a seleção é inválida,
-geralmente o usuário não conseguirá modificar ou adicionar texto até que ele
-altere a seleção para um valor válido.
+The caret indicates the insertion point within the current text in an
+active input field. Typically, when a new character is entered, the
+caret stays immediately after it. In Flutter the caret position is
+represented by a collapsed selection. When the selection is invalid,
+usually the user won't be able to modify or add text until they
+change the selection to a valid value.
 
-`WidgetTester.enterText` e `TestTextInput.enterText` são 2 métodos
-usados em testes para substituir o conteúdo do campo de texto alvo. Antes
-desta mudança, `WidgetTester.enterText` e `TestTextInput.enterText`
-definiam a seleção para um intervalo inválido (-1, -1), indicando que não há
-seleção ou cursor. Isso contradiz o comportamento típico de um
-campo de entrada.
+`WidgetTester.enterText` and `TestTextInput.enterText` are 2 methods
+used in tests to replace the content of the target text field. Prior
+to this change, `WidgetTester.enterText` and `TestTextInput.enterText`
+set the selection to an invalid range (-1, -1), indicating there's
+no selection or caret. This contradicts the typical behavior of an
+input field.
 
 ## Description of change
 
-Além de substituir o texto pelo texto fornecido,
-`WidgetTester.enterText` e `TestTextInput.enterText` agora definem a
-seleção como `TextSelection.collapsed(offset: text.length)`, em vez de
-`TextSelection.collapsed(offset: -1)`.
+In addition to replacing the text with the supplied text,
+`WidgetTester.enterText` and `TestTextInput.enterText` now set the
+selection to `TextSelection.collapsed(offset: text.length)`, instead
+of `TextSelection.collapsed(offset: -1)`.
 
 ## Migration guide
 
-Deve ser muito incomum que testes tenham que depender do
-comportamento anterior de `enterText`, já que geralmente a seleção
-não deve ser inválida. **Considere alterar os valores esperados dos
-seus testes para adotar a mudança de `enterText`.**
+It should be very uncommon for tests to have to rely on the
+previous behavior of `enterText`, since usually the selection
+should not be invalid. **Consider changing the expected values of
+your tests to adopt the `enterText` change.**
 
-Falhas de teste comuns que esta mudança pode introduzir incluem:
+Common test failures this change may introduce includes:
 
-- Falhas de testes Golden:
+- Golden test failures:
 
-  O cursor aparece no final do texto, em vez de antes do
-  texto antes da mudança.
+  The caret appears at the end of the text, as opposed to before
+  the text prior to the change.
 
-- `TextEditingValue.selection` diferente após chamar `enterText`:
+- Different `TextEditingValue.selection` after calling `enterText`:
 
-  O `TextEditingValue` do campo de texto agora tem uma
-  seleção colapsada com um offset não negativo, em vez de
-  `TextSelection.collapsed(offset: -1)` antes da mudança.
-  Por exemplo, você pode ver
+  The text field's `TextEditingValue` now has a collapsed
+  selection with a non-negative offset, as opposed to
+  `TextSelection.collapsed(offset: -1)` prior to the change.
+  For instance, you may see
   `expect(controller.value.selection.baseOffset, -1);`
-  falhando após chamadas de `enterText`.
+  failing after `enterText` calls.
 
-Se seus testes precisam depender de definir a seleção como inválida,
-o comportamento anterior pode ser alcançado usando `updateEditingValue`:
+If your tests have to rely on setting the selection to invalid,
+the previous behavior can be achieved using `updateEditingValue`:
 
 ### `TestTextInput.enterText`
 
-Código antes da migração:
+Code before migration:
 
 ```dart
 await testTextInput.enterText(text);
 ```
 
-Código após a migração:
+Code after migration:
 
 ```dart
 await testTextInput.updateEditingValue(TextEditingValue(
@@ -80,13 +79,13 @@ await testTextInput.updateEditingValue(TextEditingValue(
 
 ### `WidgetTester.enterText`
 
-Código antes da migração:
+Code before migration:
 
 ```dart
 await tester.enterText(finder, text);
 ```
 
-Código após a migração:
+Code after migration:
 
 ```dart
 await tester.showKeyboard(finder);
@@ -98,21 +97,21 @@ await tester.idle();
 
 ## Timeline
 
-Adicionado na versão: 2.1.0-13.0.pre<br>
-Na versão estável: 2.5
+Landed in version: 2.1.0-13.0.pre<br>
+In stable release: 2.5
 
 ## References
 
-Documentação da API:
+API documentation:
 
 * [`WidgetTester.enterText`][]
 * [`TestTextInput.enterText`][]
 
-Issues relevantes:
+Relevant issues:
 
 * [Issue 79494][]
 
-PR relevante:
+Relevant PR:
 
 * [enterText to move the caret to the end][]
 

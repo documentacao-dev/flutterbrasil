@@ -17,7 +17,7 @@ Para saber mais sobre como otimizar os tempos de carregamento inicial,
 leia o post do blog do Flutter
 [Melhores práticas para otimizar a velocidade de carregamento do Flutter web][article].
 
-[article]: {{site.flutter-blog}}/best-practices-for-optimizing-flutter-web-loading-speed-7cc0df14ce5c
+[article]: {{site.flutter-blog}}/best-practices-for-optimizing-flutter-web-loading-speed
 :::
 
 Para emitir eventos de timeline personalizados no código Dart, use as APIs

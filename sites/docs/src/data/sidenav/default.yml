@@ -1,680 +1,680 @@
-- header: Primeiros passos
+- header: Get started
 
-- title: Instalar Flutter
+- title: Install Flutter
   permalink: /install
-- title: Aprender Flutter
+- title: Learn Flutter
   permalink: /learn
 
 - divider
-- header: Interface do usuário
+- header: User interface
 
-- title: Introdução
+- title: Introduction
   permalink: /ui
   icon: palette
-- title: Catálogo de widgets
+- title: Widget catalog
   permalink: /ui/widgets
   icon: view_module
   children:
-    - title: Visão geral
+    - title: Overview
       permalink: /ui/widgets
-    - title: Sistemas de design
+    - title: Design systems
       expanded: false
       children:
         - title: Cupertino
           permalink: /ui/widgets/cupertino
         - title: Material
           permalink: /ui/widgets/material
-    - title: Widgets base
+    - title: Base widgets
       expanded: false
       children:
-        - title: Acessibilidade
+        - title: Accessibility
           permalink: /ui/widgets/accessibility
-        - title: Animação
+        - title: Animation
           permalink: /ui/widgets/animation
         - title: Assets
           permalink: /ui/widgets/assets
         - title: Async
           permalink: /ui/widgets/async
-        - title: Básicos
+        - title: Basics
           permalink: /ui/widgets/basics
         - title: Input
           permalink: /ui/widgets/input
-        - title: Interação
+        - title: Interaction
           permalink: /ui/widgets/interaction
         - title: Layout
           permalink: /ui/widgets/layout
-        - title: Pintura
+        - title: Painting
           permalink: /ui/widgets/painting
-        - title: Rolagem
+        - title: Scrolling
           permalink: /ui/widgets/scrolling
-        - title: Estilização
+        - title: Styling
           permalink: /ui/widgets/styling
-        - title: Texto
+        - title: Text
           permalink: /ui/widgets/text
 - title: Layout
   permalink: /ui/layout
   icon: view_quilt
   children:
-    - title: Introdução
+    - title: Introduction
       permalink: /ui/layout
-    - title: Construa um layout
+    - title: Build a layout
       permalink: /ui/layout/tutorial
-    - title: Listas e grades
+    - title: Lists & grids
       permalink: /ui/layout/lists
       children:
-        - title: Crie e use listas
+        - title: Create and use lists
           permalink: /cookbook/lists/basic-list
-        - title: Crie uma lista horizontal
+        - title: Create a horizontal list
           permalink: /cookbook/lists/horizontal-list
-        - title: Crie uma visualização de grade
+        - title: Create a grid view
           permalink: /cookbook/lists/grid-lists
-        - title: Crie listas com diferentes tipos de itens
+        - title: Create lists with different types of items
           permalink: /cookbook/lists/mixed-list
-        - title: Crie listas com itens espaçados
+        - title: Create lists with spaced items
           permalink: /cookbook/lists/spaced-items
-        - title: Trabalhe com listas longas
+        - title: Work with long lists
           permalink: /cookbook/lists/long-lists
-    - title: Rolagem
+    - title: Scrolling
       permalink: /ui/layout/scrolling
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /ui/layout/scrolling
-        - title: Use slivers para obter rolagem sofisticada
+        - title: Use slivers to achieve fancy scrolling
           permalink: /ui/layout/scrolling/slivers
-        - title: Coloque uma app bar flutuante acima de uma lista
+        - title: Place a floating app bar above a list
           permalink: /cookbook/lists/floating-app-bar
-        - title: Crie um efeito parallax de rolagem
+        - title: Create a scrolling parallax effect
           permalink: /cookbook/effects/parallax-scrolling
 
-- title: Design adaptativo e responsivo
+- title: Adaptive & responsive design
   permalink: /ui/adaptive-responsive
   icon: devices
   children:
-    - title: Visão geral
+    - title: Overview
       permalink: /ui/adaptive-responsive
-    - title: Abordagem geral
+    - title: General approach
       permalink: /ui/adaptive-responsive/general
-    - title: SafeArea e MediaQuery
+    - title: SafeArea & MediaQuery
       permalink: /ui/adaptive-responsive/safearea-mediaquery
-    - title: Telas grandes e dobráveis
+    - title: Large screens & foldables
       permalink: /ui/adaptive-responsive/large-screens
-    - title: Entrada do usuário e acessibilidade
+    - title: User input & accessibility
       permalink: /ui/adaptive-responsive/input
-    - title: Capacidades e políticas
+    - title: Capabilities & policies
       permalink: /ui/adaptive-responsive/capabilities
-    - title: Adaptações automáticas de plataforma
+    - title: Automatic platform adaptations
       permalink: /ui/adaptive-responsive/platform-adaptations
-    - title: Melhores práticas
+    - title: Best practices
       permalink: /ui/adaptive-responsive/best-practices
-    - title: Recursos adicionais
+    - title: Additional resources
       permalink: /ui/adaptive-responsive/more-info
-- title: Design e temas
+- title: Design & theming
   permalink: /ui/design
   icon: palette
   children:
-    - title: Compartilhe estilos com temas
+    - title: Share styles with themes
       permalink: /cookbook/design/themes
     - title: Material design
       permalink: /ui/design/material
     - title: Cupertino design
       permalink: /ui/design/cupertino
-    - title: Texto
+    - title: Text
       permalink: /ui/design/text
       children:
-        - title: Fontes e tipografia
+        - title: Fonts & typography
           permalink: /ui/design/text/typography
-        - title: Use uma fonte personalizada
+        - title: Use a custom font
           permalink: /cookbook/design/fonts
-        - title: Exporte fontes de um pacote
+        - title: Export fonts from a package
           permalink: /cookbook/design/package-fonts
-        - title: Pacote Google Fonts
+        - title: Google Fonts package
           permalink: https://pub.dev/packages/google_fonts
       # Consider renaming this 'Custom drawing & graphics'
       # once more docs are added
-    - title: Gráficos personalizados
+    - title: Custom graphics
       permalink: /ui/design/graphics
       children:
-        - title: Use fragment shaders personalizados
+        - title: Use custom fragment shaders
           permalink: /ui/design/graphics/fragment-shaders
 
-- title: Interatividade
+- title: Interactivity
   permalink: /ui/interactivity
   icon: touch_app
   children:
-    - title: Adicione interatividade ao seu app
+    - title: Add interactivity to your app
       permalink: /ui/interactivity
-    - title: Gestos
+    - title: Gestures
       permalink: /ui/interactivity/gestures
       children:
-        - title: Introdução
+        - title: Introduction
           permalink: /ui/interactivity/gestures
-        - title: Lide com toques
+        - title: Handle taps
           permalink: /cookbook/gestures/handling-taps
-        - title: Arraste um objeto para fora de um app
+        - title: Drag an object outside an app
           permalink: /ui/interactivity/gestures/drag-outside
-        - title: Arraste um elemento UI dentro de um app
+        - title: Drag a UI element within an app
           permalink: /cookbook/effects/drag-a-widget
-        - title: Adicione ripples touch do Material
+        - title: Add Material touch ripples
           permalink: /cookbook/gestures/ripples
-        - title: Implemente swipe para dispensar
+        - title: Implement swipe to dismiss
           permalink: /cookbook/gestures/dismissible
-    - title: Input e formulários
+    - title: Input & forms
       permalink: /ui/interactivity/input
       children:
-        - title: Crie e estilize um campo de texto
+        - title: Create and style a text field
           permalink: /cookbook/forms/text-input
-        - title: Recupere o valor de um campo de texto
+        - title: Retrieve the value of a text field
           permalink: /cookbook/forms/retrieve-input
-        - title: Lide com mudanças em um campo de texto
+        - title: Handle changes to a text field
           permalink: /cookbook/forms/text-field-changes
-        - title: Gerencie foco em campos de texto
+        - title: Manage focus in text fields
           permalink: /cookbook/forms/focus
-        - title: Construa um formulário com validação
+        - title: Build a form with validation
           permalink: /cookbook/forms/validation
-    - title: Exiba uma snackbar
+    - title: Display a snackbar
       permalink: /cookbook/design/snackbars
-    - title: Implemente ações e atalhos
+    - title: Implement actions & shortcuts
       permalink: /ui/interactivity/actions-and-shortcuts
-    - title: Gerencie foco do teclado
+    - title: Manage keyboard focus
       permalink: /ui/interactivity/focus
 
-- title: Assets e mídia
+- title: Assets & media
   permalink: /ui/assets
   icon: photo_library
   children:
-    - title: Adicione assets e imagens
+    - title: Add assets and images
       permalink: /ui/assets/assets-and-images
-    - title: Exiba imagens da internet
+    - title: Display images from the internet
       permalink: /cookbook/images/network-image
-    - title: Fade in de imagens com um placeholder
+    - title: Fade in images with a placeholder
       permalink: /cookbook/images/fading-in-images
-    - title: Reproduza e pause um vídeo
+    - title: Play and pause a video
       permalink: /cookbook/plugins/play-video
-    - title: Transforme assets em tempo de compilação
+    - title: Transform assets at build time
       permalink: /ui/assets/asset-transformation
 
-- title: Navegação e roteamento
+- title: Navigation & routing
   permalink: /ui/navigation
   icon: alt_route
   children:
-    - title: Visão geral
+    - title: Overview
       permalink: /ui/navigation
-    - title: Adicione abas ao seu app
+    - title: Add tabs to your app
       permalink: /cookbook/design/tabs
-    - title: Navegue para uma nova tela e volte
+    - title: Navigate to a new screen and back
       permalink: /cookbook/navigation/navigation-basics
-    - title: Envie dados para uma nova tela
+    - title: Send data to a new screen
       permalink: /cookbook/navigation/passing-data
-    - title: Retorne dados de uma tela
+    - title: Return data from a screen
       permalink: /cookbook/navigation/returning-data
-    - title: Adicione uma drawer a uma tela
+    - title: Add a drawer to a screen
       permalink: /cookbook/design/drawer
-    - title: Exiba uma sheet Cupertino
+    - title: Display a Cupertino sheet
       permalink: /cookbook/design/cupertino-sheets
-    - title: Configure deep linking
+    - title: Set up deep linking
       permalink: /ui/navigation/deep-linking
-    - title: Configure app links para Android
+    - title: Set up app links for Android
       permalink: /cookbook/navigation/set-up-app-links
-    - title: Configure universal links para iOS
+    - title: Set up universal links for iOS
       permalink: /cookbook/navigation/set-up-universal-links
-    - title: Configure estratégias de URL web
+    - title: Configure web URL strategies
       permalink: /ui/navigation/url-strategies
 
-- title: Animações e transições
+- title: Animations & transitions
   permalink: /ui/animations
   icon: animation
   children:
-    - title: Introdução
+    - title: Introduction
       permalink: /ui/animations
     - title: Tutorial
       permalink: /ui/animations/tutorial
-    - title: Animações implícitas
+    - title: Implicit animations
       permalink: /ui/animations/implicit-animations
-    - title: Anime as propriedades de um container
+    - title: Animate the properties of a container
       permalink: /cookbook/animation/animated-container
-    - title: Fade in e out de um widget
+    - title: Fade a widget in and out
       permalink: /cookbook/animation/opacity-animation
-    - title: Animações Hero
+    - title: Hero animations
       permalink: /ui/animations/hero-animations
-    - title: Anime uma transição de rota de página
+    - title: Animate a page route transition
       permalink: /cookbook/animation/page-route-animation
-    - title: Anime usando uma simulação física
+    - title: Animate using a physics simulation
       permalink: /cookbook/animation/physics-simulation
-    - title: Animações escalonadas
+    - title: Staggered animations
       permalink: /ui/animations/staggered-animations
-    - title: Crie uma animação de menu escalonado
+    - title: Create a staggered menu animation
       permalink: /cookbook/effects/staggered-menu-animation
-    - title: Visão geral da API
+    - title: API overview
       permalink: /ui/animations/overview
 
-- title: Acessibilidade
+- title: Accessibility
   permalink: /ui/accessibility
   icon: accessibility
   children:
-    - title: Introdução
+    - title: Introduction
       permalink: /ui/accessibility
-    - title: Design e estilização de UI
+    - title: UI design & styling
       permalink: /ui/accessibility/ui-design-and-styling
-    - title: Tecnologias assistivas
+    - title: Assistive technologies
       permalink: /ui/accessibility/assistive-technologies
-    - title: Testes de acessibilidade
+    - title: Accessibility testing
       permalink: /ui/accessibility/accessibility-testing
-    - title: Acessibilidade web
+    - title: Web accessibility
       permalink: /ui/accessibility/web-accessibility
 
-- title: Internacionalização
+- title: Internationalization
   permalink: /ui/internationalization
   icon: translate
 
 - divider
-- header: Além da UI
+- header: Beyond UI
 
 
-- title: Dados e backend
+- title: Data & backend
   permalink: /data-and-backend
   icon: storage
   children:
-    - title: Gerenciamento de estado
+    - title: State management
       permalink: /data-and-backend/state-mgmt
       children:
-        - title: Introdução
+        - title: Introduction
           permalink: /data-and-backend/state-mgmt/intro
-        - title: Pense declarativamente
+        - title: Think declaratively
           permalink: /data-and-backend/state-mgmt/declarative
-        - title: Estado efêmero vs estado do app
+        - title: Ephemeral vs app state
           permalink: /data-and-backend/state-mgmt/ephemeral-vs-app
-        - title: Gerenciamento simples de estado do app
+        - title: Simple app state management
           permalink: /data-and-backend/state-mgmt/simple
-        - title: Opções
+        - title: Options
           permalink: /data-and-backend/state-mgmt/options
-    - title: Networking e http
+    - title: Networking & http
       permalink: /data-and-backend/networking
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /data-and-backend/networking
-        - title: Busque dados da internet
+        - title: Fetch data from the internet
           permalink: /cookbook/networking/fetch-data
-        - title: Faça requisições autenticadas
+        - title: Make authenticated requests
           permalink: /cookbook/networking/authenticated-requests
-        - title: Envie dados para a internet
+        - title: Send data to the internet
           permalink: /cookbook/networking/send-data
-        - title: Atualize dados pela internet
+        - title: Update data over the internet
           permalink: /cookbook/networking/update-data
-        - title: Delete dados na internet
+        - title: Delete data on the internet
           permalink: /cookbook/networking/delete-data
-        - title: Comunique-se com WebSockets
+        - title: Communicate with WebSockets
           permalink: /cookbook/networking/web-sockets
-    - title: Serialização
+    - title: Serialization
       permalink: /data-and-backend/serialization
       children:
-        - title: Serialização JSON
+        - title: JSON serialization
           permalink: /data-and-backend/serialization/json
-        - title: Parse JSON em background
+        - title: Parse JSON in the background
           permalink: /cookbook/networking/background-parsing
-    - title: Persistência
+    - title: Persistence
       permalink: /data-and-backend/persistence
       children:
-        - title: Escolha um banco de dados
+        - title: Choose a database
           permalink: /data-and-backend/persistence/choose-a-database
-        - title: Armazene dados chave-valor em disco
+        - title: Store key-value data on disk
           permalink: /cookbook/persistence/key-value
-        - title: Leia e escreva arquivos
+        - title: Read and write files
           permalink: /cookbook/persistence/reading-writing-files
-        - title: Persista dados com SQLite
+        - title: Persist data with SQLite
           permalink: /cookbook/persistence/sqlite
     - title: Firebase
       permalink: /data-and-backend/firebase
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /data-and-backend/firebase
-        - title: Adicione Firebase ao seu app Flutter
+        - title: Add Firebase to your Flutter app
           permalink: https://firebase.google.com/docs/flutter/setup
-    - title: APIs Google
+    - title: Google APIs
       permalink: /data-and-backend/google-apis
 
-- title: Arquitetura de app
+- title: App architecture
   permalink: /app-architecture
   icon: account_tree
   children:
-    - title: Introdução
+    - title: Introduction
       permalink: /app-architecture
-    - title: Conceitos de arquitetura
+    - title: Architecture concepts
       permalink: /app-architecture/concepts
-    - title: Guia para arquitetura de app
+    - title: Guide to app architecture
       permalink: /app-architecture/guide
-    - title: Estudo de caso de arquitetura
+    - title: Architecture case study
       permalink: /app-architecture/case-study
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /app-architecture/case-study
-        - title: Camada UI
+        - title: UI layer
           permalink: /app-architecture/case-study/ui-layer
-        - title: Camada de dados
+        - title: Data layer
           permalink: /app-architecture/case-study/data-layer
-        - title: Injeção de dependência
+        - title: Dependency injection
           permalink: /app-architecture/case-study/dependency-injection
-        - title: Testando cada camada
+        - title: Testing each layer
           permalink: /app-architecture/case-study/testing
 
-    - title: Recomendações
+    - title: Recommendations
       permalink: /app-architecture/recommendations
-    - title: Padrões de design
+    - title: Design patterns
       permalink: /app-architecture/design-patterns
 
-- title: Interoperabilidade nativa
+- title: Native interop
   permalink: /interop
   icon: alt_route
   children:
-    - title: Visão geral
+    - title: Overview
       permalink: /interop
     - title: Pigeon
       permalink: /interop/pigeon
     - title: FFIgen
       permalink: /interop/ffigen
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /interop/ffigen
         - title: "dart:ffi"
           permalink: /interop/dart-ffi
-        - title: Vincule a código nativo
+        - title: Bind to native code
           permalink: /interop/bind-native-code
     - title: JNIgen
       permalink: /interop/jnigen
     - title: Platform channels
       permalink: /platform-integration/platform-channels
 
-- title: Integração de plataforma
+- title: Platform integration
   permalink: /platform-integration
   icon: integration_instructions
   children:
-    - title: Plataformas suportadas
+    - title: Supported platforms
       permalink: /reference/supported-platforms
-    - title: Construa apps desktop com Flutter
+    - title: Build desktop apps with Flutter
       permalink: /platform-integration/desktop
     - title: Android
       permalink: /platform-integration/android
       children:
-        - title: Configure desenvolvimento Android
+        - title: Set up Android development
           permalink: /platform-integration/android/setup
-        - title: Adicione uma splash screen
+        - title: Add a splash screen
           permalink: /platform-integration/android/splash-screen
-        - title: Adicione back preditivo
+        - title: Add predictive back
           permalink: /platform-integration/android/predictive-back
-        - title: Hospede uma view nativa Android
+        - title: Host a native Android view
           permalink: /platform-integration/android/platform-views
-        - title: Chamando APIs JetPack
+        - title: Calling JetPack APIs
           permalink: /platform-integration/android/call-jetpack-apis
-        - title: Lance uma activity Jetpack Compose
+        - title: Launch a Jetpack Compose activity
           permalink: /platform-integration/android/compose-activity
-        - title: Restaure estado no Android
+        - title: Restore state on Android
           permalink: /platform-integration/android/restore-state-android
-        - title: Desenvolva para ChromeOS com Android
+        - title: Target ChromeOS with Android
           permalink: /platform-integration/android/chromeos
-        - title: Proteja o conteúdo sensível do seu app
+        - title: Protect your app's sensitive content
           permalink: /platform-integration/android/sensitive-content
-        - title: Solicite permissões de rede local
+        - title: Request local network permissions
           permalink: /platform-integration/android/local-network-permission
     - title: iOS
       permalink: /platform-integration/ios
       children:
-        - title: Configure desenvolvimento iOS
+        - title: Set up iOS development
           permalink: /platform-integration/ios/setup
-        - title: Aproveite as bibliotecas do sistema Apple
+        - title: Leverage Apple's system libraries
           permalink: /platform-integration/ios/apple-frameworks
-        - title: Adicione uma launch screen
+        - title: Add a launch screen
           permalink: /platform-integration/ios/launch-screen
-        - title: Adicione suporte a iOS App Clip
+        - title: Add iOS App Clip support
           permalink: /platform-integration/ios/ios-app-clip
-        - title: Adicione extensões de app iOS
+        - title: Add iOS app extensions
           permalink: /platform-integration/ios/app-extensions
-        - title: Hospede uma view nativa iOS
+        - title: Host a native iOS view
           permalink: /platform-integration/ios/platform-views
-        - title: Habilite depuração no iOS
+        - title: Enable debugging on iOS
           permalink: /platform-integration/ios/ios-debugging
-        - title: Restaure estado no iOS
+        - title: Restore state on iOS
           permalink: /platform-integration/ios/restore-state-ios
     - title: Linux
       permalink: /platform-integration/linux
       children:
-        - title: Configure desenvolvimento Linux
+        - title: Set up Linux development
           permalink: /platform-integration/linux/setup
-        - title: Construa um app Linux
+        - title: Build a Linux app
           permalink: /platform-integration/linux/building
     - title: macOS
       permalink: /platform-integration/macos
       children:
-        - title: Configure desenvolvimento macOS
+        - title: Set up macOS development
           permalink: /platform-integration/macos/setup
-        - title: Construa um app macOS
+        - title: Build a macOS app
           permalink: /platform-integration/macos/building
-        - title: Hospede uma view nativa macOS
+        - title: Host a native macOS view
           permalink: /platform-integration/macos/platform-views
     - title: Web
       permalink: /platform-integration/web
       children:
-        - title: Suporte web no Flutter
+        - title: Web support in Flutter
           permalink: /platform-integration/web
-        - title: Configure desenvolvimento web
+        - title: Set up web development
           permalink: /platform-integration/web/setup
-        - title: Configure um arquivo de configuração
+        - title: Set up a configuration file
           permalink: /platform-integration/web/web-dev-config-file
-        - title: Construa um app web
+        - title: Build a web app
           permalink: /platform-integration/web/building
-        - title: Compile para WebAssembly
+        - title: Compile to WebAssembly
           permalink: /platform-integration/web/wasm
-        - title: Personalize inicialização do app
+        - title: Customize app initialization
           permalink: /platform-integration/web/initialization
-        - title: Adicione Flutter a qualquer app web
+        - title: Add Flutter to any web app
           permalink: /platform-integration/web/embedding-flutter-web
-        - title: Conteúdo web no Flutter
+        - title: Web content in Flutter
           permalink: /platform-integration/web/web-content-in-flutter
-        - title: Exiba imagens na web
+        - title: Display images on the web
           permalink: /platform-integration/web/web-images
-        - title: FAQ web
+        - title: Web FAQ
           permalink: /platform-integration/web/faq
     - title: Windows
       permalink: /platform-integration/windows
       children:
-        - title: Configure desenvolvimento Windows
+        - title: Set up Windows development
           permalink: /platform-integration/windows/setup
-        - title: Construa um app Windows
+        - title: Build a Windows app
           permalink: /platform-integration/windows/building
 
-- title: Pacotes e plugins
+- title: Packages & plugins
   permalink: /packages-and-plugins
   icon: extension
   children:
-    - title: Use pacotes e plugins
+    - title: Use packages & plugins
       permalink: /packages-and-plugins/using-packages
-    - title: Gerenciamento de dependências de pacotes
+    - title: Package dependency management
       permalink: /packages-and-plugins/dependency-management
-    - title: Desenvolva pacotes e plugins
+    - title: Develop packages & plugins
       permalink: /packages-and-plugins/developing-packages
-    - title: Distribua skills com pacotes
+    - title: Ship skills with packages
       permalink: https://dart.dev/tools/pub/package-skills
     - title: Swift Package Manager
       permalink: /packages-and-plugins/swift-package-manager
       children:
-        - title: Para desenvolvedores de app
+        - title: For app developers
           permalink: /packages-and-plugins/swift-package-manager/for-app-developers
-        - title: Para autores de plugin
+        - title: For plugin authors
           permalink: /packages-and-plugins/swift-package-manager/for-plugin-authors
     - divider
     - title: Flutter Favorites
       permalink: /packages-and-plugins/favorites
-    - title: Repositório de pacotes
+    - title: Package repository
       permalink: https://pub.dev/flutter
 
-- title: Testes e depuração
+- title: Testing & debugging
   permalink: /testing
   icon: bug_report
   children:
-    - header: Testes
-    - title: Visão geral
+    - header: Testing
+    - title: Overview
       permalink: /testing/overview
-    - title: Testes unitários
+    - title: Unit testing
       children:
-        - title: Introdução
+        - title: Introduction
           permalink: /cookbook/testing/unit/introduction
-        - title: Mock de dependências
+        - title: Mock dependencies
           permalink: /cookbook/testing/unit/mocking
-    - title: Testes de widget
+    - title: Widget testing
       children:
-        - title: Introdução
+        - title: Introduction
           permalink: /cookbook/testing/widget/introduction
-        - title: Encontre widgets
+        - title: Find widgets
           permalink: /cookbook/testing/widget/finders
-        - title: Simule rolagem
+        - title: Simulate scrolling
           permalink: /cookbook/testing/widget/scrolling
-        - title: Simule interação do usuário
+        - title: Simulate user interaction
           permalink: /cookbook/testing/widget/tap-drag
-    - title: Testes de integração
+    - title: Integration testing
       children:
-        - title: Introdução
+        - title: Introduction
           permalink: /cookbook/testing/integration/introduction
-        - title: Escreva e execute um teste de integração
+        - title: Write and run an integration test
           permalink: /testing/integration-tests
-        - title: Profile de um teste de integração
+        - title: Profile an integration test
           permalink: /cookbook/testing/integration/profiling
-    - title: Teste um plugin
+    - title: Test a plugin
       permalink: /testing/testing-plugins
-    - title: Lide com código de plugin em testes
+    - title: Handle plugin code in tests
       permalink: /testing/plugins-in-tests
-    - header: Depuração
-    - title: Ferramentas de depuração
+    - header: Debugging
+    - title: Debugging tools
       permalink: /testing/debugging
-    - title: Depure seu app programaticamente
+    - title: Debug your app programmatically
       permalink: /testing/code-debugging
-    - title: Use um debugger de linguagem nativa
+    - title: Use a native language debugger
       permalink: /testing/native-debugging
-    - title: Erros comuns do Flutter
+    - title: Common Flutter errors
       permalink: /testing/common-errors
-    - title: Lide com erros
+    - title: Handle errors
       permalink: /testing/errors
-    - title: Reporte erros a um serviço
+    - title: Report errors to a service
       permalink: /cookbook/maintenance/error-reporting
 
-- title: Performance e otimização
+- title: Performance & optimization
   permalink: /perf
   icon: speed
   children:
-    - title: Visão geral
+    - title: Overview
       permalink: /perf
     - title: Impeller
       permalink: /perf/impeller
-    - title: Anti-aliasing do Impeller
+    - title: Impeller anti-aliasing
       permalink: /perf/antialiasing
-    - title: Melhores práticas de performance
+    - title: Performance best practices
       permalink: /perf/best-practices
-    - title: Tamanho do app
+    - title: App size
       permalink: /perf/app-size
-    - title: Componentes diferidos
+    - title: Deferred components
       permalink: /perf/deferred-components
     #    - title: Memory
     #      permalink: /perf/memory
     #    - title: Power usage
     #      permalink: /perf/power
-    - title: Performance de renderização
+    - title: Rendering performance
       permalink: /perf/rendering-performance
-    - title: Profiling de performance
+    - title: Performance profiling
       permalink: /perf/ui-performance
-    - title: Profiling de performance para web
+    - title: Performance profiling for web
       permalink: /perf/web-performance
-    - title: Métricas de performance
+    - title: Performance metrics
       permalink: /perf/metrics
-    - title: Concorrência e isolates
+    - title: Concurrency and isolates
       permalink: /perf/isolates
-    - title: FAQ de performance
+    - title: Performance FAQ
       permalink: /perf/faq
-    - title: Apêndice
+    - title: Appendix
       permalink: /perf/appendix
 
 - title: Deployment
   permalink: /deployment
   icon: rocket_launch
   children:
-    - title: Ofusque código Dart
+    - title: Obfuscate Dart code
       permalink: /deployment/obfuscate
-    - title: Crie flavors de app para Android
+    - title: Create app flavors for Android
       permalink: /deployment/flavors
-    - title: Crie flavors de app para iOS e macOS
+    - title: Create app flavors for iOS and macOS
       permalink: /deployment/flavors-ios
-    - title: Crie flavors de app para Linux
+    - title: Create app flavors for Linux
       permalink: /deployment/flavors-linux
-    - title: Crie flavors de app para Windows
+    - title: Create app flavors for Windows
       permalink: /deployment/flavors-windows
-    - title: Construa e lance um app Android
+    - title: Build and release an Android app
       permalink: /deployment/android
-    - title: Construa e lance um app iOS
+    - title: Build and release an iOS app
       permalink: /deployment/ios
-    - title: Construa e lance um app macOS
+    - title: Build and release a macOS app
       permalink: /deployment/macos
-    - title: Construa e lance um app Linux
+    - title: Build and release a Linux app
       permalink: /deployment/linux
-    - title: Construa e lance um app Windows
+    - title: Build and release a Windows app
       permalink: /deployment/windows
-    - title: Construa e lance um app web
+    - title: Build and release a web app
       permalink: /deployment/web
-    - title: Configure deployment contínuo
+    - title: Set up continuous deployment
       permalink: /deployment/cd
 
-- title: Adicione a um app existente
+- title: Add to an existing app
   permalink: /add-to-app
   icon: add_circle
   children:
-    - title: Introdução
+    - title: Introduction
       permalink: /add-to-app
-    - title: Adicione a um app Android
+    - title: Add to an Android app
       permalink: /add-to-app/android
       children:
-        - title: Configure projeto Android
+        - title: Set up Android project
           permalink: /add-to-app/android/project-setup
-        - title: Adicione uma única tela Flutter
+        - title: Add a single Flutter screen
           permalink: /add-to-app/android/add-flutter-screen
-        - title: Adicione um Flutter Fragment
+        - title: Add a Flutter Fragment
           permalink: /add-to-app/android/add-flutter-fragment
-        - title: Adicione uma Flutter View
+        - title: Add a Flutter View
           permalink: /add-to-app/android/add-flutter-view
-        - title: Use um plugin Flutter
+        - title: Use a Flutter plugin
           permalink: /add-to-app/android/plugin-setup
-    - title: Adicione a um app iOS
+    - title: Add to an iOS app
       permalink: /add-to-app/ios
       children:
-        - title: Configure projeto iOS
+        - title: Set up iOS project
           permalink: /add-to-app/ios/project-setup
-        - title: Adicione uma única tela Flutter
+        - title: Add a single Flutter screen
           permalink: /add-to-app/ios/add-flutter-screen
-    - title: Adicione a um app macOS
+    - title: Add to an macOS app
       permalink: /add-to-app/macos
       children:
-        - title: Configure projeto macOS
+        - title: Set up macOS project
           permalink: /add-to-app/macos/project-setup
-        - title: Adicione uma única tela Flutter
+        - title: Add a single Flutter screen
           permalink: /add-to-app/macos/add-flutter-screen
-    - title: Adicione a um app web
+    - title: Add to a web app
       permalink: /platform-integration/web/embedding-flutter-web
-    - title: Depure módulo Flutter embarcado
+    - title: Debug embedded Flutter module
       permalink: /add-to-app/debugging
-    - title: Adicione múltiplas instâncias Flutter
+    - title: Add multiple Flutter instances
       permalink: /add-to-app/multiple-flutters
-    - title: Sequência de carregamento e performance
+    - title: Loading sequence and performance
       permalink: /add-to-app/performance
 
 - divider
-- header: IA
+- header: AI
 
-- title: Desenvolva com IA
+- title: Develop with AI
   permalink: /ai/get-started
   icon: smart_toy
   children:
-    - title: Primeiros passos
+    - title: Get started
       permalink: /ai/get-started
-    - title: Como as ferramentas de IA funcionam
+    - title: How AI tools work
       permalink: /ai/tools
-    - title: Skills de pacotes
+    - title: Package skills
       permalink: https://dart.dev/ai/package-skills
 
-- title: Crie apps com IA
+- title: Build AI-powered apps
   permalink: /ai/genui
   icon: auto_awesome
   children:
@@ -682,281 +682,281 @@
       permalink: https://firebase.google.com/docs/ai-logic/get-started?platform=flutter
     - title: Genkit Dart
       permalink: https://genkit.dev/docs/dart/get-started
-    - title: GenUI SDK para Flutter
+    - title: GenUI SDK for Flutter
       permalink: /ai/genui
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /ai/genui
-        - title: Principais componentes e conceitos
+        - title: Main components and concepts
           permalink: /ai/genui/components
-        - title: Primeiros passos
+        - title: Get started
           permalink: /ai/genui/get-started
-        - title: Entrada e eventos
+        - title: Input and events
           permalink: /ai/genui/input-events
     - title: Flutter AI Toolkit
       permalink: /ai/ai-toolkit
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /ai/ai-toolkit
-        - title: Experiência do usuário
+        - title: User experience
           permalink: /ai/ai-toolkit/user-experience
-        - title: Integração de recursos
+        - title: Feature integration
           permalink: /ai/ai-toolkit/feature-integration
-        - title: Provedores LLM personalizados
+        - title: Custom LLM providers
           permalink: /ai/ai-toolkit/custom-llm-providers
-        - title: Exemplo de cliente de chat
+        - title: Chat client sample
           permalink: /ai/ai-toolkit/chat-client-sample
-    - title: Boas práticas de IA
+    - title: AI best practices
       permalink: /ai/best-practices
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /ai/best-practices
-        - title: Prompts
+        - title: Prompting
           permalink: /ai/best-practices/prompting
-        - title: Estrutura e saída
+        - title: Structure and output
           permalink: /ai/best-practices/structure-output
-        - title: Chamadas de ferramentas (também conhecidas como chamadas de função)
+        - title: Tool calls (aka function calls)
           permalink: /ai/best-practices/tool-calls
-        - title: Modo de interação
+        - title: Mode of interaction
           permalink: /ai/best-practices/mode-of-interaction
 
 - divider
 
-- header: Recursos
+- header: Resources
 
-- title: Ferramentas e editores
+- title: Tools & editors
   permalink: /tools
   icon: construction
   children:
-    - title: Android Studio e IntelliJ
+    - title: Android Studio & IntelliJ
       permalink: /tools/android-studio
     - title: Visual Studio Code
       permalink: /tools/vs-code
     - title: DevTools
       permalink: /tools/devtools
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /tools/devtools
-        - title: Execute do Android Studio e IntelliJ
+        - title: Run from Android Studio & IntelliJ
           permalink: /tools/devtools/android-studio
-        - title: Execute do VS Code
+        - title: Run from VS Code
           permalink: /tools/devtools/vscode
-        - title: Execute da linha de comando
+        - title: Run from command line
           permalink: /tools/devtools/cli
         - title: Flutter inspector
           permalink: /tools/devtools/inspector
-        - title: View de performance
+        - title: Performance view
           permalink: /tools/devtools/performance
-        - title: View do CPU Profiler
+        - title: CPU Profiler view
           permalink: /tools/devtools/cpu-profiler
-        - title: View de memória
+        - title: Memory view
           permalink: /tools/devtools/memory
-        - title: View do console de debug
+        - title: Debug console view
           permalink: /tools/devtools/console
-        - title: View de rede
+        - title: Network view
           permalink: /tools/devtools/network
         - title: Debugger
           permalink: /tools/devtools/debugger
-        - title: View de logging
+        - title: Logging view
           permalink: /tools/devtools/logging
-        - title: Ferramenta de tamanho do app
+        - title: App size tool
           permalink: /tools/devtools/app-size
-        - title: Extensões DevTools
+        - title: DevTools extensions
           permalink: /tools/devtools/extensions
-        - title: Crie uma ferramenta personalizada
+        - title: Build a custom tool
           permalink: /tools/devtools/custom-tool
-        - title: Valide deep links
+        - title: Validate deep links
           permalink: /tools/devtools/deep-links
-        - title: Notas de release
+        - title: Release notes
           permalink: /tools/devtools/release-notes
     - title: Flutter Widget Previewer
       permalink: /tools/widget-previewer
     - title: Flutter Property Editor
       permalink: /tools/property-editor
-    - title: Visão geral do SDK
+    - title: SDK overview
       permalink: /tools/sdk
-    - title: Opções do pubspec do Flutter
+    - title: Flutter's pubspec options
       permalink: /tools/pubspec
-    - title: Correções automatizadas
+    - title: Automated fixes
       permalink: /tools/flutter-fix
-    - title: Formatação de código
+    - title: Code formatting
       permalink: /tools/formatting
 
-- title: Conceitos do Flutter
+- title: Flutter concepts
   icon: lightbulb
   children:
-    - title: Visão geral arquitetural
+    - title: Architectural overview
       permalink: /resources/architectural-overview
-    - title: Por dentro do Flutter
+    - title: Inside Flutter
       permalink: /resources/inside-flutter
-    - title: Entendendo constraints
+    - title: Understanding constraints
       permalink: /ui/layout/constraints
-    - title: Modos de build do Flutter
+    - title: Flutter's build modes
       permalink: /testing/build-modes
     - title: Hot reload
       permalink: /tools/hot-reload
     - title: Dot shorthands
       permalink: /ui/dot-shorthands
 
-- title: Soluções de app
+- title: App solutions
   icon: apps
   children:
-    - title: Desenvolva com Firebase
+    - title: Develop with Firebase
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /data-and-backend/firebase
-        - title: Descubra Firebase para Flutter
+        - title: Discover Firebase for Flutter
           permalink: https://firebase.google.com/docs/flutter
-        - title: Conheça Firebase para Flutter
+        - title: Get to know Firebase for Flutter
           permalink: https://www.youtube.com/watch?v=wUSkeTaBonA
-        - title: Adicione um fluxo de autenticação de usuário a um app Flutter usando FirebaseUI
+        - title: Add a user authentication flow to a Flutter app using FirebaseUI
           permalink: https://firebase.google.com/codelabs/firebase-auth-in-flutter-apps
-        - title: Conheça Firebase para web
+        - title: Get to know Firebase for web
           permalink: https://firebase.google.com/codelabs/firebase-get-to-know-web
-    - title: Construa jogos multiplataforma
+    - title: Build multi-platform games
       children:
-        - title: Visão geral
+        - title: Overview
           permalink: /resources/games-toolkit
-        - title: Adicione conquistas e placares
+        - title: Add achievements and leaderboards
           permalink: /cookbook/games/achievements-leaderboard
-        - title: Construa placares com Firestore
+        - title: Build leaderboards with Firestore
           permalink: https://firebase.google.com/codelabs/build-leaderboards-with-firestore#0
-        - title: Adicione publicidade
+        - title: Add advertising
           permalink: /cookbook/plugins/google-mobile-ads
-        - title: Adicione suporte multiplayer
+        - title: Add multiplayer support
           permalink: /cookbook/games/firestore-multiplayer
-        - title: Adicione compras no app
+        - title: Add in-app purchases
           permalink: https://codelabs.developers.google.com/codelabs/flutter-in-app-purchases
-        - title: Adicione autenticação de usuário
+        - title: Add user authentication
           permalink: https://firebase.google.com/codelabs/firebase-auth-in-flutter-apps
-        - title: Debug usando Crashlytics
+        - title: Debug using Crashlytics
           permalink: https://firebase.google.com/docs/crashlytics/get-started?platform=flutter
-        - title: Introdução ao Flame com Flutter
+        - title: Intro to Flame with Flutter
           permalink: https://codelabs.developers.google.com/codelabs/flutter-flame-brick-breaker
-    - title: Monetize seu app
+    - title: Monetize your app
       children:
-        - title: Integre anúncios
+        - title: Integrate ads
           children:
-            - title: Visão geral de anúncios
+            - title: Ads overview
               permalink: /resources/ads-overview
-            - title: Adicione publicidade
+            - title: Add advertising
               permalink: /cookbook/plugins/google-mobile-ads
-            - title: Adicione anúncios AdMob ao seu app Flutter
+            - title: Add AdMob ads to your Flutter app
               permalink: https://codelabs.developers.google.com/codelabs/admob-ads-in-flutter
-            - title: Adicione um banner AdMob e anúncios nativos inline
+            - title: Add an AdMob banner and native inline ads
               permalink: https://codelabs.developers.google.com/codelabs/admob-inline-ads-in-flutter
-            - title: Integre anúncios multimídia (vídeo)
+            - title: Integrate multimedia ads (video)
               permalink: https://www.youtube.com/watch?v=U8x5n6RwZOo
-            - title: Mediação Google AdMob
+            - title: Google AdMob mediation
               permalink: https://developers.google.com/admob/flutter/mediation
             - title: Interactive Media Ads SDK
               permalink: https://pub.dev/packages/interactive_media_ads
-        - title: Suporte pagamentos
+        - title: Support payments
           children:
-            - title: Visão geral de pagamentos
+            - title: Payments overview
               permalink: /resources/payments-overview
-            - title: Pacote Google pay
+            - title: Google pay package
               permalink: https://pub.dev/packages/pay
-        - title: Adicione compras no app
+        - title: Add in-app purchases
           permalink: https://codelabs.developers.google.com/codelabs/flutter-in-app-purchases
-    - title: Integre mapas
+    - title: Integrate maps
       children:
-        - title: Adicione Google maps a um app Flutter
+        - title: Add Google maps to a Flutter app
           permalink: https://codelabs.developers.google.com/codelabs/google-maps-in-flutter
-        - title: Pacote Google Maps
+        - title: Google Maps package
           permalink: https://developers.google.com/maps/flutter-package
 
-- title: De outra plataforma?
+- title: From another platform?
   icon: devices
   permalink: /flutter-for
   children:
-    - title: Flutter para desenvolvedores Android
+    - title: Flutter for Android devs
       permalink: /flutter-for/android-devs
-    - title: Flutter para desenvolvedores Jetpack Compose
+    - title: Flutter for Jetpack Compose devs
       permalink: /flutter-for/compose-devs
-    - title: Flutter para desenvolvedores SwiftUI
+    - title: Flutter for SwiftUI devs
       permalink: /flutter-for/swiftui-devs
-    - title: Flutter para desenvolvedores UIKit
+    - title: Flutter for UIKit devs
       permalink: /flutter-for/uikit-devs
-    - title: Flutter para desenvolvedores React Native
+    - title: Flutter for React Native devs
       permalink: /flutter-for/react-native-devs
-    - title: Flutter para desenvolvedores web
+    - title: Flutter for web devs
       permalink: /flutter-for/web-devs
-    - title: Flutter para desenvolvedores Xamarin.Forms
+    - title: Flutter for Xamarin.Forms devs
       permalink: /flutter-for/xamarin-forms-devs
-    - title: Introdução à UI declarativa
+    - title: Introduction to declarative UI
       permalink: /flutter-for/declarative
-    - title: Flutter versus concorrência em Swift
+    - title: Flutter versus Swift concurrency
       permalink: /flutter-for/dart-swift-concurrency
 
-- title: Mantenha-se atualizado
+- title: Stay up to date
   permalink: /release
   icon: update
   children:
-    - title: Notas de release
+    - title: Release notes
       permalink: /release/release-notes
     - title: Breaking changes
       permalink: /release/breaking-changes
-    - title: Política de compatibilidade
+    - title: Compatibility policy
       permalink: /release/compatibility-policy
     - divider
-    - title: Blog do Flutter
-      permalink: https://blog.flutter.dev
-    - title: Novidades na documentação
+    - title: Flutter blog
+      permalink: https://flutter.dev/blog
+    - title: What's new in the docs
       permalink: /release/whats-new
 
-- title: Gerencie a instalação
+- title: Manage install
   icon: computer
   children:
-    - title: Arquivo SDK
+    - title: SDK archive
       permalink: /install/archive
-    - title: Atualizar SDK
+    - title: Upgrade SDK
       permalink: /install/upgrade
-    - title: Adicionar ao path
+    - title: Add to path
       permalink: /install/add-to-path
-    - title: Solução de problemas
+    - title: Troubleshoot
       permalink: /install/troubleshoot
-    - title: Desinstalar SDK
+    - title: Uninstall SDK
       permalink: /install/uninstall
 
 
-- title: Recursos
+- title: Resources
   permalink: /resources
   icon: library_books
   children:
-    - title: Exemplos e tutoriais
+    - title: Samples & tutorials
       permalink: /reference/learning-resources
     - title: FAQ
       permalink: /resources/faq
-    - title: Vídeos
+    - title: Videos
       permalink: /resources/videos
-    - title: Cursos
+    - title: Courses
       permalink: /resources/courses
-    - title: Glossário
+    - title: Glossary
       permalink: /resources/glossary
-    - title: Obtenha suporte
+    - title: Get support
       permalink: /resources/support
     - divider
-    - title: Contribua
+    - title: Contribute
       children:
-        - title: Contribua para o Flutter
+        - title: Contribute to Flutter
           permalink: /contribute
-        - title: Crie relatórios de bug úteis
+        - title: Create useful bug reports
           permalink: /resources/bug-reports
-        - title: Descubra recursos propostos
+        - title: Discover proposed features
           permalink: https://github.com/flutter/rfc
-    - title: Referência
+    - title: Reference
       permalink: /reference
       children:
-        - title: Quem é Dash?
+        - title: Who is Dash?
           permalink: /dash
-        - title: Índice de widgets
+        - title: Widget index
           permalink: /reference/widgets
-        - title: Crie um novo app
+        - title: Create a new app
           permalink: /reference/create-new-app
         - title: flutter CLI
           permalink: /reference/flutter-cli
-        - title: Documentação da API
+        - title: API docs
           permalink: https://api.flutter.dev
         - title: pub.dev
           permalink: https://pub.dev

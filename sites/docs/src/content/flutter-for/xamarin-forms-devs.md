@@ -1,41 +1,40 @@
 ---
-ia-translate: true
-title: Flutter para desenvolvedores Xamarin.Forms
-description: Aprenda como aplicar o conhecimento de desenvolvedor Xamarin.Forms ao construir apps Flutter.
+title: Flutter for Xamarin.Forms developers
+description: Learn how to apply Xamarin.Forms developer knowledge when building Flutter apps.
 ---
 
 <?code-excerpt path-base="get-started/flutter-for/xamarin_devs"?>
 
-Este documento é destinado a desenvolvedores Xamarin.Forms
-que desejam aplicar seus conhecimentos existentes
-para construir apps mobile com Flutter.
-Se você entende os fundamentos do framework Xamarin.Forms,
-então você pode usar este documento como um ponto de partida para o desenvolvimento Flutter.
+This document is meant for Xamarin.Forms developers
+looking to apply their existing knowledge
+to build mobile apps with Flutter.
+If you understand the fundamentals of the Xamarin.Forms framework,
+then you can use this document as a jump start to Flutter development.
 
-Seu conhecimento e habilidades em Android e iOS
-são valiosos ao construir com Flutter,
-porque Flutter depende das configurações nativas do sistema operacional,
-similar a como você configuraria seus projetos nativos Xamarin.Forms.
-O Flutter Frameworks também é similar a como você cria uma única UI,
-que é usada em múltiplas plataformas.
+Your Android and iOS knowledge and skill set
+are valuable when building with Flutter,
+because Flutter relies on the native operating system configurations,
+similar to how you would configure your native Xamarin.Forms projects.
+The Flutter Frameworks is also similar to how you create a single UI,
+that is used on multiple platforms.
 
-Este documento pode ser usado como um guia de referência pulando entre
-as questões que são mais relevantes para suas necessidades.
+This document can be used as a cookbook by jumping around
+and finding questions that are most relevant to your needs.
 
-## Configuração do projeto {:#project-setup}
+## Project setup
 
-### Como o app inicia? {:#how-does-the-app-start}
+### How does the app start?
 
-Para cada plataforma no Xamarin.Forms,
-você chama o método `LoadApplication`,
-que cria uma nova aplicação e inicia seu app.
+For each platform in Xamarin.Forms,
+you call the `LoadApplication` method,
+which creates a new application and starts your app.
 
 ```csharp
 LoadApplication(new App());
 ```
 
-No Flutter, o ponto de entrada main padrão é
-`main` onde você carrega seu app Flutter.
+In Flutter, the default main entry point is
+`main` where you load your Flutter app.
 
 <?code-excerpt "lib/main.dart (main)"?>
 ```dart
@@ -44,8 +43,8 @@ void main() {
 }
 ```
 
-No Xamarin.Forms, você atribui uma `Page` à
-propriedade `MainPage` na classe `Application`.
+In Xamarin.Forms, you assign a `Page` to the
+`MainPage` property in the `Application` class.
 
 ```csharp
 public class App : Application
@@ -65,8 +64,8 @@ public class App : Application
 }
 ```
 
-No Flutter, "tudo é um widget", até mesmo a aplicação em si.
-O exemplo a seguir mostra `MyApp`, um `Widget` de aplicação simples.
+In Flutter, "everything is a widget", even the application itself.
+The following example shows `MyApp`, a simple application `Widget`.
 
 <?code-excerpt "lib/main.dart (my-app)"?>
 ```dart
@@ -83,27 +82,27 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-### Como criar uma página? {:#how-do-you-create-a-page}
+### How do you create a page?
 
-Xamarin.Forms tem muitos tipos de páginas;
-`ContentPage` é o mais comum.
-No Flutter, você especifica um widget de aplicação que contém sua página raiz.
-Você pode usar um widget [`MaterialApp`][], que suporta [Material Design][],
-ou você pode usar um widget [`CupertinoApp`][], que suporta um app estilo iOS,
-ou você pode usar o [`WidgetsApp`][] de nível mais baixo,
-que você pode personalizar da maneira que quiser.
+Xamarin.Forms has many types of pages;
+`ContentPage` is the most common.
+In Flutter, you specify an application widget that holds your root page.
+You can use a [`MaterialApp`][] widget, which supports [Material Design][],
+or you can use a [`CupertinoApp`][] widget, which supports an iOS-style app,
+or you can use the lower level [`WidgetsApp`][],
+which you can customize in any way you want.
 
 [`CupertinoApp`]: {{site.cupertino_ui}}/CupertinoApp-class.html
 [`MaterialApp`]: {{site.material_ui}}/MaterialApp-class.html
 [`WidgetsApp`]: {{site.api}}/flutter/widgets/WidgetsApp-class.html
 
-O código a seguir define a página inicial, um stateful widget.
-No Flutter, todos os widgets são imutáveis,
-mas dois tipos de widgets são suportados: _Stateful_ e _Stateless_.
-Exemplos de um stateless widget são títulos, ícones ou imagens.
+The following code defines the home page, a stateful widget.
+In Flutter, all widgets are immutable,
+but two types of widgets are supported: _Stateful_ and _Stateless_.
+Examples of a stateless widget are titles, icons, or images.
 
-O exemplo a seguir usa `MaterialApp`,
-que mantém sua página raiz na propriedade `home`.
+The following example uses `MaterialApp`,
+which holds its root page in the `home` property.
 
 <?code-excerpt "lib/page.dart (my-app)"?>
 ```dart
@@ -121,13 +120,13 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-A partir daqui, sua primeira página real é outro `Widget`,
-no qual você cria seu estado.
+From here, your actual first page is another `Widget`,
+in which you create your state.
 
-Um widget _Stateful_, como `MyHomePage` abaixo, consiste de duas partes.
-A primeira parte, que é imutável, cria um objeto `State`
-que mantém o estado do objeto. O objeto `State` persiste durante
-a vida do widget.
+A _Stateful_ widget, such as `MyHomePage` below, consists of two parts.
+The first part, which is itself immutable, creates a `State` object
+that holds the state of the object. The `State` object persists over
+the life of the widget.
 
 <?code-excerpt "lib/page.dart (my-home-page)"?>
 ```dart
@@ -141,13 +140,13 @@ class MyHomePage extends StatefulWidget {
 }
 ```
 
-O objeto `State` implementa o método `build()` para o stateful widget.
+The `State` object implements the `build()` method for the stateful widget.
 
-Quando o estado da árvore de widgets muda, chame `setState()`,
-que aciona uma reconstrução daquela porção da UI.
-Certifique-se de chamar `setState()` apenas quando necessário,
-e apenas na parte da árvore de widgets que mudou,
-ou pode resultar em desempenho de UI ruim.
+When the state of the widget tree changes, call `setState()`,
+which triggers a build of that portion of the UI.
+Make sure to call `setState()` only when necessary,
+and only on the part of the widget tree that has changed,
+or it can result in poor UI performance.
 
 <?code-excerpt "lib/page.dart (my-home-page-state)"?>
 ```dart
@@ -192,89 +191,89 @@ class _MyHomePageState extends State<MyHomePage> {
 }
 ```
 
-No Flutter, a UI (também conhecida como árvore de widgets), é imutável,
-o que significa que você não pode mudar seu estado uma vez que ela é construída.
-Você muda campos em sua classe `State`, então chama `setState()`
-para reconstruir toda a árvore de widgets novamente.
+In Flutter, the UI (also known as widget tree), is immutable,
+meaning you can't change its state once it's built.
+You change fields in your `State` class, then call `setState()`
+to rebuild the entire widget tree again.
 
-Esta forma de gerar UI é diferente do Xamarin.Forms,
-mas há muitos benefícios para esta abordagem.
+This way of generating UI is different from Xamarin.Forms,
+but there are many benefits to this approach.
 
 ## Views
 
-### Qual é o equivalente de uma Page ou Element no Flutter? {:#what-is-the-equivalent-of-a-page-or-element-in-flutter}
+### What is the equivalent of a Page or Element in Flutter?
 
 :::secondary
-Como é a programação no estilo react, ou _declarativa_, diferente do
-estilo imperativo tradicional?
-Para uma comparação, veja [Introdução à UI declarativa][Introduction to declarative UI].
+How is react-style, or _declarative_, programming different from the
+traditional imperative style?
+For a comparison, see [Introduction to declarative UI][].
 :::
 
-`ContentPage`, `TabbedPage`, `FlyoutPage` são todos tipos de páginas
-que você pode usar em uma aplicação Xamarin.Forms.
-Estas páginas então contêm `Element`s para exibir os vários controles.
-No Xamarin.Forms uma `Entry` ou `Button` são exemplos de um `Element`.
+`ContentPage`, `TabbedPage`, `FlyoutPage` are all types of pages
+you might use in a Xamarin.Forms application.
+These pages would then hold `Element`s to display the various controls.
+In Xamarin.Forms an `Entry` or `Button` are examples of an `Element`.
 
-No Flutter, quase tudo é um widget.
-Uma `Page`, chamada de `Route` no Flutter, é um widget.
-Botões, barras de progresso e controladores de animação são todos widgets.
-Ao construir uma rota, você cria uma árvore de widgets.
+In Flutter, almost everything is a widget.
+A `Page`, called a `Route` in Flutter, is a widget.
+Buttons, progress bars, and animation controllers are all widgets.
+When building a route, you create a widget tree.
 
-Flutter inclui a biblioteca [Material Components][].
-Estes são widgets que implementam as [diretrizes do Material Design][Material Design guidelines].
-Material Design é um sistema de design flexível
-[otimizado para todas as plataformas][optimized for all platforms], incluindo iOS.
+Flutter includes the [Material Components][] library.
+These are widgets that implement the [Material Design guidelines][].
+Material Design is a flexible design system
+[optimized for all platforms][], including iOS.
 
-Mas Flutter é flexível e expressivo o suficiente
-para implementar qualquer linguagem de design.
-Por exemplo, no iOS, você pode usar os [widgets Cupertino][Cupertino widgets]
-para produzir uma interface que parece com a [linguagem de design iOS da Apple][Apple's iOS design language].
+But Flutter is flexible and expressive enough
+to implement any design language.
+For example, on iOS, you can use the [Cupertino widgets][]
+to produce an interface that looks like [Apple's iOS design language][].
 
-### Como atualizar widgets? {:#how-do-i-update-widgets}
+### How do I update widgets?
 
-No Xamarin.Forms, cada `Page` ou `Element` é uma classe com estado,
-que tem propriedades e métodos.
-Você atualiza seu `Element` atualizando uma propriedade,
-e isso é propagado para o controle nativo.
+In Xamarin.Forms, each `Page` or `Element` is a stateful class,
+that has properties and methods.
+You update your `Element` by updating a property,
+and this is propagated down to the native control.
 
-No Flutter, `Widget`s são imutáveis e você não pode atualizá-los diretamente
-mudando uma propriedade, em vez disso você tem que trabalhar com o estado do widget.
+In Flutter, `Widget`s are immutable and you can't directly update them
+by changing a property, instead you have to work with the widget's state.
 
-É aqui que vem o conceito de widgets Stateful vs Stateless.
-Um `StatelessWidget` é exatamente o que parece&mdash;
-um widget sem informação de estado.
+This is where the concept of Stateful vs Stateless widgets comes from.
+A `StatelessWidget` is just what it sounds like&mdash;
+a widget with no state information.
 
-`StatelessWidgets` são úteis quando a parte da interface do usuário
-que você está descrevendo não depende de nada
-além das informações de configuração no objeto.
+`StatelessWidgets` are useful when the part of the user interface
+you are describing doesn't depend on anything
+other than the configuration information in the object.
 
-Por exemplo, no Xamarin.Forms, isso é similar
-a colocar uma `Image` com seu logotipo.
-O logotipo não vai mudar durante o tempo de execução,
-então use um `StatelessWidget` no Flutter.
+For example, in Xamarin.Forms, this is similar
+to placing an `Image` with your logo.
+The logo is not going to change during runtime,
+so use a `StatelessWidget` in Flutter.
 
-Se você quiser mudar dinamicamente a UI com base em dados recebidos
-após fazer uma chamada HTTP ou uma interação do usuário,
-então você tem que trabalhar com `StatefulWidget`
-e dizer ao framework Flutter que
-o `State` do widget foi atualizado,
-para que ele possa atualizar aquele widget.
+If you want to dynamically change the UI based on data received
+after making an HTTP call or a user interaction,
+then you have to work with `StatefulWidget`
+and tell the Flutter framework that
+the widget's `State` has been updated,
+so it can update that widget.
 
-A coisa importante a notar aqui é que no núcleo
-tanto stateless quanto stateful widgets se comportam da mesma forma.
-Eles reconstroem a cada frame, a diferença é
-que o `StatefulWidget` tem um objeto `State`
-que armazena dados de estado entre frames e os restaura.
+The important thing to note here is at the core
+both stateless and stateful widgets behave the same.
+They rebuild every frame, the difference is
+the `StatefulWidget` has a `State` object
+that stores state data across frames and restores it.
 
-Se você estiver em dúvida, então sempre lembre desta regra: se um widget muda
-(por causa de interações do usuário, por exemplo) ele é stateful.
-No entanto, se um widget reage à mudança, o widget pai que o contém ainda pode
-ser stateless se ele mesmo não reagir à mudança.
+If you are in doubt, then always remember this rule: if a widget changes
+(because of user interactions, for example) it's stateful.
+However, if a widget reacts to change, the containing parent widget can
+still be stateless if it doesn't itself react to change.
 
-O exemplo a seguir mostra como usar um `StatelessWidget`.
-Um `StatelessWidget` comum é o widget `Text`.
-Se você olhar a implementação do widget `Text`
-você vai encontrar que ele é uma subclasse de `StatelessWidget`.
+The following example shows how to use a `StatelessWidget`.
+A common `StatelessWidget` is the `Text` widget.
+If you look at the implementation of the `Text` widget
+you'll find it subclasses `StatelessWidget`.
 
 <?code-excerpt "lib/views.dart (text)" replace="/return //g"?>
 ```dart
@@ -284,15 +283,15 @@ const Text(
 );
 ```
 
-Como você pode ver, o widget `Text` não tem informação de estado associada a ele,
-ele renderiza o que é passado em seus construtores e nada mais.
+As you can see, the `Text` widget has no state information associated with it,
+it renders what is passed in its constructors and nothing more.
 
-Mas, e se você quiser fazer "I Like Flutter" mudar dinamicamente,
-por exemplo, ao clicar em um `FloatingActionButton`?
+But, what if you want to make "I Like Flutter" change dynamically,
+for example, when clicking a `FloatingActionButton`?
 
-Para conseguir isso, envolva o widget `Text` em um `StatefulWidget`
-e atualize-o quando o usuário clicar no botão,
-como mostrado no exemplo a seguir:
+To achieve this, wrap the `Text` widget in a `StatefulWidget`
+and update it when the user clicks the button,
+as shown in the following example:
 
 <?code-excerpt "lib/views_stateful.dart"?>
 ```dart
@@ -345,13 +344,13 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-### Como faço o layout dos meus widgets? Qual é o equivalente de um arquivo XAML? {:#how-do-i-lay-out-my-widgets-what-is-the-equivalent-of-an-xaml-file}
+### How do I lay out my widgets? What is the equivalent of an XAML file?
 
-No Xamarin.Forms, a maioria dos desenvolvedores escreve layouts em XAML,
-embora às vezes em C#.
-No Flutter, você escreve seus layouts com uma árvore de widgets em código.
+In Xamarin.Forms, most developers write layouts in XAML,
+though sometimes in C#.
+In Flutter, you write your layouts with a widget tree in code.
 
-O exemplo a seguir mostra como exibir um widget simples com padding:
+The following example shows how to display a simple widget with padding:
 
 <?code-excerpt "lib/padding.dart (padding)"?>
 ```dart
@@ -372,21 +371,21 @@ Widget build(BuildContext context) {
 }
 ```
 
-Você pode visualizar os layouts que o Flutter tem a oferecer no
-[catálogo de widgets][widget catalog].
+You can view the layouts that Flutter has to offer in the
+[widget catalog][].
 
-### Como adicionar ou remover um Element do meu layout? {:#how-do-i-add-or-remove-an-element-from-my-layout}
+### How do I add or remove an Element from my layout?
 
-No Xamarin.Forms, você tinha que remover ou adicionar um `Element` em código.
-Isso envolvia definir a propriedade `Content` ou chamar
-`Add()` ou `Remove()` se fosse uma lista.
+In Xamarin.Forms, you had to remove or add an `Element` in code.
+This involved either setting the `Content` property or calling
+`Add()` or `Remove()` if it was a list.
 
-No Flutter, porque widgets são imutáveis não há equivalente direto.
-Em vez disso, você pode passar uma função para o pai que retorna um widget,
-e controlar a criação daquele filho com uma flag booleana.
+In Flutter, because widgets are immutable there is no direct equivalent.
+Instead, you can pass a function to the parent that returns a widget,
+and control that child's creation with a boolean flag.
 
-O exemplo a seguir mostra como alternar entre dois widgets
-quando o usuário clica no `FloatingActionButton`:
+The following example shows how to toggle between two widgets
+when the user clicks the `FloatingActionButton`:
 
 <?code-excerpt "lib/views.dart (add-remove-element)"?>
 ```dart
@@ -438,47 +437,47 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-### Como animar um widget? {:#how-do-i-animate-a-widget}
+### How do I animate a widget?
 
-No Xamarin.Forms, você cria animações simples usando ViewExtensions que
-incluem métodos como `FadeTo` e `TranslateTo`.
-Você usaria esses métodos em uma view
-para realizar as animações necessárias.
+In Xamarin.Forms, you create simple animations using ViewExtensions that
+include methods such as `FadeTo` and `TranslateTo`.
+You would use these methods on a view
+to perform the required animations.
 
 ```xml
 <Image Source="{Binding MyImage}" x:Name="myImage" />
 ```
 
-Então no code behind, ou um behavior, isso faria fade in da imagem,
-durante um período de 1 segundo.
+Then in code behind, or a behavior, this would fade in the image,
+over a 1-second period.
 
 ```csharp
 myImage.FadeTo(0, 1000);
 ```
 
-No Flutter, você anima widgets usando a biblioteca de animação
-envolvendo widgets dentro de um widget animado.
-Use um `AnimationController`, que é uma `Animation<double>`
-que pode pausar, buscar, parar e reverter a animação.
-Ele requer um `Ticker` que sinaliza quando vsync acontece,
-e produz uma interpolação linear entre 0 e 1
-em cada frame enquanto está executando.
-Você então cria uma ou mais `Animation`s e as anexa ao controller.
+In Flutter, you animate widgets using the animation library
+by wrapping widgets inside an animated widget.
+Use an `AnimationController`, which is an `Animation<double>`
+that can pause, seek, stop and reverse the animation.
+It requires a `Ticker` that signals when vsync happens,
+and produces a linear interpolation between 0 and 1
+on each frame while it's running.
+You then create one or more `Animation`s and attach them to the controller.
 
-Por exemplo, você pode usar `CurvedAnimation`
-para implementar uma animação ao longo de uma curva interpolada.
-Neste sentido, o controller é a fonte "mestre" do progresso da animação
-e a `CurvedAnimation` calcula a curva
-que substitui o movimento linear padrão do controller.
-Como widgets, animações no Flutter trabalham com composição.
+For example, you might use `CurvedAnimation`
+to implement an animation along an interpolated curve.
+In this sense, the controller is the "master" source of the animation progress
+and the `CurvedAnimation` computes the curve
+that replaces the controller's default linear motion.
+Like widgets, animations in Flutter work with composition.
 
-Ao construir a árvore de widgets, você atribui a `Animation`
-a uma propriedade animada de um widget,
-como a opacidade de um `FadeTransition`,
-e diz ao controller para iniciar a animação.
+When building the widget tree, you assign the `Animation`
+to an animated property of a widget,
+such as the opacity of a `FadeTransition`,
+and tell the controller to start the animation.
 
-O exemplo a seguir mostra como escrever um `FadeTransition` que faz
-fade do widget em um logotipo quando você pressiona o `FloatingActionButton`:
+The following example shows how to write a `FadeTransition` that fades
+the widget into a logo when you press the `FloatingActionButton`:
 
 <?code-excerpt "lib/animation.dart"?>
 ```dart
@@ -546,22 +545,22 @@ class _MyFadeTest extends State<MyFadeTest> with TickerProviderStateMixin {
 }
 ```
 
-Para mais informações, veja [widgets de Animação e Movimento][Animation & Motion widgets],
-o [tutorial de Animações][Animations tutorial] e a [visão geral de Animações][Animations overview].
+For more information, see [Animation & Motion widgets][],
+the [Animations tutorial][], and the [Animations overview][].
 
-### Como desenhar/pintar na tela? {:#how-do-i-drawpaint-on-the-screen}
+### How do I draw/paint on the screen?
 
-Xamarin.Forms nunca teve uma maneira integrada de desenhar diretamente na tela.
-Muitos usariam SkiaSharp, se precisassem de uma imagem customizada desenhada.
-No Flutter, você tem acesso direto ao Skia Canvas
-e pode facilmente desenhar na tela.
+Xamarin.Forms never had a built-in way to draw directly on the screen.
+Many would use SkiaSharp, if they needed a custom image drawn.
+In Flutter, you have direct access to the Skia Canvas
+and can easily draw on screen.
 
-Flutter tem duas classes que ajudam você a desenhar na tela: `CustomPaint`
-e `CustomPainter`, sendo que a última implementa seu algoritmo para desenhar na
-tela.
+Flutter has two classes that help you draw to the canvas: `CustomPaint`
+and `CustomPainter`, the latter of which implements your algorithm to draw to
+the canvas.
 
-Para aprender como implementar um signature painter no Flutter,
-veja a resposta de Collin em [Custom Paint][].
+To learn how to implement a signature painter in Flutter,
+see Collin's answer on [Custom Paint][].
 
 [Custom Paint]: {{site.so}}/questions/46241071/create-signature-area-for-mobile-app-in-dart-flutter
 
@@ -638,28 +637,28 @@ class SignaturePainter extends CustomPainter {
 }
 ```
 
-### Onde está a opacidade do widget? {:#where-is-the-widgets-opacity}
+### Where is the widget's opacity?
 
-No Xamarin.Forms, todos os `VisualElement`s têm uma Opacity.
-No Flutter, você precisa envolver um widget em um
-[widget `Opacity`][`Opacity` widget] para conseguir isso.
+On Xamarin.Forms, all `VisualElement`s have an Opacity.
+In Flutter, you need to wrap a widget in an
+[`Opacity` widget][] to accomplish this.
 
-### Como construir widgets customizados? {:#how-do-i-build-custom-widgets}
+### How do I build custom widgets?
 
-No Xamarin.Forms, você normalmente faz subclasse de `VisualElement`,
-ou usa um `VisualElement` pré-existente, para sobrescrever e
-implementar métodos que alcançam o comportamento desejado.
+In Xamarin.Forms, you typically subclass `VisualElement`,
+or use a pre-existing `VisualElement`, to override and
+implement methods that achieve the desired behavior.
 
-No Flutter, construa um widget customizado [compondo][composing]
-widgets menores (em vez de estendê-los).
-É um pouco similar a implementar um controle customizado
-baseado em um `Grid` com vários `VisualElement`s adicionados,
-enquanto estende com lógica customizada.
+In Flutter, build a custom widget by [composing][]
+smaller widgets (instead of extending them).
+It is somewhat similar to implementing a custom control
+based off a `Grid` with numerous `VisualElement`s added in,
+while extending with custom logic.
 
-Por exemplo, como você constrói um `CustomButton`
-que recebe um label no construtor?
-Crie um CustomButton que compõe um `ElevatedButton`
-com um label, em vez de estender `ElevatedButton`:
+For example, how do you build a `CustomButton`
+that takes a label in the constructor?
+Create a CustomButton that composes a `ElevatedButton`
+with a label, rather than by extending `ElevatedButton`:
 
 <?code-excerpt "lib/custom_button.dart (custom-button)"?>
 ```dart
@@ -675,7 +674,7 @@ class CustomButton extends StatelessWidget {
 }
 ```
 
-Então use `CustomButton`, assim como você usaria qualquer outro widget Flutter:
+Then use `CustomButton`, just as you'd use any other Flutter widget:
 
 <?code-excerpt "lib/custom_button.dart (use-custom-button)"?>
 ```dart
@@ -685,31 +684,31 @@ Widget build(BuildContext context) {
 }
 ```
 
-## Navegação {:#navigation}
+## Navigation
 
-### Como navegar entre páginas? {:#how-do-i-navigate-between-pages}
+### How do I navigate between pages?
 
-No Xamarin.Forms, a classe `NavigationPage`
-fornece uma experiência de navegação hierárquica
-onde o usuário pode navegar através de páginas,
-para frente e para trás.
+In Xamarin.Forms, the `NavigationPage` class
+provides a hierarchical navigation experience
+where the user is able to navigate through pages,
+forwards and backwards.
 
-Flutter tem uma implementação similar,
-usando um `Navigator` e `Routes`.
-Uma `Route` é uma abstração para uma `Page` de um app,
-e um `Navigator` é um [widget][] que gerencia rotas.
+Flutter has a similar implementation,
+using a `Navigator` and `Routes`.
+A `Route` is an abstraction for a `Page` of an app,
+and a `Navigator` is a [widget][] that manages routes.
 
-Uma rota mapeia aproximadamente para uma `Page`.
-O navigator funciona de maneira similar ao `NavigationPage` do Xamarin.Forms,
-na medida em que pode fazer `push()` e `pop()` de rotas dependendo de
-se você quer navegar para, ou voltar de, uma view.
+A route roughly maps to a `Page`.
+The navigator works in a similar way to the Xamarin.Forms `NavigationPage`,
+in that it can `push()` and `pop()` routes depending on
+whether you want to navigate to, or back from, a view.
 
-Para navegar entre páginas, você tem algumas opções:
+To navigate between pages, you have a couple options:
 
-* Especificar um `Map` de nomes de rotas. (`MaterialApp`)
-* Navegar diretamente para uma rota. (`WidgetsApp`)
+* Specify a `Map` of route names. (`MaterialApp`)
+* Directly navigate to a route. (`WidgetsApp`)
 
-O exemplo a seguir constrói um `Map`.
+The following example builds a `Map`.
 
 <?code-excerpt "lib/navigation.dart (main)"?>
 ```dart
@@ -727,71 +726,71 @@ void main() {
 }
 ```
 
-Navegue para uma rota enviando seu nome para o `Navigator`.
+Navigate to a route by pushing its name to the `Navigator`.
 
 <?code-excerpt "lib/navigation.dart (push-named)"?>
 ```dart
 Navigator.of(context).pushNamed('/b');
 ```
 
-O `Navigator` é uma pilha que gerencia as rotas do seu app.
-Empurrar uma rota para a pilha move para aquela rota.
-Desempilhar uma rota da pilha, retorna para a rota anterior.
-Isso é feito aguardando no `Future` retornado por `push()`.
+The `Navigator` is a stack that manages your app's routes.
+Pushing a route to the stack moves to that route.
+Popping a route from the stack, returns to the previous route.
+This is done by awaiting on the `Future` returned by `push()`.
 
-`async`/`await` é muito similar à implementação .NET
-e é explicado em mais detalhes em [Async UI][].
+`async`/`await` is very similar to the .NET implementation
+and is explained in more detail in [Async UI][].
 
-Por exemplo, para iniciar uma rota `location`
-que permite ao usuário selecionar sua localização,
-você pode fazer o seguinte:
+For example, to start a `location` route
+that lets the user select their location,
+you might do the following:
 
 <?code-excerpt "lib/navigation.dart (await)"?>
 ```dart
 Object? coordinates = await Navigator.of(context).pushNamed('/location');
 ```
 
-E então, dentro da sua rota 'location', uma vez que o usuário tenha selecionado sua
-localização, desempilhe a pilha com o resultado:
+And then, inside your 'location' route, once the user has selected their
+location, pop the stack with the result:
 
 <?code-excerpt "lib/navigation.dart (pop-location)"?>
 ```dart
 Navigator.of(context).pop({'lat': 43.821757, 'long': -79.226392});
 ```
 
-### Como navegar para outro app? {:#how-do-i-navigate-to-another-app}
+### How do I navigate to another app?
 
-No Xamarin.Forms, para enviar o usuário para outra aplicação,
-você usa um esquema URI específico, usando `Device.OpenUrl("mailto://")`.
+In Xamarin.Forms, to send the user to another application,
+you use a specific URI scheme, using `Device.OpenUrl("mailto://")`.
 
-Para implementar esta funcionalidade no Flutter,
-crie uma integração de plataforma nativa, ou use um [plugin existente][existing plugin],
-como [`url_launcher`][], disponível com muitos outros pacotes em [pub.dev][].
+To implement this functionality in Flutter,
+create a native platform integration, or use an [existing plugin][],
+such as[`url_launcher`][], available with many other packages on [pub.dev][].
 
 ## Async UI
 
-### Qual é o equivalente de Device.BeginOnMainThread() no Flutter? {:#what-is-the-equivalent-of-device-beginonmainthread-in-flutter}
+### What is the equivalent of Device.BeginOnMainThread() in Flutter?
 
-Dart tem um modelo de execução single-threaded,
-com suporte para `Isolate`s (uma forma de executar códigos Dart em outra thread),
-um event loop e programação assíncrona.
-A menos que você spawne um `Isolate`,
-seu código Dart executa na thread principal de UI
-e é dirigido por um event loop.
+Dart has a single-threaded execution model,
+with support for `Isolate`s (a way to run Dart codes on another thread),
+an event loop, and asynchronous programming.
+Unless you spawn an `Isolate`,
+your Dart code runs in the main UI thread
+and is driven by an event loop.
 
-O modelo single-threaded do Dart não significa que você precisa executar tudo
-como uma operação bloqueante que causa o congelamento da UI.
-Muito parecido com Xamarin.Forms, você precisa manter a thread de UI livre.
-Você usaria `async`/`await` para realizar tarefas,
-onde você deve esperar pela resposta.
+Dart's single-threaded model doesn't mean you need to run everything
+as a blocking operation that causes the UI to freeze.
+Much like Xamarin.Forms, you need to keep the UI thread free.
+You would use `async`/`await` to perform tasks,
+where you must wait for the response.
 
-No Flutter, use as facilidades assíncronas que a linguagem Dart fornece,
-também chamadas de `async`/`await`, para realizar trabalho assíncrono.
-Isso é muito similar ao C# e deve ser muito fácil de usar
-para qualquer desenvolvedor Xamarin.Forms.
+In Flutter, use the asynchronous facilities that the Dart language provides,
+also named `async`/`await`, to perform asynchronous work.
+This is very similar to C# and should be very easy to use
+for any Xamarin.Forms developer.
 
-Por exemplo, você pode executar código de rede sem fazer a UI travar usando
-`async`/`await` e deixando Dart fazer o trabalho pesado:
+For example, you can run network code without causing the UI to hang by
+using `async`/`await` and letting Dart do the heavy lifting:
 
 <?code-excerpt "lib/data.dart (load-data)"?>
 ```dart
@@ -804,12 +803,12 @@ Future<void> loadData() async {
 }
 ```
 
-Uma vez que a chamada de rede aguardada está concluída,
-atualize a UI chamando `setState()`,
-que aciona uma reconstrução da subárvore de widgets e atualiza os dados.
+Once the awaited network call is done,
+update the UI by calling `setState()`,
+which triggers a rebuild of the widget subtree and updates the data.
 
-O exemplo a seguir carrega dados assincronamente
-e os exibe em um `ListView`:
+The following example loads data asynchronously
+and displays it in a `ListView`:
 
 <?code-excerpt "lib/data.dart"?>
 ```dart
@@ -877,28 +876,28 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-Consulte a próxima seção para mais informações
-sobre como fazer trabalho em segundo plano,
-e como Flutter difere do Android.
+Refer to the next section for more information
+on doing work in the background,
+and how Flutter differs from Android.
 
-### Como mover trabalho para uma thread de segundo plano? {:#how-do-you-move-work-to-a-background-thread}
+### How do you move work to a background thread?
 
-Como Flutter é single threaded e executa um event loop,
-você não precisa se preocupar com gerenciamento de threads
-ou spawning de threads de segundo plano.
-Isso é muito similar ao Xamarin.Forms.
-Se você está fazendo trabalho I/O-bound, como acesso a disco ou uma chamada de rede,
-então você pode usar com segurança `async`/`await` e está tudo pronto.
+Since Flutter is single threaded and runs an event loop,
+you don't have to worry about thread management
+or spawning background threads.
+This is very similar to Xamarin.Forms.
+If you're doing I/O-bound work, such as disk access or a network call,
+then you can safely use `async`/`await` and you're all set.
 
-Se, por outro lado, você precisa fazer trabalho computacionalmente intensivo
-que mantém a CPU ocupada,
-você quer movê-lo para um `Isolate` para evitar bloquear o event loop,
-como você manteria _qualquer_ tipo de trabalho fora da thread principal.
-Isso é similar a quando você move coisas para uma thread diferente
-via `Task.Run()` no Xamarin.Forms.
+If, on the other hand, you need to do computationally intensive work
+that keeps the CPU busy,
+you want to move it to an `Isolate` to avoid blocking the event loop,
+like you would keep _any_ sort of work out of the main thread.
+This is similar to when you move things to a different
+thread via `Task.Run()` in Xamarin.Forms.
 
-Para trabalho I/O-bound, declare a função como uma função `async`,
-e faça `await` em tarefas de longa execução dentro da função:
+For I/O-bound work, declare the function as an `async` function,
+and `await` on long-running tasks inside the function:
 
 <?code-excerpt "lib/data.dart (load-data)"?>
 ```dart
@@ -911,22 +910,22 @@ Future<void> loadData() async {
 }
 ```
 
-Isso é como você normalmente faria chamadas de rede ou banco de dados,
-que são ambas operações de I/O.
+This is how you would typically do network or database calls,
+which are both I/O operations.
 
-No entanto, há momentos em que você pode estar processando
-uma grande quantidade de dados e sua UI trava.
-No Flutter, use `Isolate`s para tirar vantagem de múltiplos núcleos de CPU
-para fazer tarefas de longa execução ou computacionalmente intensivas.
+However, there are times when you might be processing
+a large amount of data and your UI hangs.
+In Flutter, use `Isolate`s to take advantage of multiple CPU cores
+to do long-running or computationally intensive tasks.
 
-Isolates são threads de execução separadas que
-não compartilham nenhuma memória com o heap de memória de execução principal.
-Esta é uma diferença entre `Task.Run()`.
-Isso significa que você não pode acessar variáveis da thread principal,
-ou atualizar sua UI chamando `setState()`.
+Isolates are separate execution threads that
+do not share any memory with the main execution memory heap.
+This is a difference between `Task.Run()`.
+This means you can't access variables from the main thread,
+or update your UI by calling `setState()`.
 
-O exemplo a seguir mostra, em um isolate simples,
-como compartilhar dados de volta para a thread principal para atualizar a UI.
+The following example shows, in a simple isolate,
+how to share data back to the main thread to update the UI.
 
 <?code-excerpt "lib/isolates.dart (simple-isolate)"?>
 ```dart
@@ -970,14 +969,14 @@ Future<List<Map<String, dynamic>>> sendReceive(SendPort port, String msg) {
 }
 ```
 
-Aqui, `dataLoader()` é o `Isolate` que executa em
-sua própria thread de execução separada.
-No isolate, você pode realizar processamento mais intensivo de CPU
-(fazendo parse de um JSON grande, por exemplo),
-ou realizar matemática computacionalmente intensiva,
-como criptografia ou processamento de sinal.
+Here, `dataLoader()` is the `Isolate` that runs in
+its own separate execution thread.
+In the isolate, you can perform more CPU intensive
+processing (parsing a big JSON, for example),
+or perform computationally intensive math,
+such as encryption or signal processing.
 
-Você pode executar o exemplo completo abaixo:
+You can run the full example below:
 
 <?code-excerpt "lib/isolates.dart"?>
 ```dart
@@ -1095,24 +1094,24 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-### Como fazer requisições de rede? {:#how-do-i-make-network-requests}
+### How do I make network requests?
 
-No Xamarin.Forms você usaria `HttpClient`.
-Fazer uma chamada de rede no Flutter é fácil
-quando você usa o popular [pacote `http`][`http` package].
-Isso abstrai muito da rede
-que você normalmente implementaria você mesmo,
-tornando simples fazer chamadas de rede.
+In Xamarin.Forms you would use `HttpClient`.
+Making a network call in Flutter is easy
+when you use the popular [`http` package][].
+This abstracts away a lot of the networking
+that you might normally implement yourself,
+making it simple to make network calls.
 
-Para usar o pacote `http`, adicione-o às suas dependências em `pubspec.yaml`:
+To use the `http` package, add it to your dependencies in `pubspec.yaml`:
 
 ```yaml
 dependencies:
   http: ^1.4.0
 ```
 
-Para fazer uma requisição de rede,
-chame `await` na função `async` `http.get()`:
+To make a network request,
+call `await` on the `async` function `http.get()`:
 
 <?code-excerpt "lib/data.dart (load-data)"?>
 ```dart
@@ -1125,21 +1124,21 @@ Future<void> loadData() async {
 }
 ```
 
-### Como mostrar o progresso para uma tarefa de longa execução? {:#how-do-i-show-the-progress-for-a-long-running-task}
+### How do I show the progress for a long-running task?
 
-No Xamarin.Forms você normalmente criaria um indicador de carregamento,
-diretamente em XAML ou através de um plugin de terceiros como AcrDialogs.
+In Xamarin.Forms you would typically create a loading indicator,
+either directly in XAML or through a 3rd party plugin such as AcrDialogs.
 
-No Flutter, use um widget `ProgressIndicator`.
-Mostre o progresso programaticamente controlando
-quando ele é renderizado através de uma flag booleana.
-Diga ao Flutter para atualizar seu estado antes de sua tarefa de longa execução começar,
-e esconda-o depois que ela termina.
+In Flutter, use a `ProgressIndicator` widget.
+Show the progress programmatically by controlling
+when it's rendered through a boolean flag.
+Tell Flutter to update its state before your long-running task starts,
+and hide it after it ends.
 
-No exemplo abaixo, a função build é separada em três funções diferentes.
-Se `showLoadingDialog` é `true`
-(quando `widgets.length == 0`), então renderize o `ProgressIndicator`.
-Caso contrário, renderize o `ListView` com os dados retornados de uma chamada de rede.
+In the example below, the build function is separated into three different
+functions. If `showLoadingDialog` is `true`
+(when `widgets.length == 0`), then render the `ProgressIndicator`.
+Otherwise, render the `ListView` with the data returned from a network call.
 
 <?code-excerpt "lib/loading.dart"?>
 ```dart
@@ -1225,30 +1224,30 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-## Estrutura do projeto e recursos {:#project-structure-resources}
+## Project structure & resources
 
-### Onde armazeno meus arquivos de imagem? {:#where-do-i-store-my-image-files}
+### Where do I store my image files?
 
-Xamarin.Forms não tem uma maneira independente de plataforma de armazenar imagens,
-você tinha que colocar imagens na pasta `xcasset` do iOS,
-ou no Android nas várias pastas `drawable`.
+Xamarin.Forms has no platform independent way of storing images,
+you had to place images in the iOS `xcasset` folder,
+or on Android in the various `drawable` folders.
 
-Embora Android e iOS tratem recursos e assets como itens distintos,
-apps Flutter têm apenas assets.
-Todos os recursos que viveriam nas
-pastas `Resources/drawable-*` no Android,
-são colocados em uma pasta de assets para Flutter.
+While Android and iOS treat resources and assets as distinct items,
+Flutter apps have only assets.
+All resources that would live in the
+`Resources/drawable-*` folders on Android,
+are placed in an assets' folder for Flutter.
 
-Flutter segue um formato simples baseado em densidade como iOS.
-Assets podem ser `1.0x`, `2.0x`, `3.0x`, ou qualquer outro multiplicador.
-Flutter não tem `dp`s, mas há pixels lógicos,
-que são basicamente o mesmo que pixels independentes de dispositivo.
-O [`devicePixelRatio`][] do Flutter expressa a razão
-de pixels físicos em um único pixel lógico.
+Flutter follows a simple density-based format like iOS.
+Assets might be `1.0x`, `2.0x`, `3.0x`, or any other multiplier.
+Flutter doesn't have `dp`s but there are logical pixels,
+which are basically the same as device-independent pixels.
+Flutter's [`devicePixelRatio`][] expresses the ratio
+of physical pixels in a single logical pixel.
 
-O equivalente aos buckets de densidade do Android são:
+The equivalent to Android's density buckets are:
 
-| Qualificador de densidade Android | Razão de pixels Flutter |
+| Android density qualifier | Flutter pixel ratio |
 |---------------------------|---------------------|
 | `ldpi`                    | `0.75x`             |
 | `mdpi`                    | `1.0x`              |
@@ -1257,16 +1256,16 @@ O equivalente aos buckets de densidade do Android são:
 | `xxhdpi`                  | `3.0x`              |
 | `xxxhdpi`                 | `4.0x`              |
 
-Assets estão localizados em qualquer pasta arbitrária&mdash;
-Flutter não tem estrutura de pastas predefinida.
-Você declara os assets (com localização)
-no arquivo `pubspec.yaml`, e o Flutter os pega.
+Assets are located in any arbitrary folder&mdash;
+Flutter has no predefined folder structure.
+You declare the assets (with location)
+in the `pubspec.yaml` file, and Flutter picks them up.
 
-Para adicionar um novo asset de imagem chamado `my_icon.png` ao nosso projeto Flutter,
-por exemplo, e decidindo que ele deve viver em uma pasta que
-arbitrariamente chamamos de `images`, você colocaria a imagem base (1.0x)
-na pasta `images`, e todas as outras variantes em subpastas
-chamadas com o multiplicador de razão apropriado:
+To add a new image asset called `my_icon.png` to our Flutter project,
+for example, and deciding that it should live in a folder we
+arbitrarily called `images`, you would put the base image (1.0x)
+in the `images` folder, and all the other variants in sub-folders
+called with the appropriate ratio multiplier:
 
 ```plaintext
 images/my_icon.png       // Base: 1.0x image
@@ -1274,14 +1273,14 @@ images/2.0x/my_icon.png  // 2.0x image
 images/3.0x/my_icon.png  // 3.0x image
 ```
 
-Em seguida, você precisará declarar essas imagens em seu arquivo `pubspec.yaml`:
+Next, you'll need to declare these images in your `pubspec.yaml` file:
 
 ```yaml
 assets:
  - images/my_icon.png
 ```
 
-Você pode acessar diretamente suas imagens em um widget `Image.asset`:
+You can directly access your images in an `Image.asset` widget:
 
 <?code-excerpt "lib/images.dart (image-asset)"?>
 ```dart
@@ -1291,7 +1290,7 @@ Widget build(BuildContext context) {
 }
 ```
 
-ou usando `AssetImage`:
+or using `AssetImage`:
 
 <?code-excerpt "lib/images.dart (asset-image)"?>
 ```dart
@@ -1301,14 +1300,14 @@ Widget build(BuildContext context) {
 }
 ```
 
-Informações mais detalhadas podem ser encontradas em [Adicionando assets e imagens][Adding assets and images].
+More detailed information can be found in [Adding assets and images][].
 
-### Onde armazeno strings? Como lidar com localização? {:#where-do-i-store-strings-how-do-i-handle-localization}
+### Where do I store strings? How do I handle localization?
 
-Diferente do .NET que tem arquivos `resx`,
-Flutter atualmente não tem um sistema dedicado para lidar com strings.
-No momento, a melhor prática é declarar seu texto de cópia
-em uma classe como campos estáticos e acessá-los de lá. Por exemplo:
+Unlike .NET which has `resx` files,
+Flutter doesn't currently have a dedicated system for handling strings.
+At the moment, the best practice is to declare your copy text
+in a class as static fields and access them from there. For example:
 
 <?code-excerpt "lib/strings.dart (strings-class)"?>
 ```dart
@@ -1317,18 +1316,18 @@ class Strings {
 }
 ```
 
-Você pode acessar suas strings assim:
+You can access your strings as such:
 
 <?code-excerpt "lib/strings.dart (access-string)" replace="/return const //g"?>
 ```dart
 Text(Strings.welcomeMessage);
 ```
 
-Por padrão, Flutter suporta apenas inglês dos EUA para suas strings.
-Se você precisar adicionar suporte para outros idiomas,
-inclua o pacote `flutter_localizations`.
-Você também pode precisar adicionar o pacote [`intl`][] do Dart
-para usar maquinário i10n, como formatação de data/hora.
+By default, Flutter only supports US English for its strings.
+If you need to add support for other languages,
+include the `flutter_localizations` package.
+You might also need to add Dart's [`intl`][]
+package to use i10n machinery, such as date/time formatting.
 
 ```yaml
 dependencies:
@@ -1337,9 +1336,9 @@ dependencies:
   intl: any # Use version of intl from flutter_localizations.
 ```
 
-Para usar o pacote `flutter_localizations`,
-especifique os `localizationsDelegates` e
-`supportedLocales` no widget do app:
+To use the `flutter_localizations` package,
+specify the `localizationsDelegates` and
+`supportedLocales` on the app widget:
 
 <?code-excerpt "lib/strings.dart (localization)"?>
 ```dart
@@ -1368,106 +1367,106 @@ class MyWidget extends StatelessWidget {
 }
 ```
 
-Os delegates contêm os valores localizados reais,
-enquanto os `supportedLocales` definem quais locales o app suporta.
-O exemplo acima usa um `MaterialApp`,
-então ele tem tanto um `GlobalWidgetsLocalizations`
-para os valores localizados dos widgets base,
-quanto um `MaterialWidgetsLocalizations` para as localizações dos widgets Material.
-Se você usar `WidgetsApp` para seu app, você não precisa do último.
-Note que esses dois delegates contêm valores "padrão",
-mas você precisará fornecer um ou mais delegates
-para a cópia localizável do seu próprio app,
-se você quiser que aqueles também sejam localizados.
+The delegates contain the actual localized values,
+while the `supportedLocales` defines which locales the app supports.
+The above example uses a `MaterialApp`,
+so it has both a `GlobalWidgetsLocalizations`
+for the base widgets localized values,
+and a `MaterialWidgetsLocalizations` for the Material widgets localizations.
+If you use `WidgetsApp` for your app, you don't need the latter.
+Note that these two delegates contain "default" values,
+but you'll need to provide one or more delegates
+for your own app's localizable copy,
+if you want those to be localized too.
 
-Quando inicializado, o `WidgetsApp` (ou `MaterialApp`)
-cria um widget [`Localizations`][] para você,
-com os delegates que você especifica.
-O locale atual para o dispositivo está sempre acessível
-do widget `Localizations` do contexto atual
-(na forma de um objeto `Locale`), ou usando o [`Window.locale`][].
+When initialized, the `WidgetsApp` (or `MaterialApp`)
+creates a [`Localizations`][] widget for you,
+with the delegates you specify.
+The current locale for the device is always accessible
+from the `Localizations` widget from the current context
+(in the form of a `Locale` object), or using the [`Window.locale`][].
 
-Para acessar recursos localizados, use o método `Localizations.of()`
-para acessar uma classe de localizações específica que é fornecida por um dado delegate.
-Use o pacote [`intl_translation`][] para extrair cópia traduzível
-para arquivos [arb][] para tradução, e importá-los de volta para o app
-para usá-los com `intl`.
+To access localized resources, use the `Localizations.of()` method
+to access a specific localizations class that is provided by a given delegate.
+Use the [`intl_translation`][] package to extract translatable copy
+to [arb][] files for translating, and importing them back into the app
+for using them with `intl`.
 
-Para mais detalhes sobre internacionalização e localização no Flutter,
-veja o [guia de internacionalização][internationalization guide], que tem código de exemplo
-com e sem o pacote `intl`.
+For further details on internationalization and localization in Flutter,
+see the [internationalization guide][], which has sample code
+with and without the `intl` package.
 
-### Onde está meu arquivo de projeto? {:#where-is-my-project-file}
+### Where is my project file?
 
-No Xamarin.Forms você terá um arquivo `csproj`.
-O equivalente mais próximo no Flutter é pubspec.yaml,
-que contém dependências de pacotes e vários detalhes do projeto.
-Similar ao .NET Standard,
-arquivos dentro do mesmo diretório são considerados parte do projeto.
+In Xamarin.Forms you will have a `csproj` file.
+The closest equivalent in Flutter is pubspec.yaml,
+which contains package dependencies and various project details.
+Similar to .NET Standard,
+files within the same directory are considered part of the project.
 
-### Qual é o equivalente do Nuget? Como adiciono dependências? {:#what-is-the-equivalent-of-nuget-how-do-i-add-dependencies}
+### What is the equivalent of Nuget? How do I add dependencies?
 
-No ecossistema .NET, projetos nativos Xamarin e projetos Xamarin.Forms
-tinham acesso ao Nuget e ao sistema de gerenciamento de pacotes integrado.
-Apps Flutter contêm um app Android nativo, app iOS nativo e app Flutter.
+In the .NET ecosystem, native Xamarin projects and Xamarin.Forms projects
+had access to Nuget and the built-in package management system.
+Flutter apps contain a native Android app, native iOS app and Flutter app.
 
-No Android, você adiciona dependências adicionando ao seu script de build Gradle.
-No iOS, você adiciona dependências adicionando ao seu `Podfile`.
+In Android, you add dependencies by adding to your Gradle build script.
+In iOS, you add dependencies by adding to your `Podfile`.
 
-Flutter usa o próprio sistema de build do Dart, e o gerenciador de pacotes Pub.
-As ferramentas delegam a construção dos apps wrapper nativos Android e iOS
-aos respectivos sistemas de build.
+Flutter uses Dart's own build system, and the Pub package manager.
+The tools delegate the building of the native Android and iOS wrapper apps
+to the respective build systems.
 
-Em geral, use `pubspec.yaml` para declarar
-dependências externas para usar no Flutter.
-Um bom lugar para encontrar pacotes Flutter é em [pub.dev][].
+In general, use `pubspec.yaml` to declare
+external dependencies to use in Flutter.
+A good place to find Flutter packages is on [pub.dev][].
 
-## Ciclo de vida da aplicação {:#application-lifecycle}
+## Application lifecycle
 
-### Como escuto eventos do ciclo de vida da aplicação? {:#how-do-i-listen-to-application-lifecycle-events}
+### How do I listen to application lifecycle events?
 
-No Xamarin.Forms, você tem uma `Application`
-que contém `OnStart`, `OnResume` e `OnSleep`.
-No Flutter, você pode escutar eventos de ciclo de vida similares
-se conectando ao observer `WidgetsBinding` e escutando
-o evento de mudança `didChangeAppLifecycleState()`.
+In Xamarin.Forms, you have an `Application`
+that contains `OnStart`, `OnResume` and `OnSleep`.
+In Flutter, you can instead listen to similar lifecycle events
+by hooking into the `WidgetsBinding` observer and listening to
+the `didChangeAppLifecycleState()` change event.
 
-Os eventos de ciclo de vida observáveis são:
+The observable lifecycle events are:
 
 `inactive`
-: A aplicação está em um estado inativo e não está recebendo entrada do usuário.
-  Este evento é apenas para iOS.
+: The application is in an inactive state and is not receiving user input.
+  This event is iOS only.
 
 `paused`
-: A aplicação não está atualmente visível para o usuário,
-  não está respondendo à entrada do usuário, mas está executando em segundo plano.
+: The application is not currently visible to the user,
+  is not responding to user input, but is running in the background.
 
 `resumed`
-: A aplicação está visível e respondendo à entrada do usuário.
+: The application is visible and responding to user input.
 
 `suspending`
-: A aplicação está suspensa momentaneamente.
-  Este evento é apenas para Android.
+: The application is suspended momentarily.
+  This event is Android only.
 
-Para mais detalhes sobre o significado desses estados,
-veja a [documentação `AppLifecycleStatus`][`AppLifecycleStatus` documentation].
+For more details on the meaning of these states,
+see the [`AppLifecycleStatus` documentation][].
 
 [`AppLifecycleStatus` documentation]: {{site.api}}/flutter/dart-ui/AppLifecycleState.html
 
 ## Layouts
 
-### Qual é o equivalente de um StackLayout? {:#what-is-the-equivalent-of-a-stacklayout}
+### What is the equivalent of a StackLayout?
 
-No Xamarin.Forms você pode criar um `StackLayout`
-com uma `Orientation` de horizontal ou vertical.
-Flutter tem uma abordagem similar,
-no entanto você usaria os widgets `Row` ou `Column`.
+In Xamarin.Forms you can create a `StackLayout`
+with an `Orientation` of horizontal or vertical.
+Flutter has a similar approach,
+however you would use the `Row` or `Column` widgets.
 
-Se você notar que os dois exemplos de código são idênticos
-exceto pelos widgets `Row` e `Column`.
-Os filhos são os mesmos e este recurso
-pode ser explorado para desenvolver layouts ricos
-que podem mudar ao longo do tempo com os mesmos filhos.
+If you notice the two code samples are identical
+except the `Row` and `Column` widget.
+The children are the same and this feature
+can be exploited to develop rich layouts
+that can change overtime with the same children.
 
 <?code-excerpt "lib/layouts.dart (row)"?>
 ```dart
@@ -1500,12 +1499,12 @@ Widget build(BuildContext context) {
   );
 ```
 
-### Qual é o equivalente de um Grid? {:#what-is-the-equivalent-of-a-grid}
+### What is the equivalent of a Grid?
 
-O equivalente mais próximo de um `Grid` seria um `GridView`.
-Isso é muito mais poderoso do que você está acostumado no Xamarin.Forms.
-Um `GridView` fornece scroll automático quando o
-conteúdo excede seu espaço visível.
+The closest equivalent of a `Grid` would be a `GridView`.
+This is much more powerful than what you are used to in Xamarin.Forms.
+A `GridView` provides automatic scrolling when the
+content exceeds its viewable space.
 
 <?code-excerpt "lib/layouts.dart (grid)"?>
 ```dart
@@ -1528,11 +1527,11 @@ Widget build(BuildContext context) {
 }
 ```
 
-Você pode ter usado um `Grid` no Xamarin.Forms
-para implementar widgets que sobrepõem outros widgets.
-No Flutter, você consegue isso com o widget `Stack`.
+You might have used a `Grid` in Xamarin.Forms
+to implement widgets that overlay other widgets.
+In Flutter, you accomplish this with the `Stack` widget.
 
-Este exemplo cria dois ícones que se sobrepõem.
+This sample creates two icons that overlap each other.
 
 <?code-excerpt "lib/layouts.dart (stack)"?>
 ```dart
@@ -1550,13 +1549,13 @@ Widget build(BuildContext context) {
 }
 ```
 
-### Qual é o equivalente de um ScrollView? {:#what-is-the-equivalent-of-a-scrollview}
+### What is the equivalent of a ScrollView?
 
-No Xamarin.Forms, um `ScrollView` envolve um `VisualElement`,
-e se o conteúdo for maior que a tela do dispositivo, ele rola.
+In Xamarin.Forms, a `ScrollView` wraps around a `VisualElement`,
+and if the content is larger than the device screen, it scrolls.
 
-No Flutter, a correspondência mais próxima é o widget `SingleChildScrollView`.
-Você simplesmente preenche o Widget com o conteúdo que você quer que seja rolável.
+In Flutter, the closest match is the `SingleChildScrollView` widget.
+You simply fill the Widget with the content that you want to be scrollable.
 
 <?code-excerpt "lib/layouts.dart (scroll-view)"?>
 ```dart
@@ -1566,11 +1565,11 @@ Widget build(BuildContext context) {
 }
 ```
 
-Se você tem muitos itens que você quer envolver em um scroll,
-mesmo de tipos de `Widget` diferentes, você pode querer usar um `ListView`.
-Isso pode parecer exagero, mas no Flutter isso é
-muito mais otimizado e menos intensivo do que um `ListView` do Xamarin.Forms,
-que está apoiado em controles específicos de plataforma.
+If you have many items you want to wrap in a scroll,
+even of different `Widget` types, you might want to use a `ListView`.
+This might seem like overkill, but in Flutter this is
+far more optimized and less intensive than a Xamarin.Forms `ListView`,
+which is backing on to platform specific controls.
 
 <?code-excerpt "lib/layouts.dart (list-view)"?>
 ```dart
@@ -1587,27 +1586,27 @@ Widget build(BuildContext context) {
 }
 ```
 
-### Como lidar com transições de paisagem no Flutter? {:#how-do-i-handle-landscape-transitions-in-flutter}
+### How do I handle landscape transitions in Flutter?
 
-As transições de paisagem podem ser manipuladas automaticamente definindo a
-propriedade `configChanges` no AndroidManifest.xml:
+Landscape transitions can be handled automatically by setting the
+`configChanges` property in the AndroidManifest.xml:
 
 ```xml
 <activity android:configChanges="orientation|screenSize" />
 ```
 
-## Detecção de gestos e manipulação de eventos de toque {:#gesture-detection-and-touch-event-handling}
+## Gesture detection and touch event handling
 
-### Como adiciono GestureRecognizers a um widget no Flutter? {:#how-do-i-add-gesturerecognizers-to-a-widget-in-flutter}
+### How do I add GestureRecognizers to a widget in Flutter?
 
-No Xamarin.Forms, `Element`s podem conter um evento de clique ao qual você pode anexar.
-Muitos elementos também contêm um `Command` que está vinculado a este evento.
-Alternativamente você usaria o `TapGestureRecognizer`.
-No Flutter existem duas maneiras muito similares:
+In Xamarin.Forms, `Element`s might contain a click event you can attach to.
+Many elements also contain a `Command` that is tied to this event.
+Alternatively you would use the `TapGestureRecognizer`.
+In Flutter there are two very similar ways:
 
-1. Se o widget suporta detecção de eventos, passe uma função para ele e
-   manipule-a na função. Por exemplo, o ElevatedButton tem um
-   parâmetro `onPressed`:
+1. If the widget supports event detection, pass a function to it and
+   handle it in the function. For example, the ElevatedButton has an
+   `onPressed` parameter:
 
    <?code-excerpt "lib/gestures.dart (elevated-button)"?>
    ```dart
@@ -1622,9 +1621,9 @@ No Flutter existem duas maneiras muito similares:
    }
    ```
 
-2. Se o widget não suporta detecção de eventos, envolva o
-   widget em um `GestureDetector` e passe uma função
-   para o parâmetro `onTap`.
+2. If the widget doesn't support event detection, wrap the
+   widget in a `GestureDetector` and pass a function
+   to the `onTap` parameter.
 
    <?code-excerpt "lib/gestures.dart (gesture-detector)"?>
    ```dart
@@ -1647,77 +1646,77 @@ No Flutter existem duas maneiras muito similares:
    }
    ```
 
-### Como lidar com outros gestos em widgets? {:#how-do-i-handle-other-gestures-on-widgets}
+### How do I handle other gestures on widgets?
 
-No Xamarin.Forms você adicionaria um `GestureRecognizer` à `View`.
-Você normalmente seria limitado a `TapGestureRecognizer`,
+In Xamarin.Forms you would add a `GestureRecognizer` to the `View`.
+You would normally be limited to `TapGestureRecognizer`,
 `PinchGestureRecognizer`, `PanGestureRecognizer`, `SwipeGestureRecognizer`,
-`DragGestureRecognizer` e `DropGestureRecognizer` a menos que você construísse o seu próprio.
+`DragGestureRecognizer` and `DropGestureRecognizer` unless you built your own.
 
-No Flutter, usando o GestureDetector,
-você pode escutar uma ampla gama de Gestos como:
+In Flutter, using the GestureDetector,
+you can listen to a wide range of Gestures such as:
 
 * Tap
 
 `onTapDown`
-: Um ponteiro que pode causar um tap
-  contatou a tela em uma localização particular.
+: A pointer that might cause a tap
+  has contacted the screen at a particular location.
 
 `onTapUp`
-: Um ponteiro que aciona um tap
-  parou de contatar a tela em uma localização particular.
+: A pointer that triggers a tap
+  has stopped contacting the screen at a particular location.
 
 `onTap`
-: Um tap ocorreu.
+: A tap has occurred.
 
 `onTapCancel`
-: O ponteiro que anteriormente acionou o `onTapDown`
-  não causará um tap.
+: The pointer that previously triggered the `onTapDown`
+  won't cause a tap.
 
 * Double tap
 
 `onDoubleTap`
-: O usuário tocou a tela na mesma localização duas vezes
-  em rápida sucessão.
+: The user tapped the screen at the same location twice
+  in quick succession.
 
 * Long press
 
 `onLongPress`
-: Um ponteiro permaneceu em contato com a tela
-  na mesma localização por um longo período de tempo.
+: A pointer has remained in contact with the screen
+  at the same location for a long period of time.
 
 * Vertical drag
 
 `onVerticalDragStart`
-: Um ponteiro contatou a tela e pode começar a se mover verticalmente.
+: A pointer has contacted the screen and might begin to move vertically.
 
 `onVerticalDragUpdate`
-: Um ponteiro em contato com a tela
-  se moveu mais na direção vertical.
+: A pointer in contact with the screen
+  has moved further in the vertical direction.
 
 `onVerticalDragEnd`
-: Um ponteiro que estava previamente em contato com a
-  tela e se movendo verticalmente não está mais em contato
-  com a tela e estava se movendo a uma velocidade específica
-  quando parou de contatar a tela.
+: A pointer that was previously in contact with the
+  screen and moving vertically is no longer in contact
+  with the screen and was moving at a specific velocity
+  when it stopped contacting the screen.
 
 * Horizontal drag
 
 `onHorizontalDragStart`
-: Um ponteiro contatou a tela e pode começar a se mover horizontalmente.
+: A pointer has contacted the screen and might begin to move horizontally.
 
 `onHorizontalDragUpdate`
-: Um ponteiro em contato com a tela
-  se moveu mais na direção horizontal.
+: A pointer in contact with the screen
+  has moved further in the horizontal direction.
 
 `onHorizontalDragEnd`
-: Um ponteiro que estava previamente em contato com a
-  tela e se movendo horizontalmente não está mais em contato
-  com a tela e estava se movendo a uma velocidade específica
-  quando parou de contatar a tela.
+: A pointer that was previously in contact with the
+  screen and moving horizontally is no longer in contact
+  with the screen and was moving at a specific velocity
+  when it stopped contacting the screen.
 
-O exemplo a seguir mostra um `GestureDetector`
-que rotaciona o logotipo Flutter em um double tap:
+The following example shows a `GestureDetector`
+that rotates the Flutter logo on a double tap:
 
 <?code-excerpt "lib/gestures.dart (rotating-flutter-detector)"?>
 ```dart
@@ -1767,22 +1766,22 @@ class _RotatingFlutterDetectorState extends State<RotatingFlutterDetector>
 }
 ```
 
-## Listviews e adapters {:#listviews-and-adapters}
+## Listviews and adapters
 
-### Qual é o equivalente a um ListView no Flutter? {:#what-is-the-equivalent-to-a-listview-in-flutter}
+### What is the equivalent to a ListView in Flutter?
 
-O equivalente a um `ListView` no Flutter é … um `ListView`!
+The equivalent to a `ListView` in Flutter is … a `ListView`!
 
-Em um `ListView` do Xamarin.Forms, você cria um `ViewCell`
-e possivelmente um `DataTemplateSelector` e passa-o para o `ListView`,
-que renderiza cada linha com o que seu
-`DataTemplateSelector` ou `ViewCell` retorna.
-No entanto, você geralmente tem que certificar-se de ativar a Reciclagem de Células
-caso contrário você terá problemas de memória e velocidades de scroll lentas.
+In a Xamarin.Forms `ListView`, you create a `ViewCell`
+and possibly a `DataTemplateSelector` and pass it into the `ListView`,
+which renders each row with what your
+`DataTemplateSelector` or `ViewCell` returns.
+However, you often have to make sure you turn on Cell Recycling
+otherwise you will run into memory issues and slow scrolling speeds.
 
-Devido ao padrão de widget imutável do Flutter,
-você passa uma lista de widgets para seu `ListView`,
-e o Flutter cuida de garantir que o scroll seja rápido e suave.
+Due to Flutter's immutable widget pattern,
+you pass a list of widgets to your `ListView`,
+and Flutter takes care of making sure that scrolling is fast and smooth.
 
 <?code-excerpt "lib/listview.dart"?>
 ```dart
@@ -1823,15 +1822,15 @@ class SampleAppPage extends StatelessWidget {
 }
 ```
 
-### Como saber qual item da lista foi clicado? {:#how-do-i-know-which-list-item-has-been-clicked}
+### How do I know which list item has been clicked?
 
-No Xamarin.Forms, o ListView tem um método `ItemTapped`
-para descobrir qual item foi clicado.
-Há muitas outras técnicas que você pode ter usado
-como verificar quando `SelectedItem` ou behaviors `EventToCommand`
-mudam.
+In Xamarin.Forms, the ListView has an `ItemTapped` method
+to find out which item was clicked.
+There are many other techniques you might have used
+such as checking when `SelectedItem` or `EventToCommand`
+behaviors change.
 
-No Flutter, use o tratamento de toque fornecido pelos widgets passados.
+In Flutter, use the touch handling provided by the passed-in widgets.
 
 <?code-excerpt "lib/listview_item_clicked.dart"?>
 ```dart
@@ -1886,28 +1885,28 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-### Como atualizo um ListView dinamicamente? {:#how-do-i-update-a-listview-dynamically}
+### How do I update a ListView dynamically?
 
-No Xamarin.Forms, se você vinculou a
-propriedade `ItemsSource` a uma `ObservableCollection`,
-você simplesmente atualizaria a lista em seu ViewModel.
-Alternativamente, você poderia atribuir uma nova `List` à propriedade `ItemSource`.
+In Xamarin.Forms, if you bound the
+`ItemsSource` property to an `ObservableCollection`,
+you would just update the list in your ViewModel.
+Alternatively, you could assign a new `List` to the `ItemSource` property.
 
-No Flutter, as coisas funcionam um pouco diferente.
-Se você atualizar a lista de widgets dentro de um método `setState()`,
-você rapidamente veria que seus dados não mudariam visualmente.
-Isso ocorre porque quando `setState()` é chamado,
-o motor de renderização do Flutter olha para a árvore de widgets
-para ver se algo mudou.
-Quando ele chega ao seu `ListView`, ele executa uma verificação `==`,
-e determina que os dois `ListView`s são os mesmos.
-Nada mudou, então nenhuma atualização é necessária.
+In Flutter, things work a little differently.
+If you update the list of widgets inside a `setState()` method,
+you would quickly see that your data did not change visually.
+This is because when `setState()` is called,
+the Flutter rendering engine looks at the widget tree
+to see if anything has changed.
+When it gets to your `ListView`, it performs a `==` check,
+and determines that the two `ListView`s are the same.
+Nothing has changed, so no update is required.
 
-Para uma maneira simples de atualizar seu `ListView`,
-crie uma nova `List` dentro de `setState()`,
-e copie os dados da lista antiga para a nova lista.
-Embora esta abordagem seja simples, ela não é recomendada para grandes conjuntos de dados,
-como mostrado no próximo exemplo.
+For a simple way to update your `ListView`,
+create a new `List` inside of `setState()`,
+and copy the data from the old list to the new list.
+While this approach is simple, it is not recommended for large data sets,
+as shown in the next example.
 
 <?code-excerpt "lib/dynamic_listview.dart"?>
 ```dart
@@ -1973,12 +1972,12 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-A maneira recomendada, eficiente e eficaz de construir uma lista
-usa um `ListView.Builder`.
-Este método é ótimo quando você tem uma lista dinâmica
-ou uma lista com quantidades muito grandes de dados.
-Isso é essencialmente o equivalente a RecyclerView no Android,
-que recicla automaticamente elementos da lista para você:
+The recommended, efficient, and effective way to build a list
+uses a `ListView.Builder`.
+This method is great when you have a dynamic list
+or a list with very large amounts of data.
+This is essentially the equivalent of RecyclerView on Android,
+which automatically recycles list elements for you:
 
 <?code-excerpt "lib/listview_builder.dart"?>
 ```dart
@@ -2048,31 +2047,31 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-Em vez de criar um `ListView`, crie um `ListView.builder`
-que recebe dois parâmetros chave: o comprimento inicial da lista,
-e uma função de construção de item.
+Instead of creating a `ListView`, create a `ListView.builder`
+that takes two key parameters: the initial length of the list,
+and an item builder function.
 
-A função de construção de item é similar à função `getView`
-em um adapter do Android; ela recebe uma posição,
-e retorna a linha que você quer renderizada naquela posição.
+The item builder function is similar to the `getView` function
+in an Android adapter; it takes a position,
+and returns the row you want rendered at that position.
 
-Finalmente, mas o mais importante, note que a função `onTap()`
-não recria mais a lista, mas em vez disso adiciona a ela.
+Finally, but most importantly, notice that the `onTap()` function
+doesn't recreate the list anymore, but instead adds to it.
 
-Para mais informações, veja
-o codelab [Seu primeiro app Flutter][first_codelab].
+For more information, see
+[Your first Flutter app][first_codelab] codelab.
 
-## Trabalhando com texto {:#working-with-text}
+## Working with text
 
-### Como definir fontes customizadas nos meus widgets de texto? {:#how-do-i-set-custom-fonts-on-my-text-widgets}
+### How do I set custom fonts on my text widgets?
 
-No Xamarin.Forms, você teria que adicionar uma fonte customizada em cada projeto nativo.
-Então, em seu `Element` você atribuiria este nome de fonte
-ao atributo `FontFamily` usando `filename#fontname`
-e apenas `fontname` para iOS.
+In Xamarin.Forms, you would have to add a custom font in each native project.
+Then, in your `Element` you would assign this font name
+to the `FontFamily` attribute using `filename#fontname`
+and just `fontname` for iOS.
 
-No Flutter, coloque o arquivo de fonte em uma pasta e referencie-o
-no arquivo `pubspec.yaml`, similar a como você importa imagens.
+In Flutter, place the font file in a folder and reference it
+in the `pubspec.yaml` file, similar to how you import images.
 
 ```yaml
 fonts:
@@ -2082,7 +2081,7 @@ fonts:
       - style: italic
 ```
 
-Então atribua a fonte ao seu widget `Text`:
+Then assign the font to your `Text` widget:
 
 <?code-excerpt "lib/strings.dart (custom-font)"?>
 ```dart
@@ -2100,11 +2099,11 @@ Widget build(BuildContext context) {
 }
 ```
 
-### Como estilizar meus widgets de texto? {:#how-do-i-style-my-text-widgets}
+### How do I style my text widgets?
 
-Junto com fontes, você pode customizar outros elementos de estilo em um widget `Text`.
-O parâmetro style de um widget `Text` recebe um objeto `TextStyle`,
-onde você pode customizar muitos parâmetros, como:
+Along with fonts, you can customize other styling elements on a `Text` widget.
+The style parameter of a `Text` widget takes a `TextStyle` object,
+where you can customize many parameters, such as:
 
 * `color`
 * `decoration`
@@ -2121,19 +2120,19 @@ onde você pode customizar muitos parâmetros, como:
 * `textBaseline`
 * `wordSpacing`
 
-## Entrada de formulário {:#form-input}
+## Form input
 
-### Como recupero a entrada do usuário? {:#how-do-i-retrieve-user-input}
+### How do I retrieve user input?
 
-`element`s do Xamarin.Forms permitem que você consulte diretamente o `element`
-para determinar o estado de suas propriedades,
-ou se está vinculado a uma propriedade em um `ViewModel`.
+Xamarin.Forms `element`s allow you to directly query the `element`
+to determine the state of its properties,
+or whether it's bound to a property in a `ViewModel`.
 
-Recuperar informações no Flutter é tratado por widgets especializados
-e é diferente de como você está acostumado.
-Se você tem um `TextField` ou um `TextFormField`,
-você pode fornecer um [`TextEditingController`][]
-para recuperar a entrada do usuário:
+Retrieving information in Flutter is handled by specialized widgets
+and is different from how you are used to.
+If you have a `TextField` or a `TextFormField`,
+you can supply a [`TextEditingController`][]
+to retrieve user input:
 
 <?code-excerpt "lib/form.dart"?>
 ```dart
@@ -2189,39 +2188,39 @@ class _MyFormState extends State<MyForm> {
 }
 ```
 
-Você pode encontrar mais informações e a listagem de código completa em
-[Recuperar o valor de um campo de texto][Retrieve the value of a text field].
+You can find more information and the full code listing in
+[Retrieve the value of a text field][].
 
-### Qual é o equivalente de um Placeholder em uma Entry? {:#what-is-the-equivalent-of-a-placeholder-on-an-entry}
+### What is the equivalent of a Placeholder on an Entry?
 
-No Xamarin.Forms, alguns `Elements` suportam uma propriedade `Placeholder`
-à qual você pode atribuir um valor. Por exemplo:
+In Xamarin.Forms, some `Elements` support a `Placeholder` property
+that you can assign a value to. For example:
 
 ```xml
 <Entry Placeholder="This is a hint">
 ```
 
-No Flutter, você pode facilmente mostrar um "hint" ou um texto placeholder
-para sua entrada adicionando um objeto `InputDecoration`
-ao parâmetro construtor `decoration` para o widget de texto.
+In Flutter, you can easily show a "hint" or a placeholder text
+for your input by adding an `InputDecoration` object
+to the `decoration` constructor parameter for the text widget.
 
 <?code-excerpt "lib/input_decoration.dart (hint-text)" replace="/child: //g"?>
 ```dart
 TextField(decoration: InputDecoration(hintText: 'This is a hint')),
 ```
 
-### Como mostro erros de validação? {:#how-do-i-show-validation-errors}
+### How do I show validation errors?
 
-Com Xamarin.Forms, se você desejasse fornecer uma dica visual de um
-erro de validação, você precisaria criar novas propriedades e
-`VisualElement`s em torno dos `Element`s que tinham erros de validação.
+With Xamarin.Forms, if you wished to provide a visual hint of a
+validation error, you would need to create new properties and
+`VisualElement`s surrounding the `Element`s that had validation errors.
 
-No Flutter, você passa através de um objeto InputDecoration para o
-construtor decoration para o widget de texto.
+In Flutter, you pass through an InputDecoration object to the
+decoration constructor for the text widget.
 
-No entanto, você não quer começar mostrando um erro.
-Em vez disso, quando o usuário tiver inserido dados inválidos,
-atualize o estado e passe um novo objeto `InputDecoration`.
+However, you don't want to start off by showing an error.
+Instead, when the user has entered invalid data,
+update the state, and pass a new `InputDecoration` object.
 
 <?code-excerpt "lib/validation.dart"?>
 ```dart
@@ -2290,122 +2289,122 @@ class _SampleAppPageState extends State<SampleAppPage> {
 }
 ```
 
-## Plugins Flutter {:#flutter-plugins}
+## Flutter plugins
 
-## Interagindo com hardware, serviços de terceiros e a plataforma {:#interacting-with-hardware-third-party-services-and-the-platform}
+## Interacting with hardware, third party services, and the platform
 
-### Como interajo com a plataforma e com código nativo da plataforma? {:#how-do-i-interact-with-the-platform-and-with-platform-native-code}
+### How do I interact with the platform, and with platform native code?
 
-Flutter não executa código diretamente na plataforma subjacente;
-em vez disso, o código Dart que compõe um app Flutter é executado nativamente
-no dispositivo, "contornando" o SDK fornecido pela plataforma.
-Isso significa, por exemplo, quando você executa uma requisição de rede em Dart,
-ela é executada diretamente no contexto Dart.
-Você não usa as APIs Android ou iOS
-que você normalmente aproveita ao escrever apps nativos.
-Seu app Flutter ainda está hospedado em um
-`ViewController` ou `Activity` de um app nativo como uma view,
-mas você não tem acesso direto a isso, ou ao framework nativo.
+Flutter doesn't run code directly on the underlying platform;
+rather, the Dart code that makes up a Flutter app is run natively
+on the device, "sidestepping" the SDK provided by the platform.
+That means, for example, when you perform a network request in Dart,
+it runs directly in the Dart context.
+You don't use the Android or iOS APIs
+you normally take advantage of when writing native apps.
+Your Flutter app is still hosted in a native app's
+`ViewController` or `Activity` as a view,
+but you don't have direct access to this, or the native framework.
 
-Isso não significa que apps Flutter não podem interagir com aquelas APIs nativas,
-ou com qualquer código nativo que você tenha. Flutter fornece [canais de plataforma][platform channels]
-que se comunicam e trocam dados com o
-`ViewController` ou `Activity` que hospeda sua view Flutter.
-Canais de plataforma são essencialmente um mecanismo de mensagens assíncrono
-que faz a ponte do código Dart com o `ViewController`
-ou `Activity` host e o framework iOS ou Android em que ele é executado.
-Você pode usar canais de plataforma para executar um método no lado nativo,
-ou para recuperar alguns dados dos sensores do dispositivo, por exemplo.
+This doesn't mean Flutter apps can't interact with those native APIs,
+or with any native code you have. Flutter provides [platform channels][]
+that communicate and exchange data with the
+`ViewController` or `Activity` that hosts your Flutter view.
+Platform channels are essentially an asynchronous messaging mechanism
+that bridges the Dart code with the host `ViewController`
+or `Activity` and the iOS or Android framework it runs on.
+You can use platform channels to execute a method on the native side,
+or to retrieve some data from the device's sensors, for example.
 
-Além de usar diretamente canais de plataforma,
-você pode usar uma variedade de [plugins][] pré-fabricados
-que encapsulam o código nativo e Dart para um objetivo específico.
-Por exemplo, você pode usar um plugin para acessar
-o rolo de câmera e a câmera do dispositivo diretamente do Flutter,
-sem ter que escrever sua própria integração.
-Plugins são encontrados em [pub.dev][],
-repositório de pacotes de código aberto Dart e Flutter.
-Alguns pacotes podem suportar integrações nativas no iOS,
-ou Android, ou ambos.
+In addition to directly using platform channels,
+you can use a variety of pre-made [plugins][]
+that encapsulate the native and Dart code for a specific goal.
+For example, you can use a plugin to access
+the camera roll and the device camera directly from Flutter,
+without having to write your own integration.
+Plugins are found on [pub.dev][],
+Dart and Flutter's open source package repository.
+Some packages might support native integrations on iOS,
+or Android, or both.
 
-Se você não conseguir encontrar um plugin em pub.dev que atenda às suas necessidades,
-você pode [escrever o seu próprio][write your own] e [publicá-lo em pub.dev][publish it on pub.dev].
+If you can't find a plugin on pub.dev that fits your needs,
+you can [write your own][], and [publish it on pub.dev][].
 
-### Como acesso o sensor GPS? {:#how-do-i-access-the-gps-sensor}
+### How do I access the GPS sensor?
 
-Use o plugin da comunidade [`geolocator`][].
+Use the [`geolocator`][] community plugin.
 
-### Como acesso a câmera? {:#how-do-i-access-the-camera}
+### How do I access the camera?
 
-O plugin [`camera`][] é popular para acessar a câmera.
+The [`camera`][] plugin is popular for accessing the camera.
 
-### Como faço login com Facebook? {:#how-do-i-log-in-with-facebook}
+### How do I log in with Facebook?
 
-Para fazer login com Facebook, use o
-plugin da comunidade [`flutter_facebook_auth`][].
+To log in with Facebook, use the
+[`flutter_facebook_auth`][] community plugin.
 
-### Como uso recursos do Firebase? {:#how-do-i-use-firebase-features}
+### How do I use Firebase features?
 
-A maioria das funções do Firebase são cobertas por [plugins de primeira parte][first party plugins].
-Estes plugins são integrações de primeira parte,
-mantidas pelas equipes do Flutter e do Firebase:
+Most Firebase functions are covered by [first party plugins][].
+These plugins are first-party integrations,
+maintained by the Flutter and Firebase teams:
 
- * [`google_mobile_ads`][] para Google Mobile Ads para Flutter
- * [`firebase_analytics`][] para Firebase Analytics
- * [`firebase_auth`][] para Firebase Auth
- * [`firebase_database`][] para Firebase RTDB
- * [`firebase_storage`][] para Firebase Cloud Storage
- * [`firebase_messaging`][] para Firebase Messaging (FCM)
- * [`firebase_ui_auth`][] para integrações rápidas de Firebase Auth
-   (Facebook, Google, Twitter e email)
- * [`cloud_firestore`][] para Firebase Cloud Firestore
+ * [`google_mobile_ads`][] for Google Mobile Ads for Flutter
+ * [`firebase_analytics`][] for Firebase Analytics
+ * [`firebase_auth`][] for Firebase Auth
+ * [`firebase_database`][] for Firebase RTDB
+ * [`firebase_storage`][] for Firebase Cloud Storage
+ * [`firebase_messaging`][] for Firebase Messaging (FCM)
+ * [`firebase_ui_auth`][] for quick Firebase Auth integrations
+   (Facebook, Google, Twitter and email)
+ * [`cloud_firestore`][] for Firebase Cloud Firestore
 
-Você também pode encontrar alguns plugins Firebase de terceiros em pub.dev
-que cobrem áreas não cobertas diretamente pelos plugins de primeira parte.
+You can also find some third-party Firebase plugins on pub.dev
+that cover areas not directly covered by the first-party plugins.
 
-### Como construo minhas próprias integrações nativas customizadas? {:#how-do-i-build-my-own-custom-native-integrations}
+### How do I build my own custom native integrations?
 
-Se houver funcionalidade específica de plataforma que o Flutter
-ou seus plugins da comunidade estão faltando,
-você pode construir sua própria seguindo a
-página [desenvolvendo pacotes e plugins][developing packages and plugins].
+If there is platform-specific functionality that Flutter
+or its community plugins are missing,
+you can build your own following the
+[developing packages and plugins][] page.
 
-A arquitetura de plugin do Flutter, resumidamente,
-é muito parecida com usar um Event bus no Android:
-você dispara uma mensagem e deixa o receptor processar e emitir um resultado
-de volta para você. Neste caso, o receptor é código executando no lado nativo
-no Android ou iOS.
+Flutter's plugin architecture, in a nutshell,
+is much like using an Event bus in Android:
+you fire off a message and let the receiver process and emit a result
+back to you. In this case, the receiver is code running on the native side
+on Android or iOS.
 
-## Themes (Estilos) {:#themes-styles}
+## Themes (Styles)
 
-### Como eu tematizo meu app? {:#how-do-i-theme-my-app}
+### How do I theme my app?
 
-Flutter vem com uma bela implementação integrada de Material Design,
-que lida com muitas das necessidades de estilo e tematização
-que você normalmente faria.
+Flutter comes with a beautiful, built-in implementation of Material Design,
+which handles much of the styling and theming needs
+that you would typically do.
 
-Xamarin.Forms tem um `ResourceDictionary` global
-onde você pode compartilhar estilos em todo o seu app.
-Alternativamente, há suporte a Theme atualmente em preview.
+Xamarin.Forms does have a global `ResourceDictionary`
+where you can share styles across your app.
+Alternatively, there is Theme support currently in preview.
 
-No Flutter, você declara temas no widget de nível superior.
+In Flutter, you declare themes in the top level widget.
 
-Para tirar total vantagem dos Material Components em seu app,
-você pode declarar um widget de nível superior `MaterialApp`
-como o ponto de entrada para sua aplicação.
-`MaterialApp` é um widget de conveniência
-que envolve vários widgets que são comumente requeridos
-para aplicações implementando Material Design.
-Ele constrói sobre um `WidgetsApp` adicionando funcionalidade específica de Material.
+To take full advantage of Material Components in your app,
+you can declare a top level widget `MaterialApp`
+as the entry point to your application.
+`MaterialApp` is a convenience widget
+that wraps a number of widgets that are commonly required
+for applications implementing Material Design.
+It builds upon a `WidgetsApp` by adding Material-specific functionality.
 
-Você também pode usar um `WidgetsApp` como seu widget de app,
-que fornece algumas das mesmas funcionalidades,
-mas não é tão rico quanto `MaterialApp`.
+You can also use a `WidgetsApp` as your app widget,
+which provides some of the same functionality,
+but is not as rich as `MaterialApp`.
 
-Para customizar as cores e estilos de quaisquer componentes filhos,
-passe um objeto `ThemeData` para o widget `MaterialApp`.
-Por exemplo, no código a seguir,
-o esquema de cores da seed é definido como deepPurple e a cor de seleção de texto é vermelho.
+To customize the colors and styles of any child components,
+pass a `ThemeData` object to the `MaterialApp` widget.
+For example, in the following code,
+the color scheme from seed is set to deepPurple and text selection color is red.
 
 <?code-excerpt "lib/theme.dart (theme)"?>
 ```dart
@@ -2429,50 +2428,50 @@ class SampleApp extends StatelessWidget {
 }
 ```
 
-## Bancos de dados e armazenamento local {:#databases-and-local-storage}
+## Databases and local storage
 
-### Como acesso shared preferences ou UserDefaults? {:#how-do-i-access-shared-preferences-or-userdefaults}
+### How do I access shared preferences or UserDefaults?
 
-Desenvolvedores Xamarin.Forms provavelmente estarão familiarizados com o
-plugin `Xam.Plugins.Settings`.
+Xamarin.Forms developers will likely be familiar with the
+`Xam.Plugins.Settings` plugin.
 
-No Flutter, acesse funcionalidade equivalente usando o
-plugin [`shared_preferences`][]. Este plugin envolve a
-funcionalidade de ambos `UserDefaults` e o
-equivalente do Android, `SharedPreferences`.
+In Flutter, access equivalent functionality using the
+[`shared_preferences`][] plugin. This plugin wraps the
+functionality of both `UserDefaults` and the Android
+equivalent, `SharedPreferences`.
 
-### Como acesso SQLite no Flutter? {:#how-do-i-access-sqlite-in-flutter}
+### How do I access SQLite in Flutter?
 
-No Xamarin.Forms a maioria das aplicações usaria o plugin `sqlite-net-pcl`
-para acessar bancos de dados SQLite.
+In Xamarin.Forms most applications would use the `sqlite-net-pcl`
+plugin to access SQLite databases.
 
-No Flutter, no macOS, Android e iOS,
-acesse esta funcionalidade usando o
-plugin [`sqflite`][].
+In Flutter, on macOS, Android, and iOS,
+access this functionality using the
+[`sqflite`][] plugin.
 
-## Depuração {:#debugging}
+## Debugging
 
-### Quais ferramentas posso usar para depurar meu app no Flutter? {:#what-tools-can-i-use-to-debug-my-app-in-flutter}
+### What tools can I use to debug my app in Flutter?
 
-Use o conjunto [DevTools][] para depurar apps Flutter ou Dart.
+Use the [DevTools][] suite for debugging Flutter or Dart apps.
 
-DevTools inclui suporte para perfilamento, examinando o heap,
-inspecionando a árvore de widgets, registrando diagnósticos, depurando,
-observando linhas de código executadas,
-depurando vazamentos de memória e fragmentação de memória.
-Para mais informações, confira a documentação [DevTools][].
+DevTools includes support for profiling, examining the heap,
+inspecting the widget tree, logging diagnostics, debugging,
+observing executed lines of code,
+debugging memory leaks and memory fragmentation.
+For more information, check out the [DevTools][] documentation.
 
-## Notificações {:#notifications}
+## Notifications
 
-### Como configuro push notifications? {:#how-do-i-set-up-push-notifications}
+### How do I set up push notifications?
 
-No Android, você usa Firebase Cloud Messaging para configurar
-push notifications para seu app.
+In Android, you use Firebase Cloud Messaging to set up
+push notifications for your app.
 
-No Flutter, acesse esta funcionalidade usando o
-plugin [`firebase_messaging`][].
-Para mais informações sobre como usar a API Firebase Cloud Messaging, veja a
-documentação do plugin [`firebase_messaging`][].
+In Flutter, access this functionality using the
+[`firebase_messaging`][] plugin.
+For more information on using the Firebase Cloud Messaging API, see the
+[`firebase_messaging`][] plugin documentation.
 
 
 [Adding assets and images]: /ui/assets/assets-and-images

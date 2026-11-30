@@ -1,65 +1,64 @@
 ---
-ia-translate: true
-title: Adoção do UIScene
+title: UIScene adoption
 description: >-
-  Aprenda como migrar seu app Flutter iOS, sua integração add-to-app ou seu plugin
-  para o ciclo de vida UIScene exigido pela Apple.
+  Learn how to migrate your Flutter iOS app, add-to-app integration, or plugin
+  to Apple's required UIScene lifecycle.
 ---
 
 {% render "docs/breaking-changes.md" %}
 
 :::important
-A partir da versão 3.41 do Flutter,
-o suporte a `UIScene` é o padrão para apps iOS, e
-apps elegíveis são migrados automaticamente.
+As of the Flutter 3.41 release,
+`UIScene` support is the default for iOS apps, and
+eligible apps are migrated automatically.
 :::
 
 :::version-note
-A partir do Xcode 27 (iOS 27 SDK), a Apple exige o ciclo de vida `UIScene`
-para apps UIKit. Apps Flutter compilados com o Xcode 27 que
-não adotarem `UIScene` falham ao iniciar.
+Beginning with Xcode 27 (iOS 27 SDK), Apple mandates the `UIScene`
+lifecycle for UIKit apps. Flutter apps built with Xcode 27 that
+do not adopt `UIScene` fail to launch on startup.
 
-No Flutter 3.41 e posteriores, se seu projeto usa um `AppDelegate` não modificado,
-o Flutter o migra automaticamente. Se seu projeto usa um `AppDelegate` customizado
-ou uma versão do Flutter anterior à 3.41, conclua os seguintes passos de
-migração manual.
+In Flutter 3.41 and later, if your project uses an unmodified `AppDelegate`,
+Flutter migrates it automatically. If your project uses a custom `AppDelegate`
+or a Flutter version earlier than 3.41, complete the following manual
+migration steps.
 :::
 
-## Resumo {:#summary}
+## Summary
 
-A Apple agora exige que desenvolvedores iOS adotem o ciclo de vida `UIScene`.
-Esta migração tem implicações na
-[sequência de lançamento do app][app launch sequence] e no [ciclo de vida do app][app lifecycle].
+Apple now requires iOS developers to adopt the `UIScene` lifecycle.
+This migration has implications for the
+[app launch sequence][] and [app lifecycle][].
 
 [app launch sequence]: {{site.apple-dev}}/documentation/uikit/about-the-app-launch-sequence
 [app lifecycle]: {{site.apple-dev}}/documentation/uikit/managing-your-app-s-life-cycle
 
-## Contexto {:#background}
+## Background
 
-Durante a WWDC25, a Apple [anunciou][uiscene-announcement] o seguinte:
+During WWDC25, Apple [announced][uiscene-announcement] the following:
 
-> No lançamento seguinte ao iOS 26, qualquer app UIKit compilado com o SDK mais recente será
-> obrigado a usar o ciclo de vida UIScene, caso contrário não será iniciado.
+> In the release following iOS 26, any UIKit app built with the latest SDK will
+> be required to use the UIScene life cycle, otherwise it will not launch.
 
-Para adotar o ciclo de vida `UIScene`,
-siga o guia que corresponde ao seu caso de uso:
+To adopt the `UIScene` lifecycle,
+follow the guide that corresponds to your use case:
 
-* Para todos os apps Flutter que suportam iOS,
-  siga o [guia de migração para apps Flutter][migration guide for Flutter apps].
-* Para apps Flutter embarcados em apps nativos iOS existentes,
-  siga o [guia de migração para add-to-app][migration guide for add-to-app].
-* Para plugins Flutter que usam eventos do ciclo de vida da aplicação iOS,
-  siga o [guia de migração para plugins Flutter][migration guide for Flutter plugins].
+* For all Flutter apps that support iOS,
+  follow the [migration guide for Flutter apps][].
+* For Flutter apps embedded in existing native iOS apps,
+  follow the [migration guide for add-to-app][].
+* For Flutter plugins that use iOS application lifecycle events,
+  follow the [migration guide for Flutter plugins][].
 
-Migrar para `UIScene` altera o papel do `AppDelegate`:
-o `UISceneDelegate` agora gerencia o ciclo de vida da UI,
-enquanto o `AppDelegate` permanece responsável por
-eventos de processo e pelo ciclo de vida geral da aplicação.
+Migrating to `UIScene` shifts the role of the `AppDelegate`:
+the `UISceneDelegate` now handles the UI lifecycle,
+while the `AppDelegate` remains responsible for
+process events and the overall application lifecycle.
 
-Mova toda a lógica relacionada à UI do `AppDelegate` para os
-métodos `UISceneDelegate` correspondentes.
-Após migrar para `UIScene`, o UIKit não chama mais
-métodos do `AppDelegate` relacionados ao estado da UI.
+Move all UI-related logic from the `AppDelegate` to the
+corresponding `UISceneDelegate` methods.
+After you migrate to `UIScene`, UIKit no longer
+calls `AppDelegate` methods related to UI state.
 
 [uiscene-announcement]: {{site.apple-dev}}/videos/play/wwdc2025/243/?time=1317
 [migration guide for Flutter apps]: #migrate-a-flutter-app
@@ -68,32 +67,32 @@ métodos do `AppDelegate` relacionados ao estado da UI.
 
 <FragmentTarget id="migration-guide-for-flutter-apps" />
 
-## Migrar um app Flutter {:#migrate-a-flutter-app}
+## Migrate a Flutter app
 
-### Migração automática {:#auto-migrate}
+### Auto-migrate
 
-A partir do Flutter 3.41, `UIScene` é suportado por padrão.
-Se seu `AppDelegate` não foi customizado,
-a CLI do Flutter migra seu app automaticamente.
+As of Flutter 3.41, `UIScene` is supported by default.
+If your `AppDelegate` hasn't been customized,
+the Flutter CLI automatically migrates your app.
 
-Para disparar a migração, compile ou execute seu app com
-os comandos `flutter run` ou `flutter build ios`.
-Se a migração for bem-sucedida,
-a CLI exibe `Finished migration to UIScene lifecycle` e
-nenhuma ação adicional é necessária.
-Caso contrário, a CLI avisa você e
-fornece instruções para migrar manualmente.
+To trigger the migration, build or run your app with
+the `flutter run` or `flutter build ios` commands.
+If the migration succeeds,
+the CLI outputs `Finished migration to UIScene lifecycle` and
+no further action is required.
+Otherwise, the CLI warns you and
+provides instructions to migrate manually.
 
-### Migrar AppDelegate {:#migrate-appdelegate}
+### Migrate AppDelegate
 
-Anteriormente, plugins Flutter eram registrados em
+Previously, Flutter plugins were registered in
 `application:didFinishLaunchingWithOptions:`.
-Para acomodar a nova sequência de lançamento do app,
-agora você deve registrar plugins em um
-novo callback `didInitializeImplicitFlutterEngine`.
+To accommodate the new app launch sequence,
+you must now register plugins in a
+new `didInitializeImplicitFlutterEngine` callback.
 
- 1. Faça seu `AppDelegate` estar em conformidade com o protocolo
-    `FlutterImplicitEngineDelegate` e mova o registro do `GeneratedPluginRegistrant` para
+ 1. Conform your `AppDelegate` to the `FlutterImplicitEngineDelegate`
+    protocol and move the `GeneratedPluginRegistrant` registration to
     `didInitializeImplicitFlutterEngine`.
 
     <Tabs key="ios-language-switcher">
@@ -139,12 +138,12 @@ novo callback `didInitializeImplicitFlutterEngine`.
     </Tab>
     </Tabs>
 
- 1. Se aplicável, crie method channels e platform views em
+ 1. If applicable, create method channels and platform views in
     `didInitializeImplicitFlutterEngine`.
 
-    Se você criou anteriormente [method channels][] ou [platform views][]
-    em `application:didFinishLaunchingWithOptions:`,
-    mova essa lógica para `didInitializeImplicitFlutterEngine`.
+    If you previously created [method channels][] or [platform views][]
+    in `application:didFinishLaunchingWithOptions:`,
+    move that logic to `didInitializeImplicitFlutterEngine`.
 
     <Tabs key="ios-language-switcher">
     <Tab name="Swift">
@@ -188,35 +187,35 @@ novo callback `didInitializeImplicitFlutterEngine`.
     </Tabs>
 
     :::warning
-    Se você tentar acessar o `FlutterViewController` em
-    `application:didFinishLaunchingWithOptions:`, seu app pode travar.
-    Use o protocolo `FlutterImplicitEngineDelegate` em vez disso.
+    If you try to access the `FlutterViewController` in
+    `application:didFinishLaunchingWithOptions:`, your app might crash.
+    Use the `FlutterImplicitEngineDelegate` protocol instead.
 
     ```swift
     // BAD
     let controller: FlutterViewController = window?.rootViewController as! FlutterViewController
     ```
 
-    Para acessar o `FlutterViewController` diretamente,
-    confira [Uso customizado de FlutterViewController][Bespoke FlutterViewController usage].
+    To access the `FlutterViewController` directly,
+    check out [Bespoke FlutterViewController usage][].
     :::
 
- 1. Migre qualquer lógica customizada dentro dos eventos do ciclo de vida da aplicação.
+ 1. Migrate any custom logic within application lifecycle events.
 
-    A Apple descontinuou eventos do ciclo de vida da aplicação relacionados ao estado da UI.
-    Após migrar para o ciclo de vida `UIScene`,
-    o UIKit não chama mais esses eventos.
+    Apple has deprecated application lifecycle events related to UI state.
+    After you migrate to the `UIScene` lifecycle,
+    UIKit no longer calls these events.
 
-    Se você usou uma dessas APIs descontinuadas,
-    como [`applicationDidBecomeActive`][],
-    provavelmente precisará criar um `SceneDelegate` e
-    migrar para os eventos do ciclo de vida de cena.
-    Para saber mais, veja a [documentação da Apple][Apple's documentation] sobre migração.
+    If you used one of these deprecated APIs,
+    such as [`applicationDidBecomeActive`][],
+    you likely need to create a `SceneDelegate` and
+    migrate to scene lifecycle events.
+    To learn more, see [Apple's documentation][] on migrating.
 
-    Se você implementar seu próprio `SceneDelegate`,
-    você deve criar uma subclasse de `FlutterSceneDelegate` ou
-    estar em conformidade com o protocolo `FlutterSceneLifeCycleProvider`.
-    Para exemplos, veja [Criar ou atualizar um SceneDelegate][Create or update a SceneDelegate].
+    If you implement your own `SceneDelegate`,
+    you must subclass `FlutterSceneDelegate` or
+    conform to the `FlutterSceneLifeCycleProvider` protocol.
+    For examples, see [Create or update a SceneDelegate][].
 
 [method channels]: /platform-integration/platform-channels
 [platform views]: /platform-integration/ios/platform-views
@@ -225,16 +224,16 @@ novo callback `didInitializeImplicitFlutterEngine`.
 [Apple's documentation]: {{site.apple-dev}}/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle
 [Create or update a SceneDelegate]: #create-or-update-a-scenedelegate
 
-### Migrar Info.plist {:#migrate-info-plist}
+### Migrate Info.plist
 
-Para completar a migração para o ciclo de vida `UIScene`,
-adicione uma entrada **Application Scene Manifest** ao seu `Info.plist`.
+To complete the migration to the `UIScene` lifecycle,
+add an **Application Scene Manifest** entry to your `Info.plist`.
 
-Como mostrado no editor do Xcode:
+As shown in Xcode's editor:
 
-![Editor plist do Xcode para UIApplicationSceneManifest](/assets/images/docs/breaking-changes/uiscenedelegate-plist.png)
+![Xcode plist editor for UIApplicationSceneManifest](/assets/images/docs/breaking-changes/uiscenedelegate-plist.png)
 
-Como XML:
+As XML:
 
 ```xml title="Info.plist"
 <?xml version="1.0" encoding="UTF-8"?>
@@ -266,37 +265,43 @@ Como XML:
 </plist>
 ```
 
-### Criar um SceneDelegate (opcional) {:#create-a-scenedelegate-optional}
+### Create a SceneDelegate (optional)
 
-Se você precisar de acesso ao `SceneDelegate`,
-você pode criar um criando uma subclasse de `FlutterSceneDelegate`:
+If you need access to the `SceneDelegate`,
+you can create one by subclassing `FlutterSceneDelegate`:
 
- 1. Abra seu app no Xcode.
+ 1. Open your app in Xcode.
 
- 1. Clique com o botão direito na pasta **Runner** e selecione **New Empty File**.
+ 1. Right-click the **Runner** folder, then select **New Empty File**.
 
-    ![Opção New Empty File no Xcode](/assets/images/docs/breaking-changes/uiscene-new-file.png)
+    ![New Empty File option in Xcode](/assets/images/docs/breaking-changes/uiscene-new-file.png)
 
- 1. Crie sua classe `SceneDelegate`.
+ 1. Create your `SceneDelegate` class.
 
     <Tabs key="ios-language-switcher">
     <Tab name="Swift">
 
-    Para projetos Swift,
-    crie um arquivo `SceneDelegate.swift`:
+    For Swift projects,
+    create a `SceneDelegate.swift` file:
 
     ```swift title="my_app/ios/Runner/SceneDelegate.swift"
     import Flutter
     import UIKit
 
-    class SceneDelegate: FlutterSceneDelegate {}
+    class SceneDelegate: FlutterSceneDelegate {
+      override func sceneDidBecomeActive(_ scene: UIScene) {
+        super.sceneDidBecomeActive(scene)
+
+        // Custom logic here.
+      }
+    }
     ```
 
     </Tab>
     <Tab name="Objective-C">
 
-    Para projetos Objective-C,
-    crie um arquivo `SceneDelegate.h` e um `SceneDelegate.m`:
+    For Objective-C projects,
+    create a `SceneDelegate.h` and a `SceneDelegate.m` file:
 
     ```objc title="my_app/ios/Runner/SceneDelegate.h"
     #import <Flutter/Flutter.h>
@@ -312,20 +317,33 @@ você pode criar um criando uma subclasse de `FlutterSceneDelegate`:
 
     @implementation SceneDelegate
 
+    - (void)sceneDidBecomeActive:(UIScene *)scene {
+      [super sceneDidBecomeActive:scene];
+
+      // Custom logic here.
+    }
+
     @end
     ```
 
     </Tab>
     </Tabs>
 
- 1. No seu arquivo `Info.plist`,
-    altere o valor de **Delegate Class Name** (`UISceneDelegateClassName`)
-    de `FlutterSceneDelegate` para sua nova classe.
+    :::important
+    When you override a `UISceneDelegate` method that
+    `FlutterSceneDelegate` implements (such as `sceneDidBecomeActive`),
+    always call `super` so `FlutterSceneDelegate` continues
+    forwarding scene callbacks to Flutter and plugins.
+    :::
+
+ 1. In your `Info.plist` file,
+    change the **Delegate Class Name** (`UISceneDelegateClassName`) value
+    from `FlutterSceneDelegate` to your new class.
 
     <Tabs key="ios-language-switcher">
     <Tab name="Swift">
 
-    Para projetos Swift, use `$(PRODUCT_MODULE_NAME).SceneDelegate`:
+    For Swift projects, use `$(PRODUCT_MODULE_NAME).SceneDelegate`:
 
     ```xml title="Info.plist" highlightLines=10-11
     <key>UIApplicationSceneManifest</key>
@@ -349,7 +367,7 @@ você pode criar um criando uma subclasse de `FlutterSceneDelegate`:
     </Tab>
     <Tab name="Objective-C">
 
-    Para projetos Objective-C, use `SceneDelegate`:
+    For Objective-C projects, use `SceneDelegate`:
 
     ```xml title="Info.plist" highlightLines=10-11
     <key>UIApplicationSceneManifest</key>
@@ -375,19 +393,19 @@ você pode criar um criando uma subclasse de `FlutterSceneDelegate`:
 
 <FragmentTarget id="migration-guide-for-adding-flutter-to-existing-app-add-to-app" />
 
-## Migrar uma integração add-to-app {:#migrate-an-add-to-app-integration}
+## Migrate an add-to-app integration
 
-Semelhante ao `FlutterAppDelegate`,
-o `FlutterSceneDelegate` é recomendado, mas não obrigatório.
-O `FlutterSceneDelegate` encaminha callbacks de cena,
-como [`openURL`][], para plugins como [`local_auth`][].
+Similar to the `FlutterAppDelegate`,
+the `FlutterSceneDelegate` is recommended but not required.
+The `FlutterSceneDelegate` forwards scene callbacks,
+such as [`openURL`][], to plugins such as [`local_auth`][].
 
 [`openURL`]: {{site.apple-dev}}/documentation/uikit/uiapplicationdelegate/1623112-application
 [`local_auth`]: {{site.pub}}/packages/local_auth
 
 <FragmentTarget id="createupdate-a-scenedelegate" />
 
-### Criar ou atualizar um SceneDelegate {:#create-or-update-a-scenedelegate}
+### Create or update a SceneDelegate
 
 <Tabs key="ios-framework-switcher">
 <Tab name="UIKit-Swift">
@@ -411,13 +429,13 @@ como [`openURL`][], para plugins como [`local_auth`][].
 </Tab>
 <Tab name="SwiftUI">
 
-Ao usar Flutter em um app SwiftUI,
-você pode [opcionalmente usar um `FlutterAppDelegate`][flutter-app-delegate]
-para receber eventos da aplicação.
-Para migrá-lo para receber eventos `UIScene`,
-faça as seguintes alterações:
+When using Flutter in a SwiftUI app,
+you can [optionally use a `FlutterAppDelegate`][flutter-app-delegate]
+to receive application events.
+To migrate it to receive `UIScene` events, 
+make the following changes:
 
- 1. Defina o scene delegate como `FlutterSceneDelegate` em
+ 1. Set the scene delegate to `FlutterSceneDelegate` in
     `application:configurationForConnecting:options:`:
 
     ```swift diff
@@ -439,15 +457,15 @@ faça as seguintes alterações:
       }
     ```
 
- 1. Se seu app não suporta múltiplas cenas,
-    defina **Enable Multiple Scenes** como **NO** em
-    **Application Scene Manifest** nas propriedades Info do seu target.
-    O suporte a múltiplas cenas é habilitado por padrão para apps SwiftUI.
+ 1. If your app doesn't support multiple scenes,
+    set **Enable Multiple Scenes** to **NO** under
+    **Application Scene Manifest** in your target's Info properties.
+    Multiple-scene support is enabled by default for SwiftUI apps.
 
-    ![Editor plist do Xcode para UIApplicationSceneManifest](/assets/images/docs/breaking-changes/uiscenedelegate-swiftui-info-plist.png)
+    ![Xcode plist editor for UIApplicationSceneManifest](/assets/images/docs/breaking-changes/uiscenedelegate-swiftui-info-plist.png)
 
-    Se seu app suporta múltiplas cenas,
-    veja [Se seu app suporta múltiplas cenas][If your app supports multiple scenes] para mais instruções.
+    If your app does support multiple scenes,
+    see [If your app supports multiple scenes][] for further instructions.
 
 </Tab>
 </Tabs>
@@ -457,12 +475,12 @@ faça as seguintes alterações:
 
 <FragmentTarget id="if-you-cant-directly-make-flutterscenedelegate-a-subclass" />
 
-### Se você não pode criar uma subclasse de FlutterSceneDelegate {:#if-you-cant-subclass-flutterscenedelegate}
+### If you can't subclass FlutterSceneDelegate
 
-Se você não pode criar uma subclasse de `FlutterSceneDelegate`,
-use o protocolo `FlutterSceneLifeCycleProvider` e um
-objeto `FlutterPluginSceneLifeCycleDelegate` para
-encaminhar eventos do ciclo de vida de cena para o Flutter.
+If you can't subclass `FlutterSceneDelegate`,
+use the `FlutterSceneLifeCycleProvider` protocol and a
+`FlutterPluginSceneLifeCycleDelegate` object to
+forward scene lifecycle events to Flutter.
 
 <Tabs key="ios-language-switcher">
 <Tab name="Swift">
@@ -605,23 +623,23 @@ encaminhar eventos do ciclo de vida de cena para o Flutter.
 </Tab>
 </Tabs>
 
-### Se seu app suporta múltiplas cenas {:#if-your-app-supports-multiple-scenes}
+### If your app supports multiple scenes
 
-O Flutter ainda não suporta totalmente múltiplas cenas,
-mas o suporte está em andamento.
+Flutter doesn't fully support multiple scenes yet,
+but support is in progress.
 
 <FragmentTarget id="migration-guide-for-flutter-plugins" />
 
-## Migrar um plugin Flutter {:#migrate-a-flutter-plugin}
+## Migrate a Flutter plugin
 
-Nem todos os plugins usam eventos de ciclo de vida.
-No entanto, se o seu plugin usa,
-migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
+Not all plugins use lifecycle events.
+However, if your plugin does,
+migrate it to UIKit's scene-based lifecycle as follows:
 
- 1. Atualize as versões do Dart e do Flutter SDK no seu `pubspec.yaml`.
+ 1. Update the Dart and Flutter SDK versions in your `pubspec.yaml`.
 
-    As APIs necessárias para esta migração estão disponíveis
-    a partir do Flutter 3.38:
+    The APIs required for this migration are available
+    starting in Flutter 3.38:
 
     ```yaml title="pubspec.yaml"
     environment:
@@ -629,7 +647,7 @@ migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
       flutter: ">=3.38.0"
     ```
 
- 1. Adote o protocolo `FlutterSceneLifeCycleDelegate`.
+ 1. Adopt the `FlutterSceneLifeCycleDelegate` protocol.
 
     <Tabs key="ios-language-switcher">
     <Tab name="Swift">
@@ -650,12 +668,12 @@ migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
     </Tab>
     </Tabs>
 
- 1. Registre o plugin como receptor de chamadas `UISceneDelegate`.
+ 1. Register the plugin as a receiver of `UISceneDelegate` calls.
 
-    Para continuar suportando apps que ainda não
-    migraram para o ciclo de vida `UIScene`,
-    considere permanecer registrado no application delegate e
-    manter os eventos do `AppDelegate` também.
+    To continue supporting apps that haven't yet
+    migrated to the `UIScene` lifecycle,
+    consider remaining registered to the application delegate and
+    keeping the `AppDelegate` events as well.
 
     <Tabs key="ios-language-switcher">
     <Tab name="Swift">
@@ -682,14 +700,14 @@ migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
     </Tab>
     </Tabs>
 
- 1. Adicione os eventos de cena de que seu plugin precisa.
+ 1. Add the scene events that your plugin needs.
 
-    A maioria dos eventos de UI do `AppDelegate` tem uma substituição de um para um,
-    como mostrado na tabela a seguir.
-    Para detalhes sobre cada evento, visite a documentação da Apple sobre
-    [`UISceneDelegate`][] e [`UIWindowSceneDelegate`][].
+    Most `AppDelegate` UI events have a one-to-one replacement,
+    as shown in the following table.
+    For details about each event, visit Apple's documentation for
+    [`UISceneDelegate`][] and [`UIWindowSceneDelegate`][].
 
-    | Método do app delegate                                            | Equivalente no scene delegate                                     |
+    | App delegate method                                               | Scene delegate equivalent                                         |
     |:------------------------------------------------------------------|:------------------------------------------------------------------|
     | [`applicationDidBecomeActive`][]                                  | [`sceneDidBecomeActive`][]                                        |
     | [`applicationWillResignActive`][]                                 | [`sceneWillResignActive`][]                                       |
@@ -703,12 +721,12 @@ migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
 
     {:.table}
 
-    Depois de identificar os eventos de cena que substituem os
-    eventos de aplicação dos quais seu plugin dependia,
-    implemente os métodos `FlutterSceneLifeCycleDelegate` correspondentes.
-    Os trechos a seguir mostram a assinatura de cada
-    evento de cena que o `FlutterSceneLifeCycleDelegate` suporta;
-    implemente apenas os que seu plugin precisa.
+    Once you identify the scene events that replace the
+    application events your plugin relied on,
+    implement the corresponding `FlutterSceneLifeCycleDelegate` methods.
+    The following snippets show the signature of each
+    scene event that `FlutterSceneLifeCycleDelegate` supports;
+    implement only the ones your plugin needs.
 
     <Tabs key="ios-language-switcher">
     <Tab name="Swift">
@@ -777,28 +795,28 @@ migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
     </Tab>
     </Tabs>
 
- 1. Mova a lógica de lançamento de `application:willFinishLaunchingWithOptions:`
-    e `application:didFinishLaunchingWithOptions:` para
+ 1. Move launch logic from `application:willFinishLaunchingWithOptions:`
+    and `application:didFinishLaunchingWithOptions:` to
     `scene:willConnectToSession:options:`.
 
-    Apesar de `application:willFinishLaunchingWithOptions:` e
-    `application:didFinishLaunchingWithOptions:` não estarem descontinuados,
-    suas opções de lançamento são `nil` após você migrar para o ciclo de vida `UIScene`.
-    Mova qualquer lógica que dependa das opções de lançamento para o
-    evento `scene:willConnectToSession:options:`.
+    Although `application:willFinishLaunchingWithOptions:` and
+    `application:didFinishLaunchingWithOptions:` aren't deprecated,
+    their launch options are `nil` after you migrate to the `UIScene` lifecycle.
+    Move any logic that relies on the launch options to the
+    `scene:willConnectToSession:options:` event.
 
- 1. Se seu plugin usa uma API que deve ser chamada antes de
-    `application:didFinishLaunchingWithOptions:` terminar,
-    você deve expor um método público que os desenvolvedores de apps
-    possam chamar diretamente no AppDelegate deles.
+ 1. If your plugin uses an API that must be called before
+    `application:didFinishLaunchingWithOptions:` completes,
+    you should expose a public method that app developers
+    can call directly in their AppDelegate.
 
-    As seguintes APIs da Apple devem ser configuradas antes de o lançamento do app terminar:
+    The following Apple APIs must be configured before app launch finishes:
 
     - [`BGTaskScheduler.registerForTaskWithIdentifier:usingQueue:launchHandler:`][]
     - [`UNUserNotificationCenterDelegate`][]
     - [`HKHealthStore.enableBackgroundDeliveryForType:frequency:withCompletion:`][]
 
-    Por exemplo, para suportar `BGTaskScheduler`:
+    For example, to support `BGTaskScheduler`:
 
     <Tabs key="ios-language-switcher">
     <Tab name="Swift">
@@ -901,20 +919,20 @@ migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
     </Tab>
     </Tabs>
 
-    Esta mudança é necessária porque o UIScene altera a sequência de
-    lançamento do app. Para apps que adotam `UIScene`, o Flutter chama
-    `application:willFinishLaunchingWithOptions:` e
-    `application:didFinishLaunchingWithOptions:` do plugin durante o
-    callback `scene:willConnectToSession:options:`, depois que o
-    `application:didFinishLaunchingWithOptions:` do UIKit retorna.
+    This change is required due to UIScene changing the app launch
+    sequence. For apps that adopt `UIScene`, Flutter calls
+    plugin's `application:willFinishLaunchingWithOptions:` and
+    `application:didFinishLaunchingWithOptions:` during the
+    `scene:willConnectToSession:options:` callback, after UIKit's 
+    `application:didFinishLaunchingWithOptions:` returns. 
 
-    Os métodos de registro de plugins também são adiados até depois que o
-    `application:didFinishLaunchingWithOptions:` do UIKit retorna.
+    Plugin registration methods are also deferred until after UIKit's 
+    `application:didFinishLaunchingWithOptions:` returns.
 
- 1. Migre outras APIs descontinuadas para acessar corretamente
-    o `viewController`, a `screen` ou a `window`.
+ 1. Migrate other deprecated APIs to properly
+    access the `viewController`, `screen`, or `window`.
 
-    | API descontinuada                  | Substituto no UIScene         |
+    | Deprecated API                     | UIScene replacement           |
     |:-----------------------------------|:------------------------------|
     | [`UIScreen mainScreen`][]          | [`UIWindowScene screen`][]    |
     | [`UIApplication keyWindow`][]      | [`UIWindowScene keyWindow`][] |
@@ -923,12 +941,12 @@ migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
 
     {:.table}
 
-    Como `UIApplication.shared.delegate.window` é `nil`
-    após adotar `UIScene`,
-    você deve acessar o `viewController`
-    por meio da propriedade `viewController` do registrar do plugin
-    e obter a window ou a `windowScene` a partir dele,
-    como mostrado nos exemplos a seguir.
+    Because `UIApplication.shared.delegate.window` is `nil`
+    after adopting `UIScene`,
+    you should access the `viewController`
+    via the plugin registrar's `viewController` property
+    and retrieve the window or `windowScene` from there,
+    as shown in the following examples.
 
     <Tabs key="ios-language-switcher">
     <Tab name="Swift">
@@ -1047,24 +1065,24 @@ migre-o para o ciclo de vida baseado em cena do UIKit da seguinte forma:
 [`UNUserNotificationCenterDelegate`]: {{site.apple-dev}}/documentation/usernotifications/unusernotificationcenterdelegate?language=objc
 [`HKHealthStore.enableBackgroundDeliveryForType:frequency:withCompletion:`]: <{{site.apple-dev}}/documentation/healthkit/hkhealthstore/enablebackgrounddelivery(for:frequency:withcompletion:)?language=objc>
 
-## Uso customizado de FlutterViewController {:#bespoke-flutterviewcontroller-usage}
+## Bespoke FlutterViewController usage
 
-Se seu app instancia um `FlutterViewController` a partir de
-storyboards em `application:didFinishLaunchingWithOptions:` por
-razões diferentes de criar platform channels,
-você deve acomodar a nova ordem de inicialização.
-Para isso, use uma das seguintes opções de migração:
+If your app instantiates a `FlutterViewController` from
+storyboards in `application:didFinishLaunchingWithOptions:` for
+reasons other than creating platform channels,
+you must accommodate the new initialization order.
+To do so, use one of the following migration options:
 
-- Crie uma subclasse de `FlutterViewController` e coloque a lógica no
-  método `awakeFromNib` da subclasse.
-- Especifique um `UISceneDelegate` no `Info.plist` ou
-  no `UIApplicationDelegate` e
-  coloque a lógica em `scene:willConnectToSession:options:`.
-  Para saber mais, confira a [documentação da Apple][apple-delegate-docs].
+- Subclass `FlutterViewController` and put the logic in
+  the subclass's `awakeFromNib` method.
+- Specify a `UISceneDelegate` in the `Info.plist` or
+  in the `UIApplicationDelegate`, and
+  put the logic in `scene:willConnectToSession:options:`.
+  To learn more, check out [Apple's documentation][apple-delegate-docs].
 
 [apple-delegate-docs]: {{site.apple-dev}}/documentation/uikit/specifying-the-scenes-your-app-supports
 
-### Exemplo {:#example}
+### Example
 
 ```swift
 @objc class MyViewController: FlutterViewController {
@@ -1075,10 +1093,10 @@ Para isso, use uma das seguintes opções de migração:
 }
 ```
 
-## Ocultar aviso de migração {:#hide-migration-warning}
+## Hide migration warning
 
-Para ocultar o aviso da CLI do Flutter sobre migrar para `UIScene`,
-adicione o seguinte ao seu `pubspec.yaml`:
+To hide the Flutter CLI warning about migrating to `UIScene`,
+add the following to your `pubspec.yaml`:
 
 ```yaml title="pubspec.yaml" diff
   flutter:
@@ -1086,25 +1104,25 @@ adicione o seguinte ao seu `pubspec.yaml`:
 +     enable-uiscene-migration: false
 ```
 
-## Desabilitar UIScene temporariamente {:#temporarily-disable-uiscene}
+## Temporarily disable UIScene
 
-Para desabilitar _temporariamente_ o suporte a `UIScene`, adicione um underscore (`_`)
-na frente de **Application Scene Manifest** no seu `Info.plist`:
+To _temporarily_ disable `UIScene` support, add an underscore (`_`)
+in front of **Application Scene Manifest** in your `Info.plist`:
 
-![Editor plist do Xcode com um underscore na frente de Application Scene Manifest](/assets/images/docs/breaking-changes/disable-ui-scene.png)
+![Xcode plist editor with an underscore in front of Application Scene Manifest](/assets/images/docs/breaking-changes/disable-ui-scene.png)
 
-Quando você estiver pronto para reabilitar o suporte a `UIScene`, remova o underscore.
+When you're ready to re-enable `UIScene` support, remove the underscore.
 
-## Cronograma {:#timeline}
+## Timeline
 
-Disponibilizado na versão: 3.38.0-0.1.pre<br>
-Na versão stable: 3.38
+Landed in version: 3.38.0-0.1.pre<br>
+In stable release: 3.38
 
-Apps Flutter que não adotaram o ciclo de vida `UIScene`
-travarão na inicialização quando compilados com o Xcode 27 (iOS 27 SDK).
+Flutter apps that haven't adopted the `UIScene` lifecycle
+will crash on startup when built with Xcode 27 (iOS 27 SDK).
 
-## Referências {:#references}
+## References
 
-- [Issue 167267][]: A issue inicial relatada.
+- [Issue 167267][]: The initial reported issue.
 
 [Issue 167267]: {{site.repo.flutter}}/issues/167267

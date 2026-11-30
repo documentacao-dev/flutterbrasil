@@ -1,128 +1,147 @@
 ---
-ia-translate: true
-title: Migre para os pacotes independentes material_ui e cupertino_ui
+title: Migrate to standalone material_ui and cupertino_ui packages
 description: >-
-  As bibliotecas de design Material e Cupertino agora estão disponíveis como
-  pacotes independentes, desacoplando os sistemas de design do SDK do Flutter.
+  The Material and Cupertino design libraries are now available as
+  standalone packages, decoupling design systems from the Flutter SDK.
 ---
 
 {% render "docs/breaking-changes.md" %}
 
-## Resumo {:#summary}
+## Summary
 
-As bibliotecas de design Material e Cupertino agora estão disponíveis como
-pacotes independentes: [`package:material_ui`][`package:material_ui`] e [`package:cupertino_ui`][`package:cupertino_ui`].
-A partir do Flutter 3.47, os desenvolvedores puderam optar por esses pacotes antes da
-depreciação formal das bibliotecas de design incluídas no framework no Flutter 3.50.
+The Material and Cupertino design libraries are now available as
+standalone packages: [`package:material_ui`][] and [`package:cupertino_ui`][].
+Starting in Flutter 3.47, developers could opt in to these packages ahead of
+the formal deprecation of the in-framework design libraries in Flutter 3.50.
 
-## Contexto {:#background}
+## Background
 
-Historicamente, as bibliotecas de widgets Material (`package:flutter/material.dart`)
-e Cupertino (`package:flutter/cupertino.dart`) do Flutter eram incluídas
-diretamente no SDK principal do Flutter.
-Embora isso facilitasse o início com widgets com precisão de pixel,
-incluir os sistemas de design no framework principal trazia vários desafios:
+Historically, Flutter's Material (`package:flutter/material.dart`)
+and Cupertino (`package:flutter/cupertino.dart`) widget libraries
+were bundled directly inside the core Flutter SDK.
+While this made it easy to get started with pixel-perfect widgets,
+bundling design systems inside the core framework presented several challenges:
 
-* Atualizações de widgets, correções de bugs e novos componentes estavam
-  presos aos lançamentos trimestrais do SDK do Flutter.
-* As contribuições e iterações nas bibliotecas de design avançavam mais devagar
-  do que em pacotes Dart independentes.
-* As aplicações não podiam atualizar as bibliotecas de design
-  independentemente do engine e do framework.
+* Widget updates, bug fixes, and new components were tied to
+  quarterly Flutter SDK releases.
+* Contributions and iteration on design libraries moved slower
+  than standalone Dart packages.
+* Applications couldn't update design libraries independently of
+  the engine and framework.
 
-Para resolver esses desafios, os sistemas de design agora estão desacoplados
-do framework principal.
-A partir do Flutter 3.47, a versão 1.0 dos pacotes independentes
-`material_ui` e `cupertino_ui` é publicada no `pub.dev`.
+To resolve these challenges, the design systems are now decoupled
+from the core framework.
+Starting in Flutter 3.47, version 1.0 of the standalone
+`material_ui` and `cupertino_ui` packages is published on `pub.dev`.
 
-Desacoplar os sistemas de design traz vários benefícios:
+Decoupling the design systems provides several benefits:
 
-* **Ciclos de lançamento independentes**:
-  os pacotes podem lançar correções de bugs, melhorias e novos componentes
-  em seus próprios cronogramas (com lançamentos semanais previstos),
-  sem exigir uma atualização completa do SDK do Flutter.
-* **Contribuições mais rápidas**:
-  membros da comunidade podem contribuir diretamente com as bibliotecas no
-  repositório [`flutter/packages`][`flutter/packages`].
-* **Núcleo neutro em estilo**:
-  o desacoplamento prepara o terreno para um catálogo de widgets principais
-  do Flutter neutro em estilo, facilitando a criação e a manutenção de
-  sistemas de design customizados.
+* **Independent release cycles**:
+  The packages can ship bug fixes, improvements, and new components
+  on their own release schedules (planned for weekly releases),
+  without requiring a full Flutter SDK upgrade.
+* **Faster contributions**:
+  Community members can contribute directly to the libraries in the
+  [`flutter/packages`][] repository.
+* **Style-neutral core**:
+  Decoupling lays the groundwork for a style-neutral Flutter core widget
+  catalog, making it easier to build and maintain custom design systems.
 
-As contribuições para os pacotes Material e Cupertino dentro do SDK principal
-foram congeladas a partir do Flutter 3.44.
-As versões iniciais 1.0.0 de `package:material_ui` e `package:cupertino_ui`
-correspondem ao código do framework congelado, para garantir uma transição sem interrupções.
-As próximas versões dos pacotes usarão versionamento semântico para atualizações
-de versão principal, secundária e de correção.
-As bibliotecas de design do framework foram formalmente depreciadas no Flutter 3.50.
+Contributions to Material and Cupertino packages inside the core SDK
+were frozen starting in Flutter 3.44.
+The initial 1.0.0 versions of `package:material_ui` and `package:cupertino_ui`
+match the frozen framework code to provide a seamless transition.
+Future releases of the packages will use semantic versioning for major, minor,
+and patch updates.
+The in-framework design libraries are formally deprecated in Flutter 3.50.
 
-## Guia de migração {:#migration-guide}
+## Migration guide
 
-Para migrar o seu projeto das bibliotecas de design do framework para os
-pacotes independentes, você pode usar a ferramenta automatizada `dart fix`
-ou fazer a migração manualmente.
+To migrate your project from the in-framework design libraries to the
+standalone packages, you can use the automated `dart fix` tool
+or perform the migration manually.
 
-### Migração automatizada com dart fix {:#automated-migration-with-dart-fix}
+### Automated migration with dart fix
 
-A forma mais rápida de migrar é usar a regra de correção `migrate_design_widgets`
-com o `dart fix`:
+The quickest way to migrate is using the `migrate_design_widgets` fix rule
+with `dart fix`:
 
 ```console
 $ dart fix --apply --code=migrate_design_widgets
 ```
 
-Esse comando atualiza automaticamente os seus imports de
-`package:flutter/material.dart` e `package:flutter/cupertino.dart`
-para os imports dos pacotes independentes correspondentes.
+This command automatically updates your imports from
+`package:flutter/material.dart` and `package:flutter/cupertino.dart`
+to the corresponding standalone package imports.
 
 :::note
-Se o `dart fix` não adicionar automaticamente os novos pacotes às
-dependências do seu `pubspec.yaml`, adicione-os manualmente executando
-`flutter pub add material_ui` ou `flutter pub add cupertino_ui`, conforme necessário.
+If `dart fix` doesn't automatically add the new packages to your
+`pubspec.yaml` dependencies, manually add them by running
+`flutter pub add material_ui` or `flutter pub add cupertino_ui` as needed.
 :::
 
-Execute o `dart fix` mais uma vez para garantir que todas as outras migrações
-automatizadas sejam aplicadas e que os avisos do linter, como a ordenação
-dos imports, sejam resolvidos.
+Run `dart fix` once more to ensure all other automated migrations are applied,
+and lint warnings addressed, such as import sorting.
 
-### Migração manual {:#manual-migration}
+#### Resolve ambiguous imports
 
-Para migrar manualmente, siga estes passos:
+`dart fix` adds the standalone package imports,
+but it doesn't remove existing imports of
+`package:flutter_localizations/flutter_localizations.dart`.
+Because `flutter_localizations` still exports its own deprecated
+`GlobalMaterialLocalizations` and `GlobalCupertinoLocalizations` classes,
+importing it alongside `material_ui` or `cupertino_ui` causes an
+`ambiguous_import` error wherever you reference them.
 
-1.  Adicione os pacotes independentes às dependências do seu `pubspec.yaml`:
+To fix the error, remove the `flutter_localizations` import from
+files that no longer need it.
+If a file still uses `GlobalWidgetsLocalizations`
+(which only `flutter_localizations` exports),
+restrict the import with `show`:
+
+```dart
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
+```
+
+### Manual migration
+
+To migrate manually, follow these steps:
+
+1.  Add the standalone packages to your `pubspec.yaml` dependencies:
 
     ```console
     $ flutter pub add material_ui
     $ flutter pub add cupertino_ui
     ```
 
-1.  Atualize os imports nos seus arquivos Dart para referenciar os novos pacotes.
+1.  Update the imports in your Dart files to reference the new packages.
 
-    Código antes da migração:
+    Code before migration:
 
     ```dart
     import 'package:flutter/cupertino.dart';
     import 'package:flutter/material.dart';
     ```
 
-    Código após a migração:
+    Code after migration:
 
     ```dart
     import 'package:cupertino_ui/cupertino_ui.dart';
     import 'package:material_ui/material_ui.dart';
     ```
 
-### Ponte de compatibilidade {:#compatibility-bridge}
+### Compatibility bridge
 
-Durante a transição do ecossistema, o seu app pode depender de pacotes de terceiros
-que ainda importam as bibliotecas legadas do framework
-(`package:flutter/material.dart` ou `package:flutter/cupertino.dart`).
+During the ecosystem transition, your application might depend on
+third-party packages that still import the legacy in-framework libraries
+(`package:flutter/material.dart` or `package:flutter/cupertino.dart`).
 
-Para que o seu app migre imediatamente para os pacotes independentes, sem esperar
-que todas as dependências sejam atualizadas, `material_ui` e `cupertino_ui`
-oferecem utilitários de ponte de compatibilidade.
-Envolva o seu app usando `MaterialUiCompatibilityBridge` dentro de
+To allow your application to migrate to the standalone packages immediately
+without waiting for all dependencies to update, `material_ui` and
+`cupertino_ui` provide compatibility bridge utilities.
+Wrap your app using `MaterialUiCompatibilityBridge` inside
 `MaterialApp.builder`:
 
 ```dart
@@ -144,6 +163,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
       builder: (BuildContext context, Widget? child) {
+        // ignore: deprecated_member_use
         return MaterialUiCompatibilityBridge(child: child!);
       },
       home: const HomeScreen(),
@@ -152,34 +172,43 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-#### Recursos e limitações da ponte {:#bridge-capabilities-and-limitations}
+:::note
+`MaterialUiCompatibilityBridge` and `CupertinoUiCompatibilityBridge`
+are temporary migration tools, so they're deprecated by design and
+trigger `deprecated_member_use` warnings.
+Ignore the warning with `// ignore: deprecated_member_use` while you
+need the bridge, then remove it once your dependencies migrate to the
+standalone packages.
+:::
 
-`MaterialUiCompatibilityBridge` injeta dados de tema e de localização
-para baixo na árvore de widgets.
-Isso permite que widgets filhos não migrados e dependências que leem o estado
-de design a partir do contexto
-(como `Theme.of(context)` ou `MaterialLocalizations.of(context)`)
-continuem funcionando corretamente.
+#### Bridge capabilities and limitations
 
-No entanto, a ponte de compatibilidade não consegue resolver incompatibilidades de tipos
-quando uma dependência expõe, aceita ou retorna tipos do SDK do framework
-em suas assinaturas públicas de API (por exemplo, ao passar um
-`FloatingActionButtonLocation`, `ColorScheme` ou `TextTheme` como parâmetro
-ou valor de retorno de callback).
-Como o Dart impõe tipagem estática entre imports de pacotes distintos,
-valores de `package:flutter/material.dart` não podem ser atribuídos a parâmetros
-que esperam tipos de `package:material_ui`.
-Dependências com acoplamento na assinatura da API devem ser migradas para o
-pacote independente antes que o seu app possa passar tipos modernos para elas.
+`MaterialUiCompatibilityBridge` injects theme and localization data
+downward into the widget tree.
+This allows unmigrated child widgets and dependencies that read design state
+from context
+(such as `Theme.of(context)` or `MaterialLocalizations.of(context)`)
+to continue functioning properly.
 
-### Localizações desacopladas {:#decoupled-localizations}
+However, the compatibility bridge cannot resolve type mismatches
+when a dependency exposes, accepts, or returns in-framework SDK types
+in its public API signatures (such as passing a `FloatingActionButtonLocation`,
+`ColorScheme`, or `TextTheme` as a parameter or callback return value).
+Because Dart enforces static typing across distinct package imports,
+values from `package:flutter/material.dart` cannot be assigned to parameters
+expecting types from `package:material_ui`.
+Dependencies with API-signature coupling must be migrated to the standalone
+package before your application can pass modern types to them.
 
-Como parte dessa transição, o `flutter_localizations` deixou de ser incluído
-para os componentes de design.
-Os delegates de localização e as strings traduzidas para os widgets Material e Cupertino
-agora ficam diretamente em `package:material_ui` e `package:cupertino_ui`.
+### Decoupled localizations
 
-Código antes da migração:
+As part of this transition, `flutter_localizations` is unbundled
+for design components.
+Localization delegates and translated strings for Material and Cupertino
+widgets now reside directly in `package:material_ui` and
+`package:cupertino_ui`.
+
+Code before migration:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -196,7 +225,7 @@ MaterialApp(
 );
 ```
 
-Código após a migração:
+Code after migration:
 
 ```dart
 import 'package:material_ui/material_ui.dart';
@@ -208,52 +237,132 @@ MaterialApp(
 );
 ```
 
-Definir `localizationsDelegates` como `GlobalMaterialLocalizations.delegates`
-inclui automaticamente também os delegates de Cupertino e de Widgets,
-simplificando a configuração de localização.
+Setting `localizationsDelegates` to `GlobalMaterialLocalizations.delegates`
+automatically includes the Cupertino and Widgets delegates as well,
+simplifying localization setup.
 
-### Orientações para autores de pacotes {:#guidance-for-package-authors}
+#### Localizations for CupertinoApp
 
-Se você mantém um pacote de código aberto ou um plugin no ecossistema Flutter,
-migrar para `package:material_ui` ou `package:cupertino_ui` introduz
-uma quebra de compatibilidade para os consumidores que não atualizaram suas dependências.
-Embora os símbolos e os nomes das classes permaneçam os mesmos,
-eles passam a ser referenciados a partir de uma biblioteca totalmente nova.
-Trate essa migração como um incremento de versão principal do seu pacote.
+If your app is built on `CupertinoApp` and only uses Cupertino widgets,
+use `GlobalCupertinoLocalizations.delegates` from `package:cupertino_ui`,
+which includes the Cupertino and Widgets delegates.
 
-## Linha do tempo {:#timeline}
+If your `CupertinoApp` also uses Material widgets from
+`package:material_ui`, use `GlobalMaterialLocalizations.delegates` instead.
+`GlobalCupertinoLocalizations.delegates` doesn't include a
+`MaterialLocalizations` delegate, and unlike `MaterialApp`,
+`CupertinoApp` doesn't add a default one.
+Without it, Material widgets fail with a
+"No MaterialLocalizations found" error.
 
-Incluído na versão: 3.49.0-1.0.pre-295<br>
-Na versão estável: 3.50
+```dart
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
-## Referências {:#references}
+// ...
+CupertinoApp(
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  // ...
+);
+```
 
-Documentação do pacote:
+#### Apps that use gen-l10n
 
-* [`package:material_ui`][`package:material_ui`]
-* [`package:cupertino_ui`][`package:cupertino_ui`]
+In Flutter 3.50, `flutter gen-l10n` still imports
+`package:flutter_localizations/flutter_localizations.dart` in
+`app_localizations.dart` and builds
+`AppLocalizations.localizationsDelegates` with the deprecated delegates.
 
-Issues relevantes:
+In apps using `material_ui` or `cupertino_ui`, this causes two issues:
 
-* [Issue 191448][Issue 191448]
+* `flutter analyze` reports `deprecated_member_use` warnings on the
+  generated file.
+* The deprecated delegates don't provide `material_ui`'s
+  `MaterialLocalizations` or `cupertino_ui`'s `CupertinoLocalizations`.
+  English still works because `MaterialApp` and `CupertinoApp` fall back
+  to English-only default delegates, but non-English locales fail at
+  runtime if you use `AppLocalizations.localizationsDelegates`.
 
-PRs relevantes:
+Until [Issue 191072][] ([PR 194500][]) lands in a stable release,
+you can work around both issues:
 
-* [PR 192957][PR 192957]
+1.  Instead of `AppLocalizations.localizationsDelegates`,
+    build the delegate list from `AppLocalizations.delegate` and
+    `GlobalMaterialLocalizations.delegates` (or
+    `GlobalCupertinoLocalizations.delegates` for a Cupertino-only app):
 
-Posts do blog e anúncios relevantes:
+    ```dart
+    import 'package:material_ui/material_ui.dart';
 
-* [O que há de novo no Flutter 3.47][What's new in Flutter 3.47]
-* [O congelamento de código do Material e do Cupertino no Flutter][Flutter's Material and Cupertino code freeze]
+    import 'l10n/app_localizations.dart';
 
-Mudanças relacionadas em `package:material_ui`:
+    // ...
+    MaterialApp(
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      // ...
+    );
+    ```
 
-* [Adicionado enabled ao DropdownButtonFormField e onChanged tornado opcional][Added enabled to DropdownButtonFormField and made onChanged optional]
+1.  Add a `header` to `l10n.yaml` and re-run `flutter gen-l10n` to
+    ignore the deprecation warnings in the generated files:
+
+    ```yaml title="l10n.yaml"
+    header: '// ignore_for_file: deprecated_member_use'
+    ```
+
+    Remove this header once you upgrade to a Flutter release
+    that includes the `gen-l10n` fix.
+
+### Guidance for package authors
+
+If you maintain an open source package or plugin in the Flutter ecosystem,
+migrating to `package:material_ui` or `package:cupertino_ui` introduces
+a breaking change for consumers who haven't updated their dependencies.
+While the symbols and class names remain the same,
+they are technically referenced from an entirely new library.
+Treat this migration as a major version bump for your package.
+
+## Timeline
+
+Landed in version: 3.49.0-1.0.pre-295<br>
+In stable release: 3.50
+
+## References
+
+Package documentation:
+
+* [`package:material_ui`][]
+* [`package:cupertino_ui`][]
+
+Relevant issues:
+
+* [Issue 191448][]
+* [Issue 191072][]
+
+Relevant PRs:
+
+* [PR 192957][]
+* [PR 194500][]
+
+Relevant blog posts and announcements:
+
+* [What's new in Flutter 3.47][]
+* [Flutter's Material and Cupertino code freeze][]
+
+Related changes in `package:material_ui`:
+
+* [Added enabled to DropdownButtonFormField and made onChanged optional][]
 
 [Added enabled to DropdownButtonFormField and made onChanged optional]: /release/breaking-changes/dropdownbuttonformfield-enabled-parameter
 [`flutter/packages`]: {{site.repo.packages}}
 [Issue 191448]: {{site.repo.flutter}}/issues/191448
+[Issue 191072]: {{site.repo.flutter}}/issues/191072
 [PR 192957]: {{site.repo.flutter}}/pull/192957
+[PR 194500]: {{site.repo.flutter}}/pull/194500
 [`package:cupertino_ui`]: {{site.pub-pkg}}/cupertino_ui
 [`package:material_ui`]: {{site.pub-pkg}}/material_ui
 [Flutter's Material and Cupertino code freeze]: {{site.main-url}}/blog/flutters-material-and-cupertino-code-freeze

@@ -1071,7 +1071,7 @@ Para revisar um passo a passo completo, confira o [exemplo de video_player][vide
 [Flutter concurrency for Swift developers]: /flutter-for/dart-swift-concurrency
 [Navigation and routing]: /ui/navigation
 [Material]: {{site.material}}/develop/flutter/
-[Platform adaptations]: /platform-integration/platform-adaptations
+[Platform adaptations]: /ui/adaptive-responsive/platform-adaptations
 [`url_launcher`]: {{site.pub-pkg}}/url_launcher
 [Widget catalog]: /ui/widgets/layout
 [Understanding constraints]: /ui/layout/constraints

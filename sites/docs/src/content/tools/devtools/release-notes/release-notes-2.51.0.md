@@ -1,30 +1,29 @@
 ---
-ia-translate: true
-title: Notas de lançamento do DevTools 2.51.0
-shortTitle: Notas de lançamento 2.51.0
+title: DevTools 2.51.0 release notes
+shortTitle: 2.51.0 release notes
 breadcrumb: 2.51.0
-description: Notas de lançamento da versão 2.51.0 do Dart e Flutter DevTools.
+description: Release notes for Dart and Flutter DevTools version 2.51.0.
 showToc: false
 ---
 
-A versão 2.51.0 do Dart e Flutter DevTools
-inclui as seguintes mudanças, entre outras melhorias gerais.
-Para saber mais sobre o DevTools, confira a
-[visão geral do DevTools](/tools/devtools/overview).
+The 2.51.0 release of the Dart and Flutter DevTools
+includes the following changes among other general improvements.
+To learn more about DevTools, check out the
+[DevTools overview](/tools/devtools).
 
-## Atualizações gerais {:#general-updates}
+## General updates
 
-- Usuários do canal beta do Flutter foram incluídos no experimento DevTools-on-Wasm.
-  Todos os outros usuários ainda podem habilitar o DevTools compilado em Wasm no diálogo
-  de configurações. - [#9455](https://github.com/flutter/devtools/pull/9455)
+- Flutter beta channel users were opted into the DevTools-on-Wasm experiment.
+  All other users can still enable the Wasm-compiled DevTools from the settings
+  dialog. - [#9455](https://github.com/flutter/devtools/pull/9455)
 
-## Atualizações do Inspector {:#inspector-updates}
+## Inspector updates
 
-- Corrigido um problema onde selecionar um widget com o Inspector abriria o
-  arquivo de definição do widget em vez do arquivo de projeto do usuário. -
+- Fixed an issue where selecting a widget with the Inspector would open the
+  widget definition file instead of the user's project file. -
   [#176530](https://github.com/flutter/flutter/pull/176530)
 
-## Histórico completo de commits {:#full-commit-history}
+## Full commit history
 
-Para encontrar uma lista completa de mudanças neste lançamento, confira o
-[log do git do DevTools](https://github.com/flutter/devtools/tree/v2.51.0).
+To find a complete list of changes in this release, check out the
+[DevTools git log](https://github.com/flutter/devtools/tree/v2.51.0).

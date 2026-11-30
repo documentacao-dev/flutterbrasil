@@ -1,58 +1,57 @@
 ---
-ia-translate: true
-title: Gestos de trackpad podem acionar GestureRecognizer
+title: Trackpad gestures can trigger GestureRecognizer
 description: >
-  Gestos de trackpad na maioria das plataformas agora enviam sequências `PointerPanZoom` e
-  podem acionar callbacks de `GestureRecognizer` de pan, drag e scale.
+  Trackpad gestures on most platforms now send `PointerPanZoom` sequences and
+  can trigger pan, drag, and scale `GestureRecognizer` callbacks.
 ---
 
 {% render "docs/breaking-changes.md" %}
 
-## Resumo {:#summary}
+## Summary
 
-Gestos de trackpad na maioria das plataformas agora enviam sequências `PointerPanZoom` e
-podem acionar callbacks de `GestureRecognizer` de pan, drag e scale.
+Trackpad gestures on most platforms now send `PointerPanZoom` sequences and
+can trigger pan, drag, and scale `GestureRecognizer` callbacks.
 
-## Contexto {:#context}
+## Context
 
-A rolagem no Flutter Desktop antes da versão 3.3.0 usava mensagens `PointerScrollEvent`
-para representar deltas de rolagem discretos. Este sistema funcionava bem para rodas de
-rolagem de mouse, mas não era uma boa solução para rolagem de trackpad. A rolagem de
-trackpad é esperada para causar momentum, que depende não apenas dos deltas de rolagem,
-mas também do momento em que os dedos são liberados do trackpad.
-Além disso, o gesto de pinça para zoom do trackpad não podia ser representado.
+Scrolling on Flutter Desktop prior to version 3.3.0 used `PointerScrollEvent`
+messages to represent discrete scroll deltas. This system worked well for mouse
+scroll wheels, but wasn't a good fit for trackpad scrolling. Trackpad scrolling
+is expected to cause momentum, which depends not only on the scroll deltas, but
+also the timing of when fingers are released from the trackpad.
+In addition, trackpad pinching-to-zoom could not be represented.
 
-Três novos `PointerEvent`s foram introduzidos: `PointerPanZoomStartEvent`,
-`PointerPanZoomUpdateEvent` e `PointerPanZoomEndEvent`.
-`GestureRecognizer`s relevantes foram atualizados para registrar interesse em
-sequências de gestos de trackpad, e emitirão callbacks `onDrag`, `onPan` e/ou
-`onScale` em resposta a movimentos de dois ou mais dedos no trackpad.
+Three new `PointerEvent`s have been introduced: `PointerPanZoomStartEvent`,
+`PointerPanZoomUpdateEvent`, and `PointerPanZoomEndEvent`.
+Relevant `GestureRecognizer`s have been updated to register interest in
+trackpad gesture sequences, and will emit `onDrag`, `onPan`, and/or
+`onScale` callbacks in response to movements
+of two or more fingers on the trackpad.
 
-Isso significa que tanto o código projetado apenas para interações de toque pode ser
-acionado em interação com trackpad, quanto o código projetado para lidar com toda a
-rolagem de desktop pode agora ser acionado apenas na rolagem de mouse, e não na rolagem
-de trackpad.
+This means both that code designed only for touch interactions might trigger upon
+trackpad interaction, and that code designed to handle all desktop scrolling
+might now only trigger upon mouse scrolling, and not trackpad scrolling.
 
-## Descrição da mudança {:#description-of-change}
+## Description of change
 
-O Flutter engine foi atualizado em todas as plataformas possíveis para reconhecer
-gestos de trackpad e enviá-los para o framework como eventos `PointerPanZoom`
-ao invés de eventos `PointerScrollSignal`. Eventos `PointerScrollSignal` ainda
-serão usados para representar rolagem em uma roda de mouse.
+The Flutter engine has been updated on all possible platforms to recognize
+trackpad gestures and send them to the framework as `PointerPanZoom` events
+instead of as `PointerScrollSignal` events. `PointerScrollSignal` events will
+still be used to represent scrolling on a mouse wheel.
 
-Dependendo da plataforma e modelo específico de trackpad, o novo sistema pode não
-ser usado, se não houver dados suficientes fornecidos ao Flutter engine pelas APIs da
-plataforma. Isso inclui no Windows, onde o suporte a gestos de trackpad depende do
-driver do trackpad, e na plataforma Web, onde não há dados suficientes fornecidos pelas
-APIs do navegador, e a rolagem de trackpad ainda deve usar o sistema antigo
-`PointerScrollSignal`.
+Depending on the platform and specific trackpad model, the new system might not
+be used, if not enough data is provided to the Flutter engine by platform APIs.
+This includes on Windows, where trackpad gesture support is dependent on the
+trackpad's driver, and the Web platform, where not enough data is provided by
+browser APIs, and trackpad scrolling must still
+use the old `PointerScrollSignal` system.
 
-Desenvolvedores devem estar preparados para receber ambos os tipos de eventos e
-garantir que seus apps ou pacotes os tratem da maneira apropriada.
+Developers should be prepared to receive both types of events and
+ensure their apps or packages handle them in the appropriate manner.
 
-`Listener` agora tem três novos callbacks: `onPointerPanZoomStart`,
-`onPointerPanZoomUpdate` e `onPointerPanZoomEnd` que podem
-ser usados para observar eventos de rolagem e zoom de trackpad.
+`Listener` now has three new callbacks: `onPointerPanZoomStart`,
+`onPointerPanZoomUpdate`, and `onPointerPanZoomEnd` which can
+be used to observe trackpad scrolling and zooming events.
 
 ```dart
 void main() => runApp(Foo());
@@ -81,21 +80,21 @@ class Foo extends StatelessWidget {
 }
 ```
 
-`PointerPanZoomUpdateEvent` contém um campo `pan` para representar o pan cumulativo
-do gesto atual, um campo `panDelta` para representar a diferença no pan desde o
-último evento, um evento `scale` para representar o zoom cumulativo do gesto atual,
-e um evento `rotation` para representar a rotação cumulativa (em radianos) do gesto
-atual.
+`PointerPanZoomUpdateEvent` contains a `pan` field to represent the cumulative
+pan of the current gesture, a `panDelta` field to represent the difference in
+pan since the last event, a `scale` event to represent the cumulative zoom
+of the current gesture, and a `rotation` event to
+represent the cumulative rotation (in radians) of the current gesture.
 
-`GestureRecognizer`s agora têm métodos para todos os eventos de trackpad de um
-gesto contínuo de trackpad. Chamar o método `addPointerPanZoom` em um
-`GestureRecognizer` com um `PointerPanZoomStartEvent` fará com que o recognizer
-registre seu interesse naquela interação de trackpad, e resolva conflitos
-entre múltiplos `GestureRecognizer`s que potencialmente poderiam responder ao
-gesto.
+`GestureRecognizer`s now have methods to all the trackpad events from one
+continuous trackpad gesture. Calling the `addPointerPanZoom` method on a
+`GestureRecognizer` with a `PointerPanZoomStartEvent` will cause the recognizer
+to register its interest in that trackpad interaction, and resolve conflicts
+between multiple `GestureRecognizer`s that could potentially respond to the
+gesture.
 
-O exemplo a seguir mostra o uso adequado de `Listener` e `GestureRecognizer`
-para responder a interações de trackpad.
+The following example shows the proper use of `Listener` and `GestureRecognizer`
+to respond to trackpad interactions.
 
 ```dart
 void main() => runApp(Foo());
@@ -135,9 +134,9 @@ class Foo extends StatefulWidget {
 }
 ```
 
-Ao usar `GestureDetector`, isso é feito automaticamente, então código como o
-exemplo a seguir emitirá seus callbacks de atualização de gesto em resposta tanto
-a panning de toque quanto de trackpad.
+When using `GestureDetector`, this is done automatically, so code such as the
+following example will issue its gesture update callbacks in response to both
+touch and trackpad panning.
 
 ```dart
 void main() => runApp(Foo());
@@ -161,27 +160,27 @@ class Foo extends StatelessWidget {
 }
 ```
 
-## Guia de migração {:#migration-guide}
+## Migration guide
 
-Os passos de migração dependem de se você quer que cada interação de gesto em seu
-app seja utilizável via trackpad, ou se deve ser restrito apenas a uso de toque
-e mouse.
+Migration steps depend on whether you want each gesture interaction in your
+app to be usable via a trackpad, or whether it should be restricted to only
+touch and mouse usage.
 
-### Para interações de gesto adequadas para uso de trackpad {:#for-gesture-interactions-suitable-for-trackpad-usage}
+### For gesture interactions suitable for trackpad usage
 
-#### Usando `GestureDetector` {:#using-gesturedetector}
+#### Using `GestureDetector`
 
-Nenhuma mudança é necessária, `GestureDetector` automaticamente processa eventos
-de gesto de trackpad e aciona callbacks se reconhecidos.
+No change is needed, `GestureDetector` automatically processes trackpad
+gesture events and triggers callbacks if recognized.
 
-#### Usando `GestureRecognizer` e `Listener` {:#using-gesturerecognizer-and-listener}
+#### Using `GestureRecognizer` and `Listener`
 
-Certifique-se de que `onPointerPanZoomStart` seja passado para
-cada recognizer do `Listener`.
-O método `addPointerPanZoom` de `GestureRecognizer` deve ser chamado
-para que ele mostre interesse e comece a rastrear cada gesto de trackpad.
+Ensure that `onPointerPanZoomStart` is passed through to
+each recognizer from the `Listener`.
+The `addPointerPanZoom` method of `GestureRecognizer` must be called
+for it to show interest and start tracking each trackpad gesture.
 
-Código antes da migração:
+Code before migration:
 
 ```dart
 void main() => runApp(Foo());
@@ -220,7 +219,7 @@ class Foo extends StatefulWidget {
 }
 ```
 
-Código após a migração:
+Code after migration:
 
 ```dart
 void main() => runApp(Foo());
@@ -260,13 +259,13 @@ class Foo extends StatefulWidget {
 }
 ```
 
-#### Usando `Listener` puro {:#using-raw-listener}
+#### Using raw `Listener`
 
-O código a seguir usando PointerScrollSignal não será mais chamado em toda
-rolagem de desktop. Eventos `PointerPanZoomUpdate` devem ser capturados para receber
-dados de gesto de trackpad.
+The following code using PointerScrollSignal will no longer be called upon all
+desktop scrolling. `PointerPanZoomUpdate` events should be captured to receive
+trackpad gesture data.
 
-Código antes da migração:
+Code before migration:
 
 ```dart
 void main() => runApp(Foo());
@@ -286,7 +285,7 @@ class Foo extends StatelessWidget {
 }
 ```
 
-Código após a migração:
+Code after migration:
 
 ```dart
 void main() => runApp(Foo());
@@ -309,22 +308,22 @@ class Foo extends StatelessWidget {
 }
 ```
 
-Observe: O uso de `Listener` puro dessa forma pode
-causar conflitos com outras interações de gesto, pois não
-participa da arena de desambiguação de gestos.
+Please note: Use of raw `Listener` in this way could
+cause conflicts with other gesture interactions as it
+doesn't participate in the gesture disambiguation arena.
 
-### Para interações de gesto não adequadas para uso de trackpad {:#for-gesture-interactions-not-suitable-for-trackpad-usage}
+### For gesture interactions not suitable for trackpad usage
 
-#### Usando `GestureDetector` {:#using-gesturedetector}
+#### Using `GestureDetector`
 
-Se estiver usando Flutter 3.3.0, `RawGestureDetector` pode ser usado
-ao invés de `GestureDetector` para garantir que cada `GestureRecognizer` criado
-pelo `GestureDetector` tenha `supportedDevices` configurado para
-excluir `PointerDeviceKind.trackpad`.
-A partir da versão 3.4.0, há um parâmetro `supportedDevices`
-diretamente no `GestureDetector`.
+If using Flutter 3.3.0, `RawGestureDetector` could be used
+instead of `GestureDetector` to ensure each `GestureRecognizer` created
+by the `GestureDetector` has `supportedDevices` set to
+exclude `PointerDeviceKind.trackpad`.
+Starting in version 3.4.0, there is a `supportedDevices` parameter
+directly on `GestureDetector`.
 
-Código antes da migração:
+Code before migration:
 
 ```dart
 void main() => runApp(Foo());
@@ -348,7 +347,7 @@ class Foo extends StatelessWidget {
 }
 ```
 
-Código após a migração (Flutter 3.3.0):
+Code after migration (Flutter 3.3.0):
 
 ```dart
 // Example of code after the change.
@@ -390,7 +389,7 @@ class Foo extends StatelessWidget {
 }
 ```
 
-Código após a migração: (Flutter 3.4.0):
+Code after migration: (Flutter 3.4.0):
 
 ```dart
 void main() => runApp(Foo());
@@ -421,12 +420,12 @@ class Foo extends StatelessWidget {
 }
 ```
 
-#### Usando `RawGestureRecognizer` {:#using-rawgesturerecognizer}
+#### Using `RawGestureRecognizer`
 
-Certifique-se explicitamente de que `supportedDevices`
-não inclui `PointerDeviceKind.trackpad`.
+Explicitly ensure that `supportedDevices`
+doesn't include `PointerDeviceKind.trackpad`.
 
-Código antes da migração:
+Code before migration:
 
 ```dart
 void main() => runApp(Foo());
@@ -459,7 +458,7 @@ class Foo extends StatelessWidget {
 }
 ```
 
-Código após a migração:
+Code after migration:
 
 ```dart
 // Example of code after the change.
@@ -501,12 +500,12 @@ class Foo extends StatelessWidget {
 }
 ```
 
-#### Usando `GestureRecognizer` e `Listener` {:#using-gesturerecognizer-and-listener}
+#### Using `GestureRecognizer` and `Listener`
 
-Após atualizar para o Flutter 3.3.0, não haverá mudança no comportamento, pois
-`addPointerPanZoom` deve ser chamado em cada `GestureRecognizer` para permitir
-que ele rastreie gestos. O código a seguir não receberá callbacks de gesto pan
-quando o trackpad for rolado:
+After upgrading to Flutter 3.3.0, there won't be a change in behavior, as
+`addPointerPanZoom` must be called on each `GestureRecognizer` to allow
+it to track gestures. The following code won't receive pan gesture callbacks
+when the trackpad is scrolled:
 
 ```dart
 void main() => runApp(Foo());
@@ -546,35 +545,35 @@ class Foo extends StatefulWidget {
 }
 ```
 
-## Cronograma {:#timeline}
+## Timeline
 
-Lançado na versão: 3.3.0-0.0.pre<br>
-No lançamento estável: 3.3.0
+Landed in version: 3.3.0-0.0.pre<br>
+In stable release: 3.3.0
 
-## Referências {:#references}
+## References
 
-Documentação da API:
+API documentation:
 
-* [`GestureDetector`][`GestureDetector`]
-* [`RawGestureDetector`][`RawGestureDetector`]
-* [`GestureRecognizer`][`GestureRecognizer`]
+* [`GestureDetector`][]
+* [`RawGestureDetector`][]
+* [`GestureRecognizer`][]
 
-Documento de design:
+Design document:
 
-* [Flutter Trackpad Gestures][Flutter Trackpad Gestures]
+* [Flutter Trackpad Gestures][]
 
-Issues relevantes:
+Relevant issues:
 
-* [Issue 23604][Issue 23604]
+* [Issue 23604][]
 
-PRs relevantes:
+Relevant PRs:
 
-* [Support trackpad gestures in framework][Support trackpad gestures in framework]
-* [iPad trackpad gestures][iPad trackpad gestures]
-* [Linux trackpad gestures][Linux trackpad gestures]
-* [Mac trackpad gestures][Mac trackpad gestures]
-* [Win32 trackpad gestures][Win32 trackpad gestures]
-* [ChromeOS/Android trackpad gestures][ChromeOS/Android trackpad gestures]
+* [Support trackpad gestures in framework][]
+* [iPad trackpad gestures][]
+* [Linux trackpad gestures][]
+* [Mac trackpad gestures][]
+* [Win32 trackpad gestures][]
+* [ChromeOS/Android trackpad gestures][]
 
 [`GestureDetector`]: {{site.api}}/flutter/widgets/GestureDetector-class.html
 [`GestureRecognizer`]: {{site.api}}/flutter/gestures/GestureRecognizer-class.html

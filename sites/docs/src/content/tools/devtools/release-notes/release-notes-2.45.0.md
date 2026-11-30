@@ -1,55 +1,54 @@
 ---
-ia-translate: true
-title: Notas de lançamento do DevTools 2.45.0
-shortTitle: Notas de lançamento 2.45.0
+title: DevTools 2.45.0 release notes
+shortTitle: 2.45.0 release notes
 breadcrumb: 2.45.0
-description: Notas de lançamento da versão 2.45.0 do Dart e Flutter DevTools.
+description: Release notes for Dart and Flutter DevTools version 2.45.0.
 showToc: false
 ---
 
-A versão 2.45.0 do Dart e Flutter DevTools
-inclui as seguintes mudanças, entre outras melhorias gerais.
-Para saber mais sobre o DevTools, confira a
-[visão geral do DevTools](/tools/devtools/overview).
+The 2.45.0 release of the Dart and Flutter DevTools
+includes the following changes among other general improvements.
+To learn more about DevTools, check out the
+[DevTools overview](/tools/devtools).
 
-## Atualizações gerais {:#general-updates}
+## General updates
 
-* Adicionado um aviso de pressão de memória que permite reduzir o uso de memória do
-  DevTools para evitar uma falha OOM. -
+* Added a memory pressure warning that allows you to reduce the memory usage of
+  DevTools in order to avoid an OOM crash. -
   [#8989](https://github.com/flutter/devtools/pull/8989),
   [#8997](https://github.com/flutter/devtools/pull/8997),
   [#8998](https://github.com/flutter/devtools/pull/8998)
 
-* Corrigido um bug com o histórico de revisão na experiência de desconexão. -
+* Fix a bug with the review history on disconnect experience. -
   [#8985](https://github.com/flutter/devtools/pull/8985)
 
-* Corrigido bug onde o DevTools retomava automaticamente em vez de
-  pausar no breakpoint na conexão. -
+* Fixed bug where DevTools would automatically resume instead of
+  pausing on breakpoint on connection. -
   [#8991](https://github.com/flutter/devtools/pull/8991)
 
-* Impedido que campos de texto roubassem o foco da IDE. -
+* Prevented text inputs from stealing focus from the IDE. -
   [#9091](https://github.com/flutter/devtools/pull/9091)
 
-## Atualizações do Inspector {:#inspector-updates}
+## Inspector updates
 
-* Corrigido bug onde erros na árvore do inspector (por exemplo, erros de overflow do RenderFlex)
-  não eram removidos após um hot-reload. -
+* Fixed bug where errors in the inspector tree (e.g. RenderFlex overflow
+  errors) were not removed after a hot-reload. -
   [#9106](https://github.com/flutter/devtools/pull/9106)
 
-## Atualizações do Debugger {:#debugger-updates}
+## Debugger updates
 
-* Combinados os botões Pause e Resume em um único botão. -
+* Combine the Pause and Resume buttons into a single button. -
   [#9095](https://github.com/flutter/devtools/pull/9095)
 
-## Atualizações da ferramenta Deep links {:#deep-links-tool-updates}
+## Deep links tool updates
 
-* Corrigido um problema com caminhos de arquivo do Windows sendo exibidos incorretamente na página
-  Deep Links [#9027](https://github.com/flutter/devtools/pull/9027).
+* Fixed an issue with Windows file paths showing incorrectly in the Deep Links
+  page [#9027](https://github.com/flutter/devtools/pull/9027).
 
-* Corrigido um problema com a página Deep Links falhando quando nenhuma configuração do iOS está
-  presente [#9027](https://github.com/flutter/devtools/pull/9027).
+* Fixed an issue with the Deep Links page crashing when no iOS configuration is
+  present [#9027](https://github.com/flutter/devtools/pull/9027).
 
-## Histórico completo de commits {:#full-commit-history}
+## Full commit history
 
-Para encontrar uma lista completa de mudanças neste lançamento, confira o
-[log do git do DevTools](https://github.com/flutter/devtools/tree/v2.45.0).
+To find a complete list of changes in this release, check out the
+[DevTools git log](https://github.com/flutter/devtools/tree/v2.45.0).

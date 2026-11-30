@@ -1,42 +1,41 @@
 ---
-ia-translate: true
-title: Notas de lançamento do DevTools 2.54.0
-shortTitle: Notas de lançamento 2.54.0
+title: DevTools 2.54.0 release notes
+shortTitle: 2.54.0 release notes
 breadcrumb: 2.54.0
 showToc: false
 ---
 
-A versão 2.54.0 do Dart e Flutter DevTools
-inclui as seguintes mudanças, entre outras melhorias gerais.
-Para saber mais sobre o DevTools, confira a
-[visão geral do DevTools](/tools/devtools/overview).
+The 2.54.0 release of the Dart and Flutter DevTools
+includes the following changes among other general improvements.
+To learn more about DevTools, check out the
+[DevTools overview](/tools/devtools).
 
-## Atualizações gerais {:#general-updates}
+## General updates
 
-- As conexões perdidas com o DTD agora são tentadas novamente automaticamente, para melhorar a
-  experiência quando a sua máquina é retomada do modo de suspensão. -
+- Dropped connections to DTD will now automatically be retried to improve the
+  experience when your machine is resumed from sleep. -
   [#9587](https://github.com/flutter/devtools/pull/9587)
 
-## Atualizações do Inspector {:#inspector-updates}
+## Inspector updates
 
-- Adicionado um banner de aviso informando que o inspector legado
-  será removido em uma versão futura. -
+- Added a warning banner that the legacy inspector
+  will be removed in a future release. -
   [#9572](https://github.com/flutter/devtools/pull/9572)
 
-## Atualizações de memória {:#memory-updates}
+## Memory updates
 
-- Corrigido um erro que impedia os usuários de alterar a duração do zoom. -
+- Fixed an error preventing users from changing the zoom duration. -
   [#9573](https://github.com/flutter/devtools/pull/9573)
 
-## Atualizações da ferramenta Deep links {:#deep-links-tool-updates}
+## Deep links tool updates
 
-- Adicionado um diálogo mais informativo caso a ferramenta Deep Links não consiga encontrar
-  as opções de build do app iOS ou Android. -
+- Added a more informative dialog if the Deep Links tool is
+  unable to find build options for the iOS or Android app. -
   [#9571](https://github.com/flutter/devtools/pull/9571)
-- Corrigido erro de null ao analisar as configurações de universal links. -
+- Fixed null error when parsing universal link settings. -
   [#9581](https://github.com/flutter/devtools/pull/9581)
 
-## Histórico completo de commits {:#full-commit-history}
+## Full commit history
 
-Para encontrar uma lista completa de mudanças nesta versão, confira o
-[log do git do DevTools](https://github.com/flutter/devtools/tree/v2.54.0).
+To find a complete list of changes in this release, check out the
+[DevTools git log](https://github.com/flutter/devtools/tree/v2.54.0).

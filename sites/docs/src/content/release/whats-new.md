@@ -108,7 +108,7 @@ que inclui links para guias de migração e outras informações vitais.
 [ios-setup]: /platform-integration/ios/setup
 [java-interop]: /interop/jnigen
 [native-interop]: /interop
-[package-skills]: /ai/package-skills
+[package-skills]: https://dart.dev/ai/package-skills
 [pigeon]: /interop/pigeon
 [poyito777]: https://github.com/poyito777
 [rfc-process]: /release/compatibility-policy
@@ -162,10 +162,10 @@ confira o [post do blog do Flutter 3.47][3.47-blog-post].
 Como sempre, confira a página de [mudanças breaking][bc-3-47] deste lançamento,
 que inclui links para guias de migração e outras informações vitais.
 
-[3.47-blog-post]: /blog/whats-new-in-flutter-3-47
+[3.47-blog-post]: {{site.flutter-blog}}/whats-new-in-flutter-3-47
 [widget-previewer]: /tools/widget-previewer
-[antigravity-cli]: /ai/antigravity-cli
-[ai-evals]: /ai/evals
+[antigravity-cli]: /ai/get-started
+[ai-evals]: /ai/tools
 [dependency-mgmt]: /packages-and-plugins/dependency-management
 [swiftpm]: /packages-and-plugins/swift-package-manager
 [add-to-app]: /add-to-app
@@ -187,7 +187,7 @@ e [assista ao vídeo][3.44-whats-new]:
 <YouTubeEmbed id="I1uIbGh1dGE" title="What's New in Dart and Flutter 3.44" fullWidth></YouTubeEmbed>
 </div>
 
-[3.44-blog-post]: {{site.flutter-blog}}/whats-new-in-flutter-3-44-b0cc1ad3c527
+[3.44-blog-post]: {{site.flutter-blog}}/whats-new-in-flutter-3-44
 [3.44-whats-new]: https://www.youtube.com/watch?v=I1uIbGh1dGE&t=451s
 
 Mais atualizações do site em breve.
@@ -197,7 +197,7 @@ Mais atualizações do site em breve.
 Flutter 3.41 está no ar! Para mais detalhes,
 confira o [post do blog do Flutter 3.41][3.41-blog-post].
 
-[3.41-blog-post]: {{site.flutter-blog}}/whats-new-in-flutter-3-41-302ec140e632
+[3.41-blog-post]: {{site.flutter-blog}}/whats-new-in-flutter-3-41
 
 
 **Documentação atualizada ou adicionada desde o lançamento 3.38**
@@ -225,7 +225,7 @@ mais significativas:
 [bc-3-41]: /release/breaking-changes#released-in-flutter-3-41
 [docs.flutter.dev]: /
 [Flutter API docs]: {{site.api}}
-[few]: {{site.flutter-blog}}/announcing-our-new-dart-and-flutter-getting-started-experience-b8c4b2be0984
+[few]: {{site.flutter-blog}}/announcing-our-new-dart-and-flutter-getting-started-experience
 [learning pathway]: /learn
 [navaronbracke]: https://github.com/navaronbracke
 [official glossary]: /resources/glossary

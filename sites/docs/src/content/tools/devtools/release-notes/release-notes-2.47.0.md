@@ -1,23 +1,22 @@
 ---
-ia-translate: true
-title: Notas de lançamento do DevTools 2.47.0
-shortTitle: Notas de lançamento 2.47.0
+title: DevTools 2.47.0 release notes
+shortTitle: 2.47.0 release notes
 breadcrumb: 2.47.0
-description: Notas de lançamento da versão 2.47.0 do Dart e Flutter DevTools.
+description: Release notes for Dart and Flutter DevTools version 2.47.0.
 showToc: false
 ---
 
-A versão 2.47.0 do Dart e Flutter DevTools
-inclui as seguintes mudanças, entre outras melhorias gerais.
-Para saber mais sobre o DevTools, confira a
-[visão geral do DevTools](/tools/devtools/overview).
+The 2.47.0 release of the Dart and Flutter DevTools
+includes the following changes among other general improvements.
+To learn more about DevTools, check out the
+[DevTools overview](/tools/devtools).
 
-## Atualizações gerais {:#general-updates}
+## General updates
 
-- Corrigido um problema onde copiar todos os logs no console exibia `null` para
-  quaisquer widgets inspecionados. - [#9204](https://github.com/flutter/devtools/pull/9204)
+- Fixed an issue where copying all logs in the console would show `null` for
+  any inspected widgets. - [#9204](https://github.com/flutter/devtools/pull/9204)
 
-## Histórico completo de commits {:#full-commit-history}
+## Full commit history
 
-Para encontrar uma lista completa de mudanças neste lançamento, confira o
-[log do git do DevTools](https://github.com/flutter/devtools/tree/v2.47.0).
+To find a complete list of changes in this release, check out the
+[DevTools git log](https://github.com/flutter/devtools/tree/v2.47.0).

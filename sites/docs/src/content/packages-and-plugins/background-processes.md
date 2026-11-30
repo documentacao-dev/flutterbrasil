@@ -27,5 +27,5 @@ Geofencing][background-processes]. No final deste artigo,
 você encontrará links para código de exemplo e documentação relevante para Dart,
 iOS e Android.
 
-[background-processes]: {{site.flutter-blog}}/executing-dart-in-the-background-with-flutter-plugins-and-geofencing-2b3e40a1a124
+[background-processes]: {{site.flutter-blog}}/executing-dart-in-the-background-with-flutter-plugins-and-geofencing
 [WorkManager]: {{site.pub-pkg}}/workmanager

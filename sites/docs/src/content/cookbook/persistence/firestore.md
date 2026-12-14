@@ -1,74 +1,75 @@
 ---
-title: Persist data with Cloud Firestore
+ia-translate: true
+title: Persistir dados com Cloud Firestore
 description: >-
-  How to store, read, update, and delete documents in Cloud Firestore
-  from a Flutter app, and listen for realtime updates.
+  Como armazenar, ler, atualizar e excluir documentos no Cloud Firestore
+  a partir de um app Flutter, e escutar atualizações em tempo real.
 ---
 
 <?code-excerpt path-base="cookbook/persistence/firestore/"?>
 
 :::note
-This guide uses the [`cloud_firestore`][] plugin,
-which supports Android, iOS, and web, with beta support for
-macOS and Windows (local development only).
-For the latest platform support, check out the
-[Firebase plugin table][].
+Este guia usa o plugin [`cloud_firestore`][`cloud_firestore`],
+que tem suporte para Android, iOS e web, com suporte beta para
+macOS e Windows (somente desenvolvimento local).
+Para o suporte mais atual por plataforma, consulte a
+[tabela de plugins do Firebase][Firebase plugin table].
 :::
 
 [`cloud_firestore`]: {{site.pub-pkg}}/cloud_firestore
 [Firebase plugin table]: {{site.firebase}}/docs/flutter/setup#available-plugins
 
-If your app's data needs to live in the cloud, sync across devices,
-and keep working when the network drops,
-[Cloud Firestore][] is the recommended default.
-Cloud Firestore is a NoSQL document database from Firebase that
-stores data as documents organized into collections,
-pushes changes to connected clients in realtime,
-and caches data on the device so that reads and writes work offline.
-To compare Cloud Firestore with on-device SQLite,
-key-value storage, and Firebase SQL Connect, check out
-[Choose a database for your Flutter app][].
+Se os dados do seu app precisam ficar na nuvem, sincronizar entre
+dispositivos e continuar funcionando quando a rede cai,
+o [Cloud Firestore][Cloud Firestore] é o padrão recomendado.
+O Cloud Firestore é um banco de dados de documentos NoSQL do Firebase que
+armazena dados como documentos organizados em coleções,
+envia as alterações para os clientes conectados em tempo real
+e guarda os dados em cache no dispositivo, para que leituras e escritas
+funcionem offline. Para comparar o Cloud Firestore com SQLite no dispositivo,
+armazenamento chave-valor e Firebase SQL Connect, consulte
+[Escolha um banco de dados para seu app Flutter][Choose a database for your Flutter app].
 
 [Cloud Firestore]: {{site.firebase}}/docs/firestore
 [Choose a database for your Flutter app]: /data-and-backend/persistence/choose-a-database
 
-This recipe demonstrates the basics of using `cloud_firestore`
-to add, read, update, and delete data about various Dogs,
-and to display a list that updates automatically when the data changes.
-It uses the same `Dog` model as the [SQLite recipe][],
-so you can compare the two approaches side by side.
+Esta receita demonstra o básico de usar o `cloud_firestore`
+para adicionar, ler, atualizar e excluir dados sobre vários cachorros,
+e para exibir uma lista que se atualiza automaticamente quando os dados mudam.
+Ela usa o mesmo modelo `Dog` da [receita de SQLite][SQLite recipe],
+para que você possa comparar as duas abordagens lado a lado.
 
 [SQLite recipe]: /cookbook/persistence/sqlite
 
-This recipe uses the following steps:
+Esta receita usa as seguintes etapas:
 
-  1. Add the dependencies.
-  2. Connect your app to Firebase.
-  3. Define the `Dog` data model.
-  4. Add a `Dog` to the collection.
-  5. Read the list of dogs.
-  6. Listen for realtime updates.
-  7. Update a `Dog` in the collection.
-  8. Delete a `Dog` from the collection.
+  1. Adicione as dependências.
+  2. Conecte seu app ao Firebase.
+  3. Defina o modelo de dados `Dog`.
+  4. Adicione um `Dog` à coleção.
+  5. Leia a lista de cachorros.
+  6. Escute atualizações em tempo real.
+  7. Atualize um `Dog` na coleção.
+  8. Exclua um `Dog` da coleção.
 
 {% render "docs/cookbook/material-ui-dependency.md", site: site %}
 
-## 1. Add the dependencies
+## 1. Adicione as dependências {:#1-add-the-dependencies}
 
-To work with Cloud Firestore, add the `firebase_core` and
-`cloud_firestore` packages.
+Para trabalhar com o Cloud Firestore, adicione os pacotes `firebase_core` e
+`cloud_firestore`.
 
-  * The `firebase_core` package connects your app to a Firebase project.
-  * The `cloud_firestore` package provides classes and functions to
-    read and write Cloud Firestore data.
+  * O pacote `firebase_core` conecta seu app a um projeto Firebase.
+  * O pacote `cloud_firestore` fornece classes e funções para
+    ler e escrever dados do Cloud Firestore.
 
-To add the packages as dependencies, run `flutter pub add`:
+Para adicionar os pacotes como dependências, execute `flutter pub add`:
 
 ```console
 $ flutter pub add firebase_core cloud_firestore
 ```
 
-Make sure to import the packages in the file you'll be working in.
+Não esqueça de importar os pacotes no arquivo em que você vai trabalhar.
 
 <?code-excerpt "lib/main.dart (imports)"?>
 ```dart
@@ -79,18 +80,18 @@ import 'package:material_ui/material_ui.dart';
 import 'firebase_options.dart';
 ```
 
-## 2. Connect your app to Firebase
+## 2. Conecte seu app ao Firebase {:#2-connect-your-app-to-firebase}
 
-Unlike a local database, Cloud Firestore needs a Firebase project
-with a Firestore database to store your data.
-If you haven't already set up Firebase for your app:
+Diferente de um banco de dados local, o Cloud Firestore precisa de um projeto
+Firebase com um banco de dados Firestore para armazenar seus dados.
+Se você ainda não configurou o Firebase para o seu app:
 
-1. Create a Cloud Firestore database for your project in the
-   [Firebase console][]. Choose **test mode** while prototyping,
-   then restrict access before shipping.
-2. Install the [Firebase CLI][] and sign in, install the
-   FlutterFire CLI, and run `flutterfire configure` from the
-   root of your project:
+1. Crie um banco de dados do Cloud Firestore para o seu projeto no
+   [console do Firebase][Firebase console]. Escolha o **test mode** enquanto
+   estiver prototipando e, depois, restrinja o acesso antes de publicar.
+2. Instale a [Firebase CLI][Firebase CLI], faça login, instale a
+   FlutterFire CLI e execute `flutterfire configure` a partir da
+   raiz do seu projeto:
 
    ```console
    $ firebase login
@@ -98,10 +99,10 @@ If you haven't already set up Firebase for your app:
    $ flutterfire configure
    ```
 
-This registers your app with your Firebase project and generates
-`lib/firebase_options.dart`, which the import in the previous step
-refers to. Next, mark `main()` as `async` and initialize Firebase
-before calling `runApp()`:
+Isso registra seu app no seu projeto Firebase e gera
+`lib/firebase_options.dart`, ao qual o import da etapa anterior se refere.
+Em seguida, marque `main()` como `async` e inicialize o Firebase
+antes de chamar `runApp()`:
 
 <?code-excerpt "lib/main.dart (initializeApp)"?>
 ```dart
@@ -109,30 +110,30 @@ WidgetsFlutterBinding.ensureInitialized();
 await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 ```
 
-For a full walkthrough of Firebase and Firestore setup, refer to
-[Connect a Flutter app to Firebase][] and the
-[Cloud Firestore quickstart][].
+Para um passo a passo completo da configuração do Firebase e do Firestore, consulte
+[Conecte um app Flutter ao Firebase][Connect a Flutter app to Firebase] e o
+[quickstart do Cloud Firestore][Cloud Firestore quickstart].
 
 [Firebase console]: https://console.firebase.google.com/
 [Firebase CLI]: {{site.firebase}}/docs/cli
 [Connect a Flutter app to Firebase]: /data-and-backend/firebase#connect-a-flutter-app-to-firebase
 [Cloud Firestore quickstart]: {{site.firebase}}/docs/firestore/quickstart
 
-## 3. Define the Dog data model
+## 3. Defina o modelo de dados Dog {:#3-define-the-dog-data-model}
 
-Before writing data, define the data that needs to be stored.
-For this example, define a `Dog` class that contains three pieces of data:
-a unique `id`, the `name`, and the `age` of each dog.
+Antes de gravar dados, defina quais dados precisam ser armazenados.
+Neste exemplo, defina uma classe `Dog` que contém três dados:
+um `id` único, o `name` e a `age` de cada cachorro.
 
-Cloud Firestore stores each dog as a *document* in a `dogs` *collection*.
-A document is a set of named fields, similar to a `Map`,
-and every document has a string ID.
-Because the ID is part of the document's path rather than a field,
-the `Dog` class converts to and from Firestore in two steps:
+O Cloud Firestore armazena cada cachorro como um *documento* em uma
+*coleção* `dogs`. Um documento é um conjunto de campos nomeados, semelhante a
+um `Map`, e todo documento tem um ID do tipo string.
+Como o ID faz parte do caminho do documento e não é um campo,
+a classe `Dog` converte de e para o Firestore em duas etapas:
 
-  * `toFirestore()` returns the `name` and `age` fields to write.
-  * `Dog.fromFirestore()` reads those fields from a document snapshot
-    and takes the `id` from the document itself.
+  * `toFirestore()` retorna os campos `name` e `age` a serem gravados.
+  * `Dog.fromFirestore()` lê esses campos de um snapshot do documento
+    e pega o `id` do próprio documento.
 
 <?code-excerpt "lib/main.dart (dog)"?>
 ```dart
@@ -172,19 +173,19 @@ class Dog {
 ```
 
 :::tip
-For larger models, `cloud_firestore` can convert documents to and
-from your classes automatically with `withConverter()`.
-To learn more, check out [Custom objects][] in the
-Cloud Firestore documentation.
+Para modelos maiores, o `cloud_firestore` pode converter documentos de e para
+suas classes automaticamente com `withConverter()`.
+Para saber mais, consulte [Objetos customizados][Custom objects] na
+documentação do Cloud Firestore.
 :::
 
 [Custom objects]: {{site.firebase}}/docs/firestore/query-data/get-data#custom_objects
 
-## 4. Add a Dog to the collection
+## 4. Adicione um Dog à coleção {:#4-add-a-dog-to-the-collection}
 
-Get a reference to the `dogs` collection.
-You don't need to create the collection ahead of time;
-Cloud Firestore creates it the first time you write a document to it.
+Obtenha uma referência para a coleção `dogs`.
+Você não precisa criar a coleção antes;
+o Cloud Firestore a cria na primeira vez que você grava um documento nela.
 
 <?code-excerpt "lib/main.dart (collection)"?>
 ```dart
@@ -196,8 +197,8 @@ final CollectionReference<Map<String, dynamic>> dogsRef = FirebaseFirestore
     .collection('dogs');
 ```
 
-To add a dog, call [`add()`][] on the collection with the fields
-to store. Cloud Firestore generates a unique document ID for you.
+Para adicionar um cachorro, chame [`add()`][`add()`] na coleção com os campos
+a serem armazenados. O Cloud Firestore gera um ID de documento único para você.
 
 <?code-excerpt "lib/main.dart (addDog)"?>
 ```dart
@@ -207,16 +208,16 @@ Future<void> addDog(String name, int age) async {
 }
 ```
 
-If you need to choose the ID yourself, call `dogsRef.doc(id).set(...)`
-instead.
+Se você precisar escolher o ID, chame `dogsRef.doc(id).set(...)`
+no lugar.
 
 [`add()`]: {{site.pub-api}}/cloud_firestore/latest/cloud_firestore/CollectionReference/add.html
 
-## 5. Read the list of dogs
+## 5. Leia a lista de cachorros {:#5-read-the-list-of-dogs}
 
-To read the collection once, call [`get()`][].
-It returns a `QuerySnapshot` containing a document snapshot for
-each dog, which you can convert into `Dog` objects.
+Para ler a coleção uma vez, chame [`get()`][`get()`].
+Ele retorna um `QuerySnapshot` com um snapshot de documento para cada cachorro,
+que você pode converter em objetos `Dog`.
 
 <?code-excerpt "lib/main.dart (getDogs)"?>
 ```dart
@@ -229,18 +230,18 @@ Future<List<Dog>> getDogs() async {
 
 [`get()`]: {{site.pub-api}}/cloud_firestore/latest/cloud_firestore/Query/get.html
 
-## 6. Listen for realtime updates
+## 6. Escute atualizações em tempo real {:#6-listen-for-realtime-updates}
 
-Reading once is useful, but the main advantage of Cloud Firestore
-over a local database is that it can push changes to your app
-as they happen, whether they come from this device, another device,
-or your backend.
+Ler uma vez é útil, mas a principal vantagem do Cloud Firestore sobre um banco
+de dados local é que ele pode enviar as alterações para o seu app
+conforme elas acontecem, sejam vindas deste dispositivo, de outro dispositivo
+ou do seu backend.
 
-To listen to a collection, call [`snapshots()`][] instead of `get()`.
-It returns a `Stream` that emits a new `QuerySnapshot` every time
-a matching document is added, changed, or removed.
-You can also sort or filter the results with query methods
-such as `orderBy()` and `where()` before listening.
+Para escutar uma coleção, chame [`snapshots()`][`snapshots()`] em vez de
+`get()`. Ele retorna um `Stream` que emite um novo `QuerySnapshot` sempre que
+um documento correspondente é adicionado, alterado ou removido.
+Você também pode ordenar ou filtrar os resultados com métodos de query,
+como `orderBy()` e `where()`, antes de escutar.
 
 <?code-excerpt "lib/main.dart (watchDogs)"?>
 ```dart
@@ -256,9 +257,9 @@ Stream<List<Dog>> watchDogs() {
 }
 ```
 
-In a widget, pass the stream to a `StreamBuilder` to rebuild the UI
-whenever new data arrives. Create the stream once, outside `build()`,
-so that the widget doesn't resubscribe on every rebuild.
+Em um widget, passe o stream para um `StreamBuilder` para reconstruir a UI
+sempre que novos dados chegarem. Crie o stream uma vez, fora do `build()`,
+para que o widget não se inscreva novamente a cada rebuild.
 
 <?code-excerpt "lib/main.dart (ui)"?>
 ```dart
@@ -318,12 +319,12 @@ class _DogListScreenState extends State<DogListScreen> {
 
 [`snapshots()`]: {{site.pub-api}}/cloud_firestore/latest/cloud_firestore/Query/snapshots.html
 
-## 7. Update a Dog in the collection
+## 7. Atualize um Dog na coleção {:#7-update-a-dog-in-the-collection}
 
-To change an existing dog, get a reference to its document with
-`doc()` and call [`update()`][] with the fields to change.
-Fields you don't include are left as they are.
-Unlike `set()`, `update()` fails if the document doesn't exist.
+Para alterar um cachorro existente, obtenha uma referência ao documento dele com
+`doc()` e chame [`update()`][`update()`] com os campos a serem alterados.
+Os campos que você não incluir permanecem como estão.
+Diferente de `set()`, `update()` falha se o documento não existir.
 
 <?code-excerpt "lib/main.dart (updateDog)"?>
 ```dart
@@ -335,10 +336,10 @@ Future<void> updateDog(Dog dog) async {
 
 [`update()`]: {{site.pub-api}}/cloud_firestore/latest/cloud_firestore/DocumentReference/update.html
 
-## 8. Delete a Dog from the collection
+## 8. Exclua um Dog da coleção {:#8-delete-a-dog-from-the-collection}
 
-To remove a dog, get a reference to its document and call
-[`delete()`][].
+Para remover um cachorro, obtenha uma referência ao documento dele e chame
+[`delete()`][`delete()`].
 
 <?code-excerpt "lib/main.dart (deleteDog)"?>
 ```dart
@@ -350,41 +351,41 @@ Future<void> deleteDog(String id) async {
 
 [`delete()`]: {{site.pub-api}}/cloud_firestore/latest/cloud_firestore/DocumentReference/delete.html
 
-## Work offline
+## Trabalhe offline {:#work-offline}
 
-On Android and Apple platforms, Cloud Firestore caches the documents
-your app reads and queues any writes you make while offline.
-`snapshots()` reflects local writes immediately from the cache,
-and `add()`, `update()`, and `delete()` sync to the server when
-connectivity returns. Because the `Future` returned by a write only
-completes once the server confirms it, avoid blocking your UI on
-`await`ing writes when you expect users to be offline.
+No Android e nas plataformas Apple, o Cloud Firestore armazena em cache os
+documentos que seu app lê e coloca em fila as escritas feitas enquanto está
+offline. O `snapshots()` reflete as escritas locais imediatamente a partir do
+cache, e `add()`, `update()` e `delete()` são sincronizados com o servidor
+quando a conexão volta. Como o `Future` retornado por uma escrita só termina
+quando o servidor confirma, evite bloquear sua UI com `await` nas escritas
+quando você espera que os usuários fiquem offline.
 
-Offline persistence is off by default on the web. To enable it,
-configure `Settings(persistenceEnabled: true)` on
-`FirebaseFirestore.instance.settings` before reading or writing data.
-To learn more, check out [Access data offline][].
+A persistência offline vem desativada por padrão na web. Para ativá-la,
+configure `Settings(persistenceEnabled: true)` em
+`FirebaseFirestore.instance.settings` antes de ler ou escrever dados.
+Para saber mais, consulte [Acesse dados offline][Access data offline].
 
 [Access data offline]: {{site.firebase}}/docs/firestore/manage-data/enable-offline
 
-## Secure your data
+## Proteja seus dados {:#secure-your-data}
 
 :::warning
-If you created your database in **test mode** in the Firebase console,
-anyone can read and write it, and the rules expire after 30 days.
-Before you ship, write [Cloud Firestore Security Rules][] that
-restrict access, typically by requiring users to sign in with
-[Firebase Authentication][].
+Se você criou seu banco de dados no **test mode** do console do Firebase,
+qualquer pessoa pode lê-lo e escrevê-lo, e as regras expiram após 30 dias.
+Antes de publicar, escreva as [Regras de Segurança do Cloud Firestore][Cloud Firestore Security Rules]
+que restrinjam o acesso, normalmente exigindo que os usuários façam login com o
+[Firebase Authentication][Firebase Authentication].
 :::
 
 [Cloud Firestore Security Rules]: {{site.firebase}}/docs/firestore/security/get-started
 [Firebase Authentication]: /data-and-backend/firebase#authenticate-users-with-firebase-authentication
 
-## Complete example
+## Exemplo completo {:#complete-example}
 
-The following app shows all the pieces together: it connects to
-Firebase, displays a live list of dogs, and lets you add,
-update, and delete them.
+O app a seguir mostra todas as peças juntas: ele se conecta ao Firebase,
+exibe uma lista de cachorros ao vivo e permite adicionar, atualizar e
+excluir cada um.
 
 <?code-excerpt "lib/main.dart"?>
 ```dart

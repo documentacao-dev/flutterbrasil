@@ -13,8 +13,8 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 
 ## Progresso
 
-- Páginas traduzidas: **770 / 774** (99.5%)
-- Linhas pendentes (aprox.): 1553
+- Páginas traduzidas: **774 / 774** (100.0%)
+- Linhas pendentes (aprox.): 0
 
 | Seção | Traduzidas | Total |
 |---|---:|---:|
@@ -26,7 +26,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 | `brand` | 1 | 1 |
 | `community` | 1 | 1 |
 | `contribute` | 11 | 11 |
-| `cookbook` | 90 | 91 |
+| `cookbook` | 91 | 91 |
 | `dash` | 1 | 1 |
 | `data-and-backend` | 14 | 14 |
 | `deployment` | 13 | 13 |
@@ -47,9 +47,9 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 | `tools` | 27 | 27 |
 | `tos` | 1 | 1 |
 | `ui` | 50 | 50 |
-| `release/breaking-changes` | 192 | 194 |
+| `release/breaking-changes` | 194 | 194 |
 | `release/release-notes` | 39 | 39 |
-| `tools/devtools/release-notes` | 62 | 63 |
+| `tools/devtools/release-notes` | 63 | 63 |
 
 ## Páginas por seção
 
@@ -197,7 +197,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `contribute/docs/writing.md` (96 linhas)
 - [x] `contribute/index.md` (495 linhas)
 
-### `cookbook` (90/91)
+### `cookbook` (91/91)
 
 - [x] `cookbook/animation/animated-container.md` (232 linhas)
 - [x] `cookbook/animation/index.md` (7 linhas)
@@ -268,7 +268,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `cookbook/networking/send-data.md` (362 linhas)
 - [x] `cookbook/networking/update-data.md` (401 linhas)
 - [x] `cookbook/networking/web-sockets.md` (200 linhas)
-- [ ] `cookbook/persistence/firestore.md` (537 linhas)
+- [x] `cookbook/persistence/firestore.md` (538 linhas)
 - [x] `cookbook/persistence/index.md` (7 linhas)
 - [x] `cookbook/persistence/key-value.md` (207 linhas)
 - [x] `cookbook/persistence/reading-writing-files.md` (234 linhas)
@@ -618,7 +618,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `ui/navigation/url-strategies.md` (86 linhas)
 - [x] `ui/widgets/index.md` (99 linhas)
 
-### `release/breaking-changes` (192/194)
+### `release/breaking-changes` (194/194)
 
 - [x] `release/breaking-changes/1-22-deprecations.md` (836 linhas)
 - [x] `release/breaking-changes/2-10-deprecations.md` (658 linhas)
@@ -636,7 +636,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `release/breaking-changes/add-showAutocorrectionPromptRect.md` (108 linhas)
 - [x] `release/breaking-changes/android-14-nonlinear-text-scaling-migration.md` (83 linhas)
 - [x] `release/breaking-changes/android-activity-control-surface-attach.md` (145 linhas)
-- [ ] `release/breaking-changes/android-build-tool-minimum-versions.md` (327 linhas)
+- [x] `release/breaking-changes/android-build-tool-minimum-versions.md` (336 linhas)
 - [x] `release/breaking-changes/android-java-gradle-migration-guide.md` (146 linhas)
 - [x] `release/breaking-changes/android-kitkat-deprecation.md` (32 linhas)
 - [x] `release/breaking-changes/android-large-screens-restrictions-ignored.md` (58 linhas)
@@ -693,7 +693,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `release/breaking-changes/flutter-driver-migration.md` (307 linhas)
 - [x] `release/breaking-changes/flutter-generate-i10n-source.md` (110 linhas)
 - [x] `release/breaking-changes/flutter-gradle-plugin-apply.md` (291 linhas)
-- [ ] `release/breaking-changes/flutter-gradle-plugin-variant-api.md` (587 linhas)
+- [x] `release/breaking-changes/flutter-gradle-plugin-variant-api.md` (601 linhas)
 - [x] `release/breaking-changes/flutter-lints-package.md` (136 linhas)
 - [x] `release/breaking-changes/flutter-memory-allocations.md` (54 linhas)
 - [x] `release/breaking-changes/flutter-plugins-configuration.md` (159 linhas)
@@ -857,7 +857,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `release/release-notes/release-notes-3.7.0.md` (939 linhas)
 - [x] `release/release-notes/release-notes-archive.md` (28 linhas)
 
-### `tools/devtools/release-notes` (62/63)
+### `tools/devtools/release-notes` (63/63)
 
 - [x] `tools/devtools/release-notes/index.md` (29 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.10.0.md` (49 linhas)
@@ -917,7 +917,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `tools/devtools/release-notes/release-notes-2.60.0.md` (61 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.61.0.md` (109 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.62.0.md` (43 linhas)
-- [ ] `tools/devtools/release-notes/release-notes-2.63.0.md` (102 linhas)
+- [x] `tools/devtools/release-notes/release-notes-2.63.0.md` (105 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.7.0.md` (71 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.8.0.md` (100 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.9.1.md` (42 linhas)

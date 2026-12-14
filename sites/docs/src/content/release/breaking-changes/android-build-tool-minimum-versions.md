@@ -1,87 +1,93 @@
 ---
-title: Raised minimum Android build tool versions
+ia-translate: true
+title: Aumento das versões mínimas das ferramentas de build do Android
 description: >-
-  Flutter 3.50 requires Android Gradle Plugin 9.1.1, Gradle 9.3.1,
-  and Kotlin Gradle Plugin 2.4.10 (when applied) or later to build for Android.
-  Android Gradle Plugin 10 isn't supported.
+  O Flutter 3.50 exige o Android Gradle Plugin 9.1.1, o Gradle 9.3.1 e o
+  Kotlin Gradle Plugin 2.4.10 (quando aplicado) ou posteriores para compilar
+  para Android. O Android Gradle Plugin 10 não é suportado.
 ---
 
 {% render "docs/breaking-changes.md" %}
 
-## Summary
+## Resumo {:#summary}
 
-Flutter 3.50 raises the minimum versions for Android build tools compared to
-Flutter 3.47.
-Builds configured below these minimums, or with Android Gradle Plugin (AGP) 10
-or later, fail dependency validation.
+O Flutter 3.50 aumenta as versões mínimas das ferramentas de build do Android
+em relação ao Flutter 3.47.
+Builds configurados abaixo desses mínimos, ou com Android Gradle Plugin (AGP) 10
+ou posterior, falham na validação de dependências.
 
-The following table compares the minimum, warning, and template default
-versions between Flutter 3.47 and Flutter 3.50:
+A tabela a seguir compara as versões mínimas, as versões que geram aviso e as
+versões padrão dos templates entre o Flutter 3.47 e o Flutter 3.50:
 
-| Dependency | Flutter 3.47 minimum | Flutter 3.50 minimum | Warns below (3.50) | Template default (3.50) |
+| Dependência | Mínimo no Flutter 3.47 | Mínimo no Flutter 3.50 | Avisa abaixo de (3.50) | Padrão do template (3.50) |
 | :--- | :--- | :--- | :--- | :--- |
 | Android Gradle Plugin (AGP) | 8.11.1 | **9.1.1** | 9.3.1 | 9.3.1 |
 | Gradle | 8.14.0 | **9.3.1** | 9.5.0 | 9.5.0 |
-| Kotlin Gradle Plugin (KGP, when applied) | 2.2.20 | **2.4.10** | 2.4.20 | 2.4.20 |
+| Kotlin Gradle Plugin (KGP, quando aplicado) | 2.2.20 | **2.4.10** | 2.4.20 | 2.4.20 |
 | Java (JDK) | 17 | 17 | 17 | — |
 
-Two version rules apply alongside the minimums in the table:
+Duas regras de versão se aplicam além dos mínimos da tabela:
 
-- **KGP validation:** Flutter skips the KGP check when [built-in Kotlin][]
-  (`android.builtInKotlin=true`) is active.
-  With `android.builtInKotlin=false`, the Flutter Gradle Plugin (FGP) depends
-  on KGP `2.4.10`.
-  FGP applies `kotlin-android` whenever KGP is on the classpath, even without
-  Kotlin source files.
-  Gradle dependency resolution upgrades lower KGP versions in
-  `settings.gradle(.kts)` `plugins {}` (such as `2.4.0`) to `2.4.10`,
-  and Flutter logs a warning.
-  Only a strict KGP version constraint below `2.4.10` fails validation.
-  For details, refer to [Built-in Kotlin and the new AGP DSL][kotlin-and-dsl].
-- **AGP 10 upper bound:** Flutter 3.50 doesn't support AGP 10 or later,
-  and builds configured with AGP 10 fail validation.
+- **Validação do KGP:** o Flutter pula a verificação do KGP quando o
+  [Kotlin integrado][built-in Kotlin] (`android.builtInKotlin=true`) está ativo.
+  Com `android.builtInKotlin=false`, o Flutter Gradle Plugin (FGP) depende do
+  KGP `2.4.10`.
+  O FGP aplica `kotlin-android` sempre que o KGP está no classpath, mesmo sem
+  arquivos de código Kotlin.
+  A resolução de dependências do Gradle atualiza versões menores do KGP
+  declaradas no bloco `plugins {}` de `settings.gradle(.kts)` (como `2.4.0`)
+  para `2.4.10`, e o Flutter registra um aviso.
+  Só uma restrição estrita de versão do KGP abaixo de `2.4.10` falha na
+  validação.
+  Para detalhes, consulte [Kotlin integrado e o novo DSL do AGP][kotlin-and-dsl].
+- **Limite superior do AGP 10:** o Flutter 3.50 não oferece suporte ao AGP 10
+  ou posterior, e builds configurados com AGP 10 falham na validação.
 
-:::important Projects from Flutter 3.44 or 3.47 need manual updates
-Neither `flutter upgrade` nor `flutter build` updates tool versions in an
-app's `android/` directory.
-Unmodified apps created with Flutter 3.44 or Flutter 3.47 use AGP versions
-below `9.1.1` and fail validation until updated.
+:::important Projetos do Flutter 3.44 ou 3.47 precisam de atualizações manuais
+Nem o `flutter upgrade` nem o `flutter build` atualizam as versões das
+ferramentas no diretório `android/` de um app.
+Apps sem modificações criados com o Flutter 3.44 ou 3.47 usam versões do AGP
+abaixo de `9.1.1` e falham na validação até que sejam atualizados.
 :::
 
-[Check your versions][check-versions] to determine what your project needs:
+[Verifique suas versões][check-versions] para descobrir o que o seu projeto
+precisa:
 
-- **Projects meeting the minimums:** No changes are needed
-  if your Android project already uses AGP `9.1.1` through `9.x`,
-  Gradle `9.3.1` or later, Java 17 or later,
-  and [built-in Kotlin][] (or KGP `2.4.10` or later).
-  Updating to AGP `9.3.1`, Gradle `9.5.0`, and built-in Kotlin
-  (or KGP `2.4.20`) is optional and clears build warnings.
-- **Projects below the minimums:** In your Flutter app or add-to-app host
-  project (including unmodified apps created with Flutter 3.47 or earlier),
-  update [AGP][update-agp], [Gradle][update-gradle], and
-  (when `android.builtInKotlin=false`) [KGP][update-kgp].
-  Standalone Flutter modules regenerate `.android/` automatically
-  when you run `flutter pub get`.
-- **Android plugins:** Consuming apps set the toolchain versions.
-  To validate your plugin's `example/` app,
-  refer to [Test Flutter plugins][test-plugins].
+- **Projetos que atendem aos mínimos:** nenhuma mudança é necessária se o seu
+  projeto Android já usa AGP de `9.1.1` até `9.x`, Gradle `9.3.1` ou posterior,
+  Java 17 ou posterior, e [Kotlin integrado][built-in Kotlin] (ou KGP `2.4.10`
+  ou posterior).
+  Atualizar para AGP `9.3.1`, Gradle `9.5.0` e Kotlin integrado (ou KGP
+  `2.4.20`) é opcional e elimina os avisos de build.
+- **Projetos abaixo dos mínimos:** no seu app Flutter ou no projeto host do
+  add-to-app (incluindo apps sem modificações criados com o Flutter 3.47 ou
+  anterior), atualize o [AGP][update-agp], o [Gradle][update-gradle] e (quando
+  `android.builtInKotlin=false`) o [KGP][update-kgp].
+  Módulos Flutter independentes regeneram o `.android/` automaticamente quando
+  você executa `flutter pub get`.
+- **Plugins Android:** os apps que consomem o plugin definem as versões das
+  ferramentas.
+  Para validar o app `example/` do seu plugin, consulte
+  [Teste plugins Flutter][test-plugins].
 
-## Background
+## Contexto {:#background}
 
-Flutter checks your Gradle, Java, AGP, and KGP versions on every Android build
-and enforces a [support policy][] for these tools.
-Flutter 3.50 raises the minimum versions for two reasons:
+O Flutter verifica as versões do Gradle, do Java, do AGP e do KGP em todo build
+Android e aplica uma [política de suporte][support policy] para essas
+ferramentas.
+O Flutter 3.50 aumenta as versões mínimas por dois motivos:
 
-- Requiring AGP 9 provides the public AGP 9 APIs on every build, so FGP
-  doesn't maintain separate AGP 8 and AGP 9 code paths.
-- AGP `9.1.1` and later support `compileSdk` 37 (Android 17),
-  preparing Flutter to target Android 17 without raising the minimum version
-  again.
+- Exigir o AGP 9 fornece as APIs públicas do AGP 9 em todo build, então o FGP
+  não precisa manter caminhos de código separados para AGP 8 e AGP 9.
+- O AGP `9.1.1` e posteriores oferecem suporte ao `compileSdk` 37 (Android 17),
+  preparando o Flutter para mirar no Android 17 sem precisar aumentar o mínimo
+  de novo.
 
-The [AGP migration timeline][] schedules the removal of the legacy DSL,
-the legacy variant APIs, and the `android.newDsl=false` opt-out for AGP 10.
-Because Flutter hasn't validated AGP 10,
-Flutter 3.50 rejects AGP 10 or later during dependency validation:
+O [cronograma de migração do AGP][AGP migration timeline] prevê a remoção do DSL
+legado, das APIs legadas de variantes e da opção de saída
+`android.newDsl=false` no AGP 10.
+Como o Flutter ainda não validou o AGP 10, o Flutter 3.50 rejeita o AGP 10 ou
+posterior na validação de dependências:
 
 ```plaintext noHighlight
 Error: Your project's Android Gradle Plugin version (10.0.0) is not yet
@@ -92,8 +98,8 @@ Alternatively, use the flag "--android-skip-build-dependency-validation"
 to bypass this check (unsupported; your build may fail).
 ```
 
-When a dependency version falls below the minimum,
-the build fails with a validation error naming the required version:
+Quando a versão de uma dependência fica abaixo do mínimo, o build falha com um
+erro de validação que informa a versão necessária:
 
 ```plaintext noHighlight
 Error: Your project's Android Gradle Plugin version (Android Gradle Plugin
@@ -104,42 +110,42 @@ Alternatively, use the flag "--android-skip-build-dependency-validation"
 to bypass this check.
 ```
 
-## Migration guide
+## Guia de migração {:#migration-guide}
 
-### Check your versions
+### Verifique suas versões {:#check-your-versions}
 
-Inspect the build files and toolchain settings in your Flutter app
-(or in the host Android project for add-to-app builds):
+Inspecione os arquivos de build e as configurações de toolchain do seu app
+Flutter (ou do projeto Android host, nos builds add-to-app):
 
-- **AGP and KGP:** Check `plugins {}` in `android/settings.gradle.kts`
-  (or `android/settings.gradle`), or check `gradle/libs.versions.toml`.
-  Refer to [Update the Android Gradle Plugin][update-agp] and
-  [Update the Kotlin Gradle Plugin][update-kgp].
-- **Gradle:** Check the `distributionUrl` property in
+- **AGP e KGP:** verifique o `plugins {}` em `android/settings.gradle.kts`
+  (ou `android/settings.gradle`), ou verifique `gradle/libs.versions.toml`.
+  Consulte [Atualize o Android Gradle Plugin][update-agp] e
+  [Atualize o Kotlin Gradle Plugin][update-kgp].
+- **Gradle:** verifique a propriedade `distributionUrl` em
   `android/gradle/wrapper/gradle-wrapper.properties`.
-  Refer to [Update Gradle][update-gradle].
-- **Java (JDK):** Run `flutter doctor -v` and check the `Java version` line
-  under **Android toolchain**.
+  Consulte [Atualize o Gradle][update-gradle].
+- **Java (JDK):** execute `flutter doctor -v` e verifique a linha
+  `Java version` em **Android toolchain**.
 
-For a standalone Flutter module, running `flutter pub get` regenerates the
-ephemeral `.android/` directory with the Flutter 3.50 defaults.
+Em um módulo Flutter independente, executar `flutter pub get` regenera o
+diretório efêmero `.android/` com os padrões do Flutter 3.50.
 
-### Update the Android Gradle Plugin
+### Atualize o Android Gradle Plugin {:#update-the-android-gradle-plugin}
 
-Before updating AGP, check two compatibility requirements:
+Antes de atualizar o AGP, verifique dois requisitos de compatibilidade:
 
-- AGP `9.3.1` requires Gradle `9.5.0` or later
-  (refer to [Update Gradle][update-gradle]).
-  AGP `9.1.1` works with Gradle `9.3.1` or later.
-- If you're upgrading from AGP 8, also review
-  [Built-in Kotlin and the new AGP DSL][kotlin-and-dsl].
+- O AGP `9.3.1` exige o Gradle `9.5.0` ou posterior (consulte
+  [Atualize o Gradle][update-gradle]).
+  O AGP `9.1.1` funciona com o Gradle `9.3.1` ou posterior.
+- Se você estiver atualizando do AGP 8, revise também
+  [Kotlin integrado e o novo DSL do AGP][kotlin-and-dsl].
 
-Update AGP to `9.3.1` (the Flutter 3.50 template default) to clear warnings,
-or to at least `9.1.1`.
-Set the `com.android.application` version in the `plugins {}` block of
-`android/settings.gradle.kts` (or `android/settings.gradle`).
+Atualize o AGP para `9.3.1` (o padrão do template do Flutter 3.50) para
+eliminar os avisos, ou para pelo menos `9.1.1`.
+Defina a versão de `com.android.application` no bloco `plugins {}` de
+`android/settings.gradle.kts` (ou `android/settings.gradle`).
 
-Code before migration:
+Código antes da migração:
 
 ```kotlin title="<flutter-project>/android/settings.gradle.kts"
 plugins {
@@ -149,7 +155,7 @@ plugins {
 }
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```kotlin title="<flutter-project>/android/settings.gradle.kts"
 plugins {
@@ -160,44 +166,46 @@ plugins {
 }
 ```
 
-### Update Gradle
+### Atualize o Gradle {:#update-gradle}
 
-Before updating the Gradle wrapper, check your Java and AGP versions:
+Antes de atualizar o wrapper do Gradle, verifique as versões do Java e do AGP:
 
-- Gradle 9 requires Java 17 or later.
-  If Flutter uses an older JDK, run `flutter config --jdk-dir=JDK_DIR`,
-  replacing `JDK_DIR` with your Java 17 or later path.
-- Each AGP release requires a minimum Gradle version.
-  AGP `9.1` requires at least Gradle `9.3.1`,
-  and AGP `9.3` requires at least Gradle `9.5.0`.
-  For other combinations, consult the [AGP and Gradle compatibility table][].
+- O Gradle 9 exige Java 17 ou posterior.
+  Se o Flutter usar um JDK mais antigo, execute
+  `flutter config --jdk-dir=JDK_DIR`, substituindo `JDK_DIR` pelo caminho do
+  seu Java 17 ou posterior.
+- Cada versão do AGP exige uma versão mínima do Gradle.
+  O AGP `9.1` exige pelo menos o Gradle `9.3.1`, e o AGP `9.3` exige pelo menos
+  o Gradle `9.5.0`.
+  Para outras combinações, consulte a
+  [tabela de compatibilidade entre AGP e Gradle][AGP and Gradle compatibility table].
 
-Set `distributionUrl` in `android/gradle/wrapper/gradle-wrapper.properties`
-to Gradle `9.5.0` (or `9.3.1` with AGP `9.1.1`).
+Defina `distributionUrl` em `android/gradle/wrapper/gradle-wrapper.properties`
+para o Gradle `9.5.0` (ou `9.3.1` com o AGP `9.1.1`).
 
-Code before migration:
+Código antes da migração:
 
 ```properties title="<flutter-project>/android/gradle/wrapper/gradle-wrapper.properties"
 distributionUrl=https\://services.gradle.org/distributions/gradle-9.1.0-all.zip
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```properties title="<flutter-project>/android/gradle/wrapper/gradle-wrapper.properties"
 # Minimum in 3.50 is 9.3.1; AGP 9.3.1 requires Gradle 9.5.0 or later.
 distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-all.zip
 ```
 
-### Update the Kotlin Gradle Plugin
+### Atualize o Kotlin Gradle Plugin {:#update-the-kotlin-gradle-plugin}
 
-Skip this step if your project uses [built-in Kotlin][]
+Pule esta etapa se o seu projeto usar [Kotlin integrado][built-in Kotlin]
 (`android.builtInKotlin=true`).
-With `android.builtInKotlin=false`, update KGP to `2.4.20` to clear warnings,
-or to at least `2.4.10`.
-Set the `org.jetbrains.kotlin.android` version in the `plugins {}` block of
-`android/settings.gradle.kts` (or `android/settings.gradle`).
+Com `android.builtInKotlin=false`, atualize o KGP para `2.4.20` para eliminar
+os avisos, ou para pelo menos `2.4.10`.
+Defina a versão de `org.jetbrains.kotlin.android` no bloco `plugins {}` de
+`android/settings.gradle.kts` (ou `android/settings.gradle`).
 
-Code before migration:
+Código antes da migração:
 
 ```kotlin title="<flutter-project>/android/settings.gradle.kts"
 plugins {
@@ -206,7 +214,7 @@ plugins {
 }
 ```
 
-Code after migration:
+Código depois da migração:
 
 ```kotlin title="<flutter-project>/android/settings.gradle.kts"
 plugins {
@@ -216,49 +224,49 @@ plugins {
 }
 ```
 
-Applying KGP is deprecated on AGP 9, and Flutter logs a warning when your app
-or a plugin applies it ([Issue 184837][]).
-To migrate off KGP instead of updating its version, follow the
-[built-in Kotlin guide for app developers][].
+Aplicar o KGP está obsoleto no AGP 9, e o Flutter registra um aviso quando o
+seu app ou um plugin o aplica ([Issue 184837][Issue 184837]).
+Para migrar para longe do KGP em vez de atualizar a versão, siga o
+[guia de Kotlin integrado para desenvolvedores de apps][built-in Kotlin guide for app developers].
 
-### Test Flutter plugins
+### Teste plugins Flutter {:#test-flutter-plugins}
 
-Flutter plugins compile with the AGP, Gradle, and KGP versions configured by
-the consuming app.
-Test your plugin's `example/` app with AGP `9.3.1` and Gradle `9.5.0`,
-the Flutter 3.50 template defaults.
-If your example app can't use those versions, test with at least
-AGP `9.1.1` and Gradle `9.3.1`, the Flutter 3.50 minimums.
+Plugins Flutter compilam com as versões de AGP, Gradle e KGP configuradas pelo
+app que os consome.
+Teste o app `example/` do seu plugin com o AGP `9.3.1` e o Gradle `9.5.0`, os
+padrões do template do Flutter 3.50.
+Se o seu app de exemplo não puder usar essas versões, teste com pelo menos o
+AGP `9.1.1` e o Gradle `9.3.1`, os mínimos do Flutter 3.50.
 
-Then test both values of `android.builtInKotlin` in
+Depois, teste os dois valores de `android.builtInKotlin` em
 `example/android/gradle.properties`:
 
-- `android.builtInKotlin=false` confirms that the example app builds as-is.
-- `android.builtInKotlin=true` confirms that the plugin is ready for
-  built-in Kotlin.
-  If the build fails, migrate your plugin by following the
-  [built-in Kotlin guide for plugin authors][].
+- `android.builtInKotlin=false` confirma que o app de exemplo compila sem
+  alterações.
+- `android.builtInKotlin=true` confirma que o plugin está pronto para o Kotlin
+  integrado.
+  Se o build falhar, migre o seu plugin seguindo o
+  [guia de Kotlin integrado para autores de plugins][built-in Kotlin guide for plugin authors].
 
-## Built-in Kotlin and the new AGP DSL
+## Kotlin integrado e o novo DSL do AGP {:#built-in-kotlin-and-the-new-agp-dsl}
 
-AGP 9 enables [built-in Kotlin][] by default (rejecting the `kotlin-android`
-plugin) and exposes only the [new AGP DSL][].
-Flutter keeps existing build scripts and plugins compatible across those
-defaults with two Gradle properties in `android/gradle.properties`:
+O AGP 9 ativa o [Kotlin integrado][built-in Kotlin] por padrão (rejeitando o
+plugin `kotlin-android`) e expõe apenas o [novo DSL do AGP][new AGP DSL].
+O Flutter mantém scripts de build e plugins existentes compatíveis com esses
+padrões por meio de duas propriedades do Gradle em `android/gradle.properties`:
 
-- `flutter create` writes `android.builtInKotlin=false` and
-  `android.newDsl=false` to new projects.
-- If either property is missing, the Flutter tool adds it the next time you
-  run `flutter run` or `flutter build`.
-  This includes running the Flutter project from an IDE such as
-  Android Studio or VS Code with the Flutter plugin, which calls
-  `flutter run`.
-- Building with Gradle directly doesn't add the properties.
-  This includes `./gradlew`, opening the `android/` directory as an Android
-  Studio project, `flutter build aar`, and add-to-app host app builds.
+- `flutter create` grava `android.builtInKotlin=false` e `android.newDsl=false`
+  em novos projetos.
+- Se alguma das propriedades estiver ausente, a ferramenta do Flutter a adiciona
+  na próxima vez que você executar `flutter run` ou `flutter build`.
+  Isso inclui executar o projeto Flutter a partir de uma IDE como Android Studio
+  ou VS Code com o plugin do Flutter, que chama `flutter run`.
+- Compilar diretamente com o Gradle não adiciona as propriedades.
+  Isso inclui `./gradlew`, abrir o diretório `android/` como projeto do Android
+  Studio, `flutter build aar` e builds do app host do add-to-app.
 
-If you are building with Gradle directly, confirm that
-`<flutter-project>/android/gradle.properties` sets both properties:
+Se você estiver compilando diretamente com o Gradle, confirme que
+`<flutter-project>/android/gradle.properties` define as duas propriedades:
 
 ```properties title="<flutter-project>/android/gradle.properties"
 # Keep legacy KGP and DSL compatibility until your app and plugins migrate.
@@ -267,47 +275,48 @@ android.newDsl=false
 ```
 
 :::note
-For add-to-app, set the same properties in
+Para add-to-app, defina as mesmas propriedades em
 `<host-app-project>/gradle.properties`.
 :::
 
-Use the following guides when you're ready to adopt the AGP 9 defaults:
+Use os guias a seguir quando estiver pronto para adotar os padrões do AGP 9:
 
-- To prepare for `android.builtInKotlin=true`, migrate to built-in Kotlin by
-  following
-  [Migrating Flutter Android projects to built-in Kotlin][built-in Kotlin],
-  which contains the migration guides
-  [for app developers][built-in Kotlin guide for app developers] and
-  [for plugin authors][built-in Kotlin guide for plugin authors].
-  That migration applies only to apps and plugins that apply KGP
-  (`kotlin-android` or `org.jetbrains.kotlin.android`) in
-  `build.gradle` or `build.gradle.kts`.
-  If your project doesn't apply KGP, don't migrate to built-in Kotlin.
-- To prepare custom build scripts for `android.newDsl=true`, consult
-  [Extend the Android Gradle Plugin][Variant API].
-  Flutter 3.50 defaults to `android.newDsl=false`, keeping legacy AGP
-  `android {}` types available until you enable `android.newDsl=true`
-  ([Issue 180137][]).
+- Para se preparar para `android.builtInKotlin=true`, migre para o Kotlin
+  integrado seguindo
+  [Migrando projetos Android do Flutter para o Kotlin integrado][built-in Kotlin],
+  que reúne os guias de migração
+  [para desenvolvedores de apps][built-in Kotlin guide for app developers] e
+  [para autores de plugins][built-in Kotlin guide for plugin authors].
+  Essa migração se aplica apenas a apps e plugins que aplicam KGP
+  (`kotlin-android` ou `org.jetbrains.kotlin.android`) em `build.gradle` ou
+  `build.gradle.kts`.
+  Se o seu projeto não aplica KGP, não migre para o Kotlin integrado.
+- Para preparar scripts de build personalizados para `android.newDsl=true`,
+  consulte [Estenda o Android Gradle Plugin][Variant API].
+  O Flutter 3.50 usa `android.newDsl=false` por padrão, mantendo os tipos
+  legados do `android {}` do AGP disponíveis até que você ative
+  `android.newDsl=true` ([Issue 180137][Issue 180137]).
 
-## Timeline
+## Cronograma {:#timeline}
 
-In stable release: 3.50
+Na versão estável: 3.50
 
-## References
+## Referências {:#references}
 
-- [Android dependency versions support policy][support policy]: Policy defining
-  minimum, warning, and template default versions for Android build tools in
-  Flutter.
-- [AGP and Gradle compatibility table][]: Official Android matrix for matching
-  AGP, Gradle, and JDK versions.
-- [AGP DSL and API migration timeline][AGP migration timeline]: Official
-  Android schedule for legacy DSL and Variant API removals.
-- [Migrating Flutter Android projects to built-in Kotlin][built-in Kotlin]:
-  Guide to removing the deprecated `kotlin-android` plugin on AGP 9 and later.
-- [Issue 180137][]: Tracking issue for enabling `android.newDsl=true` by
-  default in Flutter project templates.
-- [Issue 184837][]: Tracking issue for removing legacy Kotlin Gradle Plugin
-  support in a future Flutter release.
+- [Política de suporte às versões de dependências do Android][support policy]:
+  política que define as versões mínimas, as que geram aviso e as padrão de
+  template para as ferramentas de build Android no Flutter.
+- [Tabela de compatibilidade entre AGP e Gradle][AGP and Gradle compatibility table]:
+  matriz oficial do Android para combinar versões de AGP, Gradle e JDK.
+- [Cronograma de migração de DSL e API do AGP][AGP migration timeline]:
+  cronograma oficial do Android para a remoção do DSL legado e das APIs de
+  variantes.
+- [Migrando projetos Android do Flutter para o Kotlin integrado][built-in Kotlin]:
+  guia para remover o plugin `kotlin-android`, obsoleto no AGP 9 e posteriores.
+- [Issue 180137][Issue 180137]: issue de acompanhamento para ativar
+  `android.newDsl=true` por padrão nos templates de projeto do Flutter.
+- [Issue 184837][Issue 184837]: issue de acompanhamento para remover o suporte
+  legado ao Kotlin Gradle Plugin em uma versão futura do Flutter.
 
 [AGP and Gradle compatibility table]: {{site.android-dev}}/build/releases/about-agp#updating-gradle
 [AGP migration timeline]: {{site.android-dev}}/build/releases/gradle-plugin-roadmap#agp-10

@@ -1,8 +1,8 @@
-# Flutter documentation website
+# Flutter: site de documentação
 
-This directory contains the source for [docs.flutter.dev][].
-To set up, serve, or build the site, follow the [root README][]
-and use `--site=docs` when running `dash_site` from the repository root.
+Este diretório contém o código-fonte de [docs.flutterbrasil.dev][].
+Para configurar, servir ou gerar o build do site, siga o [README da raiz][root README]
+e use `--site=docs` ao executar `dash_site` a partir da raiz do repositório.
 
-[docs.flutter.dev]: https://docs.flutter.dev
+[docs.flutterbrasil.dev]: https://docs.flutterbrasil.dev
 [root README]: ../../README.md#build-the-site

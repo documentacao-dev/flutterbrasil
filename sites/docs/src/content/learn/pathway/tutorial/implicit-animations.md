@@ -1,44 +1,43 @@
 ---
-ia-translate: true
-title: Animações simples
-description: Aprenda a maneira mais simples de implementar animações no Flutter.
+title: Simple animations
+description: Learn the simplest way to implement animations in Flutter.
 layout: tutorial
 ---
 
-Flutter fornece um rico conjunto de APIs de animação, e a maneira mais simples de
-começar a usá-las é com **animações implícitas**.
-"Animações implícitas" refere-se a um grupo de widgets que
-automaticamente animam mudanças em suas propriedades sem que você
-precise gerenciar nenhum comportamento intermediário.
+Flutter provides a rich set of animation APIs, and the simplest way to
+start using them is with **implicit animations**.
+"Implicit animations" refers to a group of widgets that
+automatically animate changes to their properties without you
+needing to manage any intermediate behavior.
 
 <SummaryCard>
-title: O que você vai realizar
+title: What you'll accomplish
 items:
-  - title: Descobrir animações implícitas no Flutter
-    icon: auto_awesome
-  - title: Animar mudanças de propriedades com AnimatedContainer
+  - title: Discover implicit animations in Flutter
+    icon: auto_awesome_motion
+  - title: Animate property changes with AnimatedContainer
     icon: animation
-  - title: Personalizar o tempo com duration e curves
+  - title: Customize timing with duration and curves
     icon: timeline
 </SummaryCard>
 
-Nesta lição, você aprenderá sobre um dos widgets de animação implícita mais comuns e
-versáteis: [`AnimatedContainer`][].
-Com apenas duas linhas adicionais de código, a cor de fundo de cada `Tile`
-anima para uma nova cor em cerca de meio segundo.
+In this lesson, you'll learn about one of the most common and
+versatile implicit animation widgets: [`AnimatedContainer`][].
+With just two additional lines of code, the background color of each `Tile`
+animates to a new color in about half a second.
 
 [`AnimatedContainer`]: {{site.api}}/flutter/widgets/AnimatedContainer-class.html
 
 ---
 
-### Converta `Container` para `AnimatedContainer` {:#convert-container-to-animatedcontainer}
+### Convert `Container` to `AnimatedContainer`
 
-Atualmente, o método `Tile.build` retorna um `Container` para exibir uma letra.
-Quando o `hitType` muda, como de `HitType.none` para `HitType.hit`,
-a cor de fundo do tile muda instantaneamente.
-Por exemplo, de branco para verde no caso de `HitType.none` para `HitType.hit`.
+Currently, the `Tile.build` method returns a `Container` to display a letter.
+When the `hitType` changes, like from `HitType.none` to `HitType.hit`,
+the background color of the tile changes instantly.
+For example, from white to green in the case of `HitType.none` to `HitType.hit`.
 
-Para referência, aqui está a implementação atual do widget `Tile`:
+For reference, here's the current implementation of the `Tile` widget:
 
 ```dart
 class Tile extends StatelessWidget {
@@ -72,17 +71,17 @@ class Tile extends StatelessWidget {
 }
 ```
 
-Para fazer a mudança de cor animar suavemente,
-substitua o widget `Container` por um `AnimatedContainer`.
+To make the color change animate smoothly,
+replace the `Container` widget with an `AnimatedContainer`.
 
-Um `AnimatedContainer` é como um `Container`, mas
-automaticamente anima mudanças em suas propriedades ao longo de uma `duration` especificada.
-Quando propriedades como
-`color`, `height`, `width`, `decoration` ou `alignment` mudam,
-`AnimatedContainer` interpola entre os valores antigos e novos,
-criando uma transição suave.
+An `AnimatedContainer` is like a `Container`, but it
+automatically animates changes to its properties over a specified `duration`.
+When properties such as
+`color`, `height`, `width`, `decoration`, or `alignment` change,
+`AnimatedContainer` interpolates between the old and new values,
+creating a smooth transition.
 
-Modifique seu widget `Tile` da seguinte forma:
+Modify your `Tile` widget as follows:
 
 ```dart
 class Tile extends StatelessWidget {
@@ -117,37 +116,37 @@ class Tile extends StatelessWidget {
 }
 ```
 
-**`duration`** é uma propriedade obrigatória que
-especifica quanto tempo a animação deve levar.
-Neste exemplo, passar `Duration(milliseconds: 500)` significa
-que a transição de cor levará meio segundo.
-Você também pode especificar segundos, minutos e muitas outras unidades de tempo.
+**`duration`** is a required property that
+specifies how long the animation should take.
+In this example, passing `Duration(milliseconds: 500)` means
+the color transition will take half a second.
+You can also specify seconds, minutes, and many other units of time.
 
-Agora, quando o `hitType` muda e o widget `Tile` reconstrói
-(porque `setState` foi chamado em `GamePage`),
-a cor do tile anima suavemente de sua cor antiga para
-a nova ao longo da duração especificada.
+Now, when the `hitType` changes and the `Tile` widget rebuilds
+(because `setState` was called in `GamePage`),
+the color of the tile smoothly animates from its old color to
+the new one over the specified duration.
 
-### Ajuste a curva da animação {:#adjust-the-animation-curve}
+### Adjust the animation curve
 
-Para adicionar um pouco de customização a uma animação implícita,
-você pode passar uma [`Curve`][] diferente.
-Diferentes curvas mudam a velocidade da animação
-em diferentes pontos ao longo da animação.
+To add a bit of customization to an implicit animation,
+you can pass it a different [`Curve`][].
+Different curves change the speed of the animation
+at different points throughout the animation.
 
-Por exemplo, a curva padrão para animações no Flutter é `Curves.linear`. Este gif mostra como a curva de animação se comporta:
+For example, the default curve for Flutter animations is `Curves.linear`. This gif shows how the animation curve behaves:
 
 <img src="/assets/images/docs/tutorial/linear_curve.gif" width="320px"
-alt="Um gif que mostra uma curva linear.">
+alt="A gif that shows a linear curve.">
 
-Compare isso com `Curve.bounceIn`, outra curva comum:
+Compare that to `Curve.bounceIn`, another common curve:
 
 <img src="/assets/images/docs/tutorial/bounce_in_curve.gif" width="320px"
-alt="Um gif que mostra uma curva bounce-in">
+alt="A gif that shows a bounce-in curve">
 
 
 
-Para mudar a `Curve` desta animação, atualize o código para o seguinte:
+To change the `Curve` of this animation, update the code to the following:
 
 ```dart
 class Tile extends StatelessWidget {
@@ -183,83 +182,83 @@ class Tile extends StatelessWidget {
 }
 ```
 
-Existem muitas curvas diferentes fornecidas pelo Flutter SDK, então
-sinta-se livre para experimentá-las passando diferentes tipos para o parâmetro `curve`.
+There are many different curves provided by the Flutter SDK, so
+feel free to try them out by passing different types to the `curve` parameter.
 
-Animações implícitas como `AnimatedContainer` são poderosas porque
-você apenas diz ao widget qual deve ser o novo estado, e
-ele lida com o "como" da animação.
+Implicit animations like `AnimatedContainer` are powerful because
+you just tell the widget what the new state should be, and
+it handles the "how" of the animation.
 
-Para animações complexas e customizadas, você pode escrever seus próprios widgets animados.
-Se você está curioso, experimente no [tutorial de animações][animations tutorial].
+For complex, custom animations, you can write your own animated widgets.
+If you're curious, try it out in the [animations tutorial][].
 
 [`Curve`]: {{site.api}}/flutter/animation/Curves-class.html
 [animations tutorial]: /ui/animations/tutorial
 
-### Revisão {:#review}
+### Review
 
 <SummaryCard>
-title: O que você realizou
-subtitle: Aqui está um resumo do que você construiu e aprendeu nesta lição.
+title: What you accomplished
+subtitle: Here's a summary of what you built and learned in this lesson.
 completed: true
 items:
-  - title: Descobriu animações implícitas
-    icon: auto_awesome
+  - title: Discovered implicit animations
+    icon: auto_awesome_motion
     details: >-
-      Animações implícitas são widgets que animam automaticamente
-      mudanças em suas propriedades.
-      Você especifica o novo estado, e o widget cuida
-      da animação para você sem exigir gerenciamento manual de animação.
-  - title: Animou os tiles com AnimatedContainer
+      Implicit animations are widgets that automatically
+      animate changes to their properties.
+      You specify the new state, and the widget handles
+      the animation for you without requiring manual animation management.
+  - title: Animated the tiles with AnimatedContainer
     icon: animation
     details: >-
-      Ao substituir `Container` por `AnimatedContainer` e adicionar uma `duration`,
-      seus tiles agora fazem uma transição suave entre cores.
-      Com apenas duas linhas de código, você adicionou um acabamento profissional ao seu app!
-  - title: Personalizou o tempo com duration e curves
+      By replacing `Container` with `AnimatedContainer` and adding a `duration`,
+      your tiles now smoothly transition between colors.
+      With just two lines of code, you added professional polish to your app!
+  - title: Customized timing with duration and curves
     icon: timeline
     details: >-
-      A propriedade `duration` controla quanto tempo a animação leva,
-      enquanto `curve` muda a sensação da animação.
-      Você experimentou `Curves.decelerate`, mas também pode tentar outros valores
-      como `Curves.easeIn`, `Curves.bounceOut` ou `Curves.elasticIn`.
-  - title: Concluiu o jogo Birdle
+      The `duration` property controls how long the animation takes,
+      while `curve` changes the animation's feel.
+      You tried `Curves.decelerate`, but you can also try other values
+      like `Curves.easeIn`, `Curves.bounceOut`, or `Curves.elasticIn`.
+  - title: Completed the Birdle game
     icon: celebration
     details: >-
-      Você construiu um jogo completo no estilo Wordle com widgets personalizados,
-      layouts dinâmicos, entrada do usuário, gerenciamento de estado e animações suaves.
-      Agora você tem as habilidades fundamentais para construir seus próprios apps Flutter!
+      You've built a complete Wordle-style game with custom widgets,
+      dynamic layouts, user input, state management, and smooth animations.
+      You now have the foundational skills to build your own Flutter apps!
 </SummaryCard>
 
-### Teste seus conhecimentos {:#test-yourself}
+### Test yourself
 
-<Quiz title="Quiz de Animações Implícitas">
-- question: Qual widget você pode usar para animar automaticamente mudanças em propriedades como cor, tamanho e decoração?
+<Quiz title="Implicit Animations Quiz">
+- question: What widget can you use to automatically animate changes to properties like color, size, and decoration?
   options:
     - text: Container
       correct: false
-      explanation: Container não anima; mudanças de propriedades acontecem instantaneamente.
+      explanation: Container doesn't animate; property changes happen instantly.
     - text: AnimatedContainer
       correct: true
-      explanation: AnimatedContainer anima automaticamente mudanças em suas propriedades ao longo da duração especificada.
+      explanation: AnimatedContainer automatically animates changes to its properties over the specified duration.
     - text: AnimationController
       correct: false
-      explanation: AnimationController é para animações explícitas; AnimatedContainer é mais simples para animações básicas.
+      explanation: AnimationController is for explicit animations; AnimatedContainer is simpler for basic animations.
     - text: TransitionContainer
       correct: false
-      explanation: Não existe um widget TransitionContainer; use AnimatedContainer para animações implícitas.
-- question: "O que a propriedade `duration` controla em um AnimatedContainer?"
+      explanation: There is no TransitionContainer widget; use AnimatedContainer for implicit animations.
+- question: "What does the `duration` property control in an AnimatedContainer?"
   options:
-    - text: Quanto tempo o widget permanece na tela antes de desaparecer.
+    - text: How long the widget stays on screen before disappearing.
       correct: false
-      explanation: Duration controla o tempo da animação, não a visibilidade do widget.
-    - text: Quanto tempo a animação leva para fazer a transição do valor antigo para o novo valor.
+      explanation: Duration controls animation time, not widget visibility.
+    - text: How long the animation takes to transition from the old value to the new value.
       correct: true
-      explanation: A duration especifica o tempo durante o qual a mudança de propriedade é animada.
-    - text: O atraso antes de a animação começar.
+      explanation: The duration specifies the time over which the property change is animated.
+    - text: The delay before the animation starts.
       correct: false
-      explanation: Duration se refere à duração da animação; atrasos exigem configuração separada.
-    - text: Quantas vezes a animação se repete.
+      explanation: Duration is about animation length; delays require separate configuration.
+    - text: How many times the animation repeats.
       correct: false
-      explanation: Animações implícitas executam uma vez por mudança de estado; repetição exige animation controllers explícitos.
+      explanation: Implicit animations run once per state change; repetition requires explicit animation controllers.
 </Quiz>

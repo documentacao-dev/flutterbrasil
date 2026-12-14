@@ -1,54 +1,53 @@
 ---
-ia-translate: true
-title: Buscar dados da internet
-description: Instruções sobre como fazer requisições HTTP e analisar respostas.
+title: Fetch data from the internet
+description: Instructions on how to make HTTP requests and parse responses.
 layout: tutorial
 ---
 
-Aprenda o padrão de arquitetura MVVM e como construir requisições HTTP com async/await.
+Learn the MVVM architecture pattern and how to build HTTP requests with async/await.
 
 <SummaryCard>
-title: O que você vai realizar
+title: What you'll accomplish
 items:
-  - title: Entender o padrão de arquitetura MVVM
+  - title: Understand the MVVM architecture pattern
     icon: layers
-  - title: Construir requisições HTTP com async/await
+  - title: Build HTTP requests with async/await
     icon: cloud_download
-  - title: Lidar com erros e analisar respostas JSON
+  - title: Handle errors and parse JSON responses
     icon: data_object
 </SummaryCard>
 
 ---
 
-### Introdução {:#introduction}
+### Introduction
 
-O padrão abrangente que este tutorial implementa é chamado
-_Model-View-ViewModel_ ou _MVVM_.
-MVVM é um [padrão de arquitetura][architectural pattern] usado em apps cliente que
-separa seu app em três camadas:
+The overarching pattern that this tutorial implements is called
+_Model-View-ViewModel_ or _MVVM_.
+MVVM is an [architectural pattern][] used in client apps that
+separates your app into three layers:
 
-- **Model**: Lida com operações de dados.
-- **View**: Exibe a UI.
-- **ViewModel**: Gerencia o estado e conecta os dois.
+- **Model**: Handles data operations.
+- **View**: Displays the UI.
+- **ViewModel**: Manages state and connects the two.
 
-O princípio central do MVVM (e de muitos outros padrões) é a *separação de responsabilidades*.
-Gerenciar estado em classes separadas (fora dos seus widgets de UI) torna
-seu código mais testável, reutilizável e fácil de manter.
+The core tenet of MVVM (and many other patterns) is *separation of concerns*.
+Managing state in separate classes (outside your UI widgets) makes
+your code more testable, reusable, and easier to maintain.
 
-Uma única funcionalidade no seu app contém cada um dos componentes MVVM.
-Neste tutorial, além de widgets Flutter,
-você criará `ArticleModel`, `ArticleViewModel` e `ArticleView`.
+A single feature in your app contains each one of the MVVM components.
+In this tutorial, in addition to Flutter widgets,
+you'll create `ArticleModel`, `ArticleViewModel`, and `ArticleView`.
 
 [architectural pattern]: /app-architecture/guide
 
-### Definir o Model {:#define-the-model}
+### Define the Model
 
-O Model é a fonte da verdade para os dados do seu app e é responsável por
-tarefas de baixo nível como fazer requisições HTTP, cachear dados ou
-gerenciar recursos do sistema, como os usados por um plugin Flutter.
-Um model geralmente não precisa importar bibliotecas Flutter.
+The Model is the source-of-truth for your app's data and is responsible for
+low-level tasks such as making HTTP requests, caching data, or
+managing system resources such as used by a Flutter plugin.
+A model doesn't usually need to import Flutter libraries.
 
-Crie uma classe `ArticleModel` vazia no seu arquivo `main.dart`:
+Create an empty `ArticleModel` class in your `main.dart` file:
 
 <?code-excerpt "fwe/wikipedia_reader/lib/step2a_main.dart (ArticleModel)"?>
 ```dart
@@ -57,16 +56,16 @@ class ArticleModel {
 }
 ```
 
-### Construir a requisição HTTP {:#build-the-http-request}
+### Build the HTTP request
 
-A Wikipedia fornece uma API REST que retorna dados JSON sobre artigos.
-Para este app, você usará o endpoint que retorna um resumo de artigo aleatório.
+Wikipedia provides a REST API that returns JSON data about articles.
+For this app, you'll use the endpoint that returns a random article summary.
 
 ```text
 https://en.wikipedia.org/api/rest_v1/page/random/summary
 ```
 
-Adicione um método para buscar um resumo de artigo aleatório da Wikipedia:
+Add a method to fetch a random Wikipedia article summary:
 
 <?code-excerpt "fwe/wikipedia_reader/lib/step2b_main.dart (ArticleModel)"?>
 ```dart
@@ -84,24 +83,24 @@ class ArticleModel {
 }
 ```
 
-Use as palavras-chave [`async` e `await`][`async` and `await`] para lidar com operações assíncronas.
-A palavra-chave `async` marca um método como assíncrono, e
-`await` aguarda expressões que retornam um [`Future`][].
+Use the [`async` and `await`][] keywords to handle asynchronous operations.
+The `async` keyword marks a method as asynchronous, and
+`await` waits for expressions that return a [`Future`][].
 
-O construtor `Uri.https` constrói URLs com segurança
-lidando com codificação e formatação.
-Esta abordagem é mais confiável que concatenação de strings,
-especialmente ao lidar com caracteres especiais ou parâmetros de query.
+The `Uri.https` constructor safely builds URLs by
+handling encoding and formatting.
+This approach is more reliable than string concatenation,
+especially when dealing with special characters or query parameters.
 
 [`async` and `await`]: {{site.dart-site}}/language/async
 [`Future`]: {{site.api}}/flutter/dart-async/Future-class.html
 
-### Lidar com erros de rede {:#handle-network-errors}
+### Handle network errors
 
-Sempre lide com erros ao fazer requisições HTTP.
-Um código de status **200** indica sucesso, enquanto outros códigos indicam erros.
-Se o código de status não for **200**, o model lança um erro para
-a UI exibir aos usuários.
+Always handle errors when making HTTP requests.
+A status code of **200** indicates success, while other codes indicate errors.
+If the status code isn't **200**, the model throws an error for
+the UI to display to users.
 
 <?code-excerpt "fwe/wikipedia_reader/lib/step2c_main.dart (ArticleModel)"?>
 ```dart
@@ -123,11 +122,11 @@ class ArticleModel {
 }
 ```
 
-### Analisar JSON da Wikipedia {:#parse-json-from-wikipedia}
+### Parse JSON from Wikipedia
 
-A [API da Wikipedia][Wikipedia API] retorna dados [JSON][] que
-você decodifica em uma classe `Summary`.
-Complete o método `getRandomArticleSummary`:
+The [Wikipedia API][] returns [JSON][] data that
+you decode into a `Summary` class
+Complete the `getRandomArticleSummary` method:
 
 <?code-excerpt "fwe/wikipedia_reader/lib/step2_main.dart (ArticleModel)"?>
 ```dart
@@ -148,74 +147,86 @@ class ArticleModel {
 }
 ```
 
-A classe `Summary` é definida em `summary.dart`.
-Se você não está familiarizado com parsing de JSON,
-confira o tutorial [Getting started with Dart][].
+The `Summary` class is defined in `summary.dart`.
+If you're unfamiliar with JSON parsing,
+check out the [Getting started with Dart][] tutorial.
 
 [Wikipedia API]: https://en.wikipedia.org/api/rest_v1/
 [JSON]: {{site.dart-site}}/tutorial/json
 [Getting started with Dart]: {{site.dart-site}}/tutorial
 
-### Revisão {:#review}
+:::note
+This lesson only reads data from a public API.
+When you build an app that needs to write data and
+keep it in sync across devices without managing your own backend API,
+consider a cloud database such as [Cloud Firestore][].
+For a walkthrough, check out the
+[Persist data with Cloud Firestore][] recipe.
+:::
+
+[Cloud Firestore]: /data-and-backend/firebase#store-and-sync-nosql-data-with-cloud-firestore
+[Persist data with Cloud Firestore]: /cookbook/persistence/firestore
+
+### Review
 
 <SummaryCard>
-title: O que você realizou
-subtitle: Aqui está um resumo do que você construiu e aprendeu nesta lição.
+title: What you accomplished
+subtitle: Here's a summary of what you built and learned in this lesson.
 completed: true
 items:
-  - title: Entendeu o padrão de arquitetura MVVM
+  - title: Understood the MVVM architecture pattern
     icon: layers
     details: >-
-      O MVVM separa seu app em Model (operações de dados),
-      View (interface do usuário) e ViewModel (gerenciamento de estado).
-      Essa separação de responsabilidades torna seu código mais
-      testável, reutilizável e fácil de manter.
-  - title: Construiu uma requisição HTTP para buscar dados da Wikipedia
+      MVVM separates your app into Model (data operations),
+      View (user interface), and ViewModel (state management).
+      This separation of concerns makes your code more
+      testable, reusable, and easier to maintain.
+  - title: Built an HTTP request to fetch Wikipedia data
     icon: cloud_download
     details: >-
-      Você criou uma classe `ArticleModel` com um método que
-      usa `async` e `await` para buscar dados da API da Wikipedia.
-      Para construir as URLs das requisições com segurança,
-      você usou o construtor `Uri.https`, que
-      lida com codificação e caracteres especiais para você.
-  - title: Lidou com erros e analisou respostas JSON
+      You created an `ArticleModel` class with a method that
+      uses `async` and `await` to fetch data from the Wikipedia API.
+      To safely build the URLs for the requests,
+      you used the `Uri.https` constructor which
+      handles encoding and special characters for you.
+  - title: Handled errors and parsed JSON responses
     icon: data_object
     details: >-
-      Você verificou o código de status HTTP para detectar erros e
-      usou `jsonDecode` para analisar o corpo da resposta.
-      Em seguida, para converter o JSON bruto em um objeto Dart tipado,
-      você usou o construtor nomeado `Summary.fromJson`.
+      You checked the HTTP status code to detect errors and
+      used `jsonDecode` to parse the response body.
+      Then to convert the raw JSON into a typed Dart object,
+      you used the `Summary.fromJson` named constructor.
 </SummaryCard>
 
-### Teste seus conhecimentos {:#test-yourself}
+### Test yourself
 
-<Quiz title="Quiz de requisições HTTP">
-- question: "O que as palavras-chave `async` e `await` fazem em Dart?"
+<Quiz title="HTTP Requests Quiz">
+- question: "What do the `async` and `await` keywords do in Dart?"
   options:
-    - text: Elas fazem o código executar em uma thread separada.
+    - text: They make code run on a separate thread.
       correct: false
-      explanation: Dart é single-threaded; async/await lida com operações assíncronas sem threads.
-    - text: Elas marcam uma função como assíncrona e pausam a execução até que um Future seja concluído.
+      explanation: Dart is single-threaded; async/await handles asynchronous operations without threads.
+    - text: They mark a function as asynchronous and pause execution until a Future completes.
       correct: true
-      explanation: "A palavra-chave `async` marca uma função como assíncrona, e `await` pausa a execução até que o Future seja resolvido."
-    - text: Elas armazenam automaticamente em cache os resultados das chamadas de função.
+      explanation: "The `async` keyword marks a function as asynchronous, and `await` pauses execution until the Future resolves."
+    - text: They automatically cache the results of function calls.
       correct: false
-      explanation: Cache requer implementação separada; async/await serve para lidar com operações assíncronas.
-    - text: Elas convertem código síncrono para executar em segundo plano.
+      explanation: Caching requires separate implementation; async/await is for handling asynchronous operations.
+    - text: They convert synchronous code to run in the background.
       correct: false
-      explanation: Elas não movem o código para segundo plano; elas gerenciam o fluxo de execução assíncrona.
-- question: "Por que `Uri.https` é preferível à concatenação de strings ao construir URLs em Dart?"
+      explanation: They don't move code to the background; they manage asynchronous execution flow.
+- question: "Why is `Uri.https` preferred over string concatenation when building URLs in Dart?"
   options:
-    - text: Ele deixa o código mais curto.
+    - text: It makes the code shorter.
       correct: false
-      explanation: O tamanho do código não é o principal benefício; a codificação correta é.
-    - text: Ele lida com codificação e formatação com segurança, especialmente para caracteres especiais e parâmetros de query.
+      explanation: Code length isn't the main benefit; proper encoding is.
+    - text: It safely handles encoding and formatting, especially for special characters and query parameters.
       correct: true
-      explanation: Uri.https codifica corretamente caracteres especiais e formata URLs, evitando erros comuns.
-    - text: Ele é exigido pelo pacote http.
+      explanation: Uri.https properly encodes special characters and formats URLs, preventing common errors.
+    - text: It's required by the http package.
       correct: false
-      explanation: Você pode usar strings, mas Uri.https é mais seguro e confiável.
-    - text: Ele valida automaticamente que a URL existe.
+      explanation: You can use strings, but Uri.https is safer and more reliable.
+    - text: It automatically validates that the URL exists.
       correct: false
-      explanation: Uri.https constrói a URL; ele não verifica se o endpoint existe.
+      explanation: Uri.https builds the URL; it doesn't check if the endpoint exists.
 </Quiz>

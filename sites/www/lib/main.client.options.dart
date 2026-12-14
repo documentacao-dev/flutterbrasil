@@ -14,6 +14,8 @@ import 'package:flutter_website/src/components/common/newsletter_signup.dart'
     deferred as _newsletter_signup;
 import 'package:flutter_website/src/components/common/tabs.dart'
     deferred as _tabs;
+import 'package:flutter_website/src/components/flutterbench/flutterbench_interactive.dart'
+    deferred as _flutterbench_interactive;
 import 'package:flutter_website/src/components/layout/header.dart'
     deferred as _header;
 import 'package:flutter_website/src/components/pages/consultants_cookie_snack.dart'
@@ -40,8 +42,6 @@ import 'package:flutter_website/src/components/sections/why_flutter_features_sec
     deferred as _why_flutter_features_section;
 import 'package:flutter_website/src/components/sections/why_flutter_hero_section.dart'
     deferred as _why_flutter_hero_section;
-import 'package:flutter_website/src/models/content/banner_content.dart'
-    as _banner_content;
 import 'package:site_shared/components/blog/client/blog_categories.dart'
     deferred as _blog_categories;
 import 'package:site_shared/components/blog/client/share_button.dart'
@@ -50,6 +50,8 @@ import 'package:site_shared/components/common/client/back_to_top_button.dart'
     deferred as _back_to_top_button;
 import 'package:site_shared/components/common/client/collapse_button.dart'
     deferred as _collapse_button;
+import 'package:site_shared/components/common/client/simple_tooltip.dart'
+    deferred as _simple_tooltip;
 import 'package:site_shared/components/dartpad/dartpad_injector.dart'
     deferred as _dartpad_injector;
 import 'package:site_shared/components/layout/theme_switcher.dart'
@@ -106,14 +108,22 @@ ClientOptions get defaultClientOptions => ClientOptions(
       ),
       loader: _tabs.loadLibrary,
     ),
+    'flutterbench_interactive': ClientLoader(
+      (p) => _flutterbench_interactive.FlutterBenchInteractive(
+        rawResultsJson: p.get<Map<String, Object?>>('rawResultsJson'),
+        rawDatasetJson: p.get<Map<String, Object?>>('rawDatasetJson'),
+        providerLogos: p
+            .get<Map<String, Object?>>('providerLogos')
+            .cast<String, String>(),
+      ),
+      loader: _flutterbench_interactive.loadLibrary,
+    ),
     'header': ClientLoader(
       (p) => _header.Header(
         contrastLogoSrc: p.get<String>('contrastLogoSrc'),
         defaultLogoSrc: p.get<String>('defaultLogoSrc'),
         darkLogoSrc: p.get<String>('darkLogoSrc'),
-        banner: _banner_content.BannerContent.fromJson(
-          p.get<Map<String, Object?>>('banner'),
-        ),
+        banner: p.mountOrNull(p.get<String?>('banner')),
         pageUrl: p.get<String>('pageUrl'),
         supportsDarkMode: p.get<bool>('supportsDarkMode'),
       ),
@@ -236,6 +246,13 @@ ClientOptions get defaultClientOptions => ClientOptions(
         title: p.get<String?>('title'),
       ),
       loader: _collapse_button.loadLibrary,
+    ),
+    'site_shared:simple_tooltip': ClientLoader(
+      (p) => _simple_tooltip.SimpleTooltip(
+        target: p.mount(p.get<String>('target')),
+        content: p.mount(p.get<String>('content')),
+      ),
+      loader: _simple_tooltip.loadLibrary,
     ),
     'site_shared:dartpad_injector': ClientLoader(
       (p) => _dartpad_injector.DartPadInjector(

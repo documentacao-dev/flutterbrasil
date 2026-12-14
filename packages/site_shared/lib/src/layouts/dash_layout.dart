@@ -46,9 +46,6 @@ abstract class DashLayout implements PageLayout {
   /// Override this to add, remove, or replace site-level font resources.
   List<String> get fontUrls => const [
     'https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..72,400..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap',
-    'https://fonts.googleapis.com/css2?'
-        'family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0'
-        '&display=block',
   ];
 
   /// The stylesheet URL for the site's built styles.
@@ -233,8 +230,8 @@ abstract class DashLayout implements PageLayout {
         (page.data.site['showBanner'] as bool?) ??
         false;
     if (showBanner) {
-      if (page.data['banner'] case final List<Object?> bannerData) {
-        return DashBanner(BannerContent.fromList(bannerData));
+      if (page.data['banner'] case final Map<Object?, Object?> bannerData) {
+        return DashBanner(BannerContent.fromMap(bannerData));
       }
     }
 

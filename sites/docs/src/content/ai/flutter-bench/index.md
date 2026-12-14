@@ -1,11 +1,10 @@
 ---
-ia-translate: true
-title: Avaliações de agentes do FlutterBench
-shortTitle: FlutterBench
+title: Flutter Bench agent evaluations
+shortTitle: Flutter Bench
 description: >-
-  Como a equipe do Flutter implementa avaliações de agentes e os resultados dessas avaliações.
+  How the Flutter team implements agent evals, and the results of those evals.
 ---
 
-:::note Em breve
-As ferramentas de avaliação e os benchmarks estão chegando em breve.
+:::note Coming soon
+Evaluation tooling and benchmarks are coming soon. 
 :::

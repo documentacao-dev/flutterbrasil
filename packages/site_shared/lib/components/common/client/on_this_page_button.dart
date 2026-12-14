@@ -6,7 +6,8 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:universal_web/web.dart' as web;
 
-import '../material_icon.dart';
+import '../../../material_symbols.dart';
+import '../icon.dart';
 
 /// Used in the table of contents to scroll to the top of the page.
 @client
@@ -27,8 +28,8 @@ final class OnThisPageButton extends StatelessComponent {
       },
     },
     const [
-      MaterialIcon('list'),
-      span([.text('Nesta página')]),
+      Icon(MaterialSymbols.list),
+      span([.text('On this page')]),
     ],
   );
 }

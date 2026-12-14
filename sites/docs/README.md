@@ -1,19 +1,8 @@
-Este diretório contém a implementação baseada em [Dart][], [Jaspr][], e [Jaspr Content][]
-do [site de documentação docs.flutterbrasil.dev][docs].
+# Flutter documentation website
 
-[Dart]: https://dartbrasil.dev
-[Jaspr]: https://docs.jaspr.site
-[Jaspr Content]: https://docs.jaspr.site/content
-[docs]: https://docs.flutterbrasil.dev
+This directory contains the source for [docs.flutter.dev][].
+To set up, serve, or build the site, follow the [root README][]
+and use `--site=docs` when running `dash_site` from the repository root.
 
-## Usage
-
-O site deve ser executado com a ferramenta `dart run dash_site`
-a partir da raiz do repositório.
-Alguns comandos relevantes incluem:
-
-- **Serve:** `dart run dash_site serve`
-- **Build:** `dart run dash_site build`
-- **Clean:** `dart run dash_site clean`
-
-Execute `dart run dash_site --help` para saber quais outros comandos estão disponíveis.
+[docs.flutter.dev]: https://docs.flutter.dev
+[root README]: ../../README.md#build-the-site

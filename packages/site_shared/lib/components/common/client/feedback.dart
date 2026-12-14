@@ -5,6 +5,8 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../../../analytics.dart';
+import '../../../material_symbols.dart';
 import '../button.dart';
 
 /// Provides the user options to provide feedback on the specified page.
@@ -29,6 +31,7 @@ final class _FeedbackComponentState extends State<FeedbackComponent> {
           ? _FeedbackState.helpful
           : _FeedbackState.unhelpful,
     );
+    analytics.sendFeedback(helpful);
   }
 
   @override
@@ -40,31 +43,31 @@ final class _FeedbackComponentState extends State<FeedbackComponent> {
           _FeedbackState.none => [
             div(classes: 'feedback-buttons', [
               Button(
-                icon: 'thumb_up',
-                title: 'Sim, esta página foi útil.',
+                icon: MaterialSymbols.thumb_up,
+                title: 'Yes, this page was helpful.',
                 onClick: () => _provideFeedback(helpful: true),
               ),
               Button(
-                icon: 'thumb_down',
-                title: 'Não, esta página não foi útil ou teve um problema',
+                icon: MaterialSymbols.thumb_down,
+                title: 'No, this page was not helpful or had an issue',
                 onClick: () => _provideFeedback(helpful: false),
               ),
             ]),
           ],
           _FeedbackState.helpful => [
             Button(
-              content: 'Forneça detalhes',
-              icon: 'feedback',
-              title: 'Forneça feedback detalhado.',
+              content: 'Provide details',
+              icon: MaterialSymbols.feedback,
+              title: 'Provide detailed feedback.',
               href: component.issueUrl,
               attributes: const {'target': '_blank', 'rel': 'noopener'},
             ),
           ],
           _FeedbackState.unhelpful => [
             Button(
-              content: 'Forneça detalhes',
-              icon: 'bug_report',
-              title: 'Forneça feedback ou reporte um problema.',
+              content: 'Provide details',
+              icon: MaterialSymbols.bug_report,
+              title: 'Provide feedback or report an issue.',
               href: component.issueUrl,
               attributes: const {'target': '_blank', 'rel': 'noopener'},
             ),
@@ -76,11 +79,11 @@ final class _FeedbackComponentState extends State<FeedbackComponent> {
 }
 
 enum _FeedbackState {
-  none('O conteúdo desta página foi útil?'),
-  helpful('Obrigado pelo seu feedback!'),
+  none('Was this page\'s content helpful?'),
+  helpful('Thank you for your feedback!'),
   unhelpful(
-    'Obrigado pelo seu feedback! '
-    'Por favor, nos informe o que podemos fazer para melhorar.',
+    'Thank you for your feedback! '
+    'Please let us know what we can do to improve.',
   );
 
   const _FeedbackState(this.introduction);

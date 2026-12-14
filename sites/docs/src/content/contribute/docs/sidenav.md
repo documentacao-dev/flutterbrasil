@@ -1,27 +1,26 @@
 ---
 title: Sidenav
 description: >-
-  Aprenda sobre como adicionar e configurar o sidenav do
-  site de documentação Dart e Flutter.
-ia-translate: true
+  Learn about adding to and configuring the sidenav of the
+  Dart and Flutter documentation site.
 sitemap: false
 noindex: true
 showBreadcrumbs: true
 ---
 
 :::warning
-Este documento é um trabalho em andamento.
+This document is a work in progress.
 :::
 
-O sidenav apresenta a arquitetura geral de informações do site
-e fornece aos desenvolvedores acesso à documentação por tópico.
+The sidenav presents the overall information architecture for the site
+and provides developers access to documentation by topic.
 
-Os conteúdos do sidenav são configurados em
-arquivos [YAML][] no diretório `/src/data/sidenav/`.
-Cada arquivo nesse diretório define um sidenav nomeado,
-com o nome do arquivo (sem extensão) servindo como chave.
-As páginas selecionam qual sidenav exibir através do campo `sidenav` do front matter.
-Se nenhum sidenav for especificado, o sidenav `default` é usado.
+The contents of the sidenav are configured in
+[YAML][] files in the `/src/data/sidenav/` directory.
+Each file in that directory defines a named sidenav,
+with the filename (without extension) serving as the key.
+Pages select which sidenav to display through the `sidenav` front matter field.
+If no sidenav is specified, the `default` sidenav is used.
 
 [YAML]: https://yaml.org/
 
@@ -33,8 +32,17 @@ Se nenhum sidenav for especificado, o sidenav `default` é usado.
 
 ## Icons for top-level sections
 
-Entradas de seção de nível superior suportam um campo opcional `icon` para renderizar um ícone do Material Symbols à esquerda do título da seção. Use o identificador do ícone (por exemplo, `flag`, `download` ou `build`). Esse ícone aparece apenas para os itens de primeiro nível.
+To display a Material Symbols icon beside a top-level section title,
+set the optional YAML `icon` field to the icon's canonical name.
+For example, use `icon: 10k` for the Dart constant `MaterialSymbols.icon_10k`.
 
-Os ícones usam a fonte Material Symbols do site. Escolha identificadores no [catálogo do Material Symbols](https://fonts.google.com/icons) do Google.
+The sidenav renders these icons as inline SVGs.
+Browse Google's [Material Symbols catalog][] to preview icons.
+The quoted keys in the `_byName` map in the site's [supported icon list][]
+give the canonical names, except keys ending in `_filled`,
+which select an icon's filled variant.
+
+[Material Symbols catalog]: https://fonts.google.com/icons
+[supported icon list]: https://raw.githubusercontent.com/flutter/website/main/packages/site_shared/lib/src/icon/material_symbols_data.dart
 
 ## Infrastructure

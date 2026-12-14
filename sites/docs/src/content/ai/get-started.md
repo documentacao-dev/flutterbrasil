@@ -1,83 +1,86 @@
 ---
-title: Get started developing with AI
-shortTitle: Get started
+ia-translate: true
+title: Comece a desenvolver com IA
+shortTitle: Comece aqui
 description: >-
-  Learn how to set up and use AI agent plugins for Flutter and Dart
-  using your preferred coding assistant.
+  Aprenda a configurar e usar plugins de agentes de IA para Flutter e Dart
+  com o assistente de código de sua preferência.
 ---
 
-AI coding assistants can accelerate your Flutter development workflow by
-writing code, fixing errors, and building complete features.
+Assistentes de código com IA podem acelerar seu fluxo de desenvolvimento Flutter
+escrevendo código, corrigindo erros e construindo funcionalidades completas.
 
-By default, general-purpose AI assistants might not have the latest context on
-Flutter patterns, project diagnostics, or third-party packages. Installing the
-official Flutter agent plugin equips your assistant with dedicated tools and
-recipes tailored for Flutter and Dart development.
+Por padrão, assistentes de IA de propósito geral podem não ter o contexto mais
+recente sobre padrões do Flutter, diagnósticos de projeto ou pacotes de terceiros.
+Instalar o plugin oficial de agente do Flutter equipa seu assistente com
+ferramentas e receitas dedicadas, feitas sob medida para o desenvolvimento
+em Flutter e Dart.
 
-## How Flutter AI plugins work
+## Como os plugins de IA do Flutter funcionam {:#how-flutter-ai-plugins-work}
 
-An **agent plugin** bundles the tools and knowledge that an AI assistant needs
-to understand and modify your Flutter codebase.
+Um **plugin de agente** reúne as ferramentas e o conhecimento de que um assistente
+de IA precisa para entender e modificar sua base de código Flutter.
 
-When you install an official Flutter agent plugin, it connects your assistant
-to four core capabilities:
+Quando você instala um plugin oficial de agente do Flutter, ele conecta seu
+assistente a quatro capacidades principais:
 
-* **[Agent skills](/ai/tools#agent-skills)**: on-demand procedural guides from
-  the official Flutter and Dart repositories that teach the assistant how to
-  perform specific tasks, such as creating responsive layouts, managing state,
-  or writing widget tests.
-* **[Agent rules](/ai/tools#agent-rules)**: persistent instructions that guide
-  an assistant's responses, such as proactively triggering stateful hot reload
-  when editing Flutter widgets.
-* **[Dart and Flutter MCP server](/ai/tools#dart-and-flutter-mcp-server)**:
-  a Model Context Protocol (MCP) server that connects the assistant to the
-  Dart SDK, giving it real-time access to analyzer diagnostics, symbol
-  resolution, test runners, and runtime inspection.
-* **[Specialized agents](/ai/tools#specialized-agents)**: focused assistant
-  personas tailored for dedicated workflows, such as the Flutter Accessibility
-  (`a11y`) agent for automated accessibility audits and code fixes.
+* **[Skills de agente](/ai/tools#agent-skills)**: guias procedimentais sob demanda
+  dos repositórios oficiais do Flutter e do Dart que ensinam o assistente a
+  executar tarefas específicas, como criar layouts responsivos, gerenciar estado
+  ou escrever testes de widget.
+* **[Regras de agente](/ai/tools#agent-rules)**: instruções persistentes que guiam
+  as respostas de um assistente, como acionar proativamente o hot reload com
+  estado ao editar widgets Flutter.
+* **[Servidor MCP do Dart e Flutter](/ai/tools#dart-and-flutter-mcp-server)**:
+  um servidor Model Context Protocol (MCP) que conecta o assistente ao SDK do Dart,
+  dando a ele acesso em tempo real a diagnósticos do analyzer, resolução de símbolos,
+  executores de testes e inspeção de runtime.
+* **[Agentes especializados](/ai/tools#specialized-agents)**: personas de assistente
+  focadas, feitas sob medida para fluxos de trabalho dedicados, como o agente de
+  acessibilidade do Flutter (`a11y`), que faz auditorias automatizadas de
+  acessibilidade e correções de código.
 
-These tools work together automatically: the assistant uses MCP tools to query
-live project state and static analysis, while using agent skills to guide its
-coding strategies and best practices.
+Essas ferramentas funcionam em conjunto automaticamente: o assistente usa as
+ferramentas MCP para consultar o estado ao vivo do projeto e a análise estática,
+enquanto usa as skills de agente para orientar suas estratégias de codificação e
+boas práticas.
 
-In addition to core Flutter plugins, you can also equip your assistant with
-skills that are shipped directly by third-party `pub.dev`
-packages using [package skills](https://dart.dev/ai/package-skills).
+Além dos plugins principais do Flutter, você também pode equipar seu assistente com
+skills distribuídas diretamente por pacotes de terceiros no `pub.dev`, usando
+[skills de pacotes](https://dart.dev/ai/package-skills).
 
-To learn more about the underlying architecture and capabilities of each tool,
-check out [How Flutter AI tools work](/ai/tools).
+Para saber mais sobre a arquitetura subjacente e as capacidades de cada ferramenta,
+confira [Como as ferramentas de IA do Flutter funcionam](/ai/tools).
 
-## Choose your AI coding agent
+## Escolha seu agente de codificação com IA {:#choose-your-ai-coding-agent}
 
-Select your agent below for instructions on how to install official plugins
-and configure tools for Flutter development.
+Selecione seu agente abaixo para ver instruções sobre como instalar os plugins
+oficiais e configurar as ferramentas para o desenvolvimento Flutter.
 
 <Tabs key="ai-agent-tabs" wrapped="true">
 
 <Tab name="Antigravity">
 
-[Antigravity](https://antigravity.google/) is an agentic development platform
-by Google, available as a desktop app, a CLI (`agy`), and extensions for
-VS Code and other editors.
+O [Antigravity](https://antigravity.google/) é uma plataforma de desenvolvimento
+agêntico do Google, disponível como app para desktop, CLI (`agy`) e extensões
+para VS Code e outros editores.
 
-Install the official [Dart and Flutter plugin](
-https://antigravity.google/docs/build-with-google/#dart-and-flutter)
-from the [Plugin Marketplace](https://antigravity.google/docs/marketplace).
-It bundles Flutter and Dart skills, hot reload rules,
-the Flutter Accessibility agent, and the Dart and Flutter MCP server.
-Installed plugins sync across the desktop app, CLI, and IDE extensions,
-so you only need to install the plugin once.
+Instale o [plugin oficial de Dart e Flutter](https://antigravity.google/docs/build-with-google/#dart-and-flutter)
+do [Marketplace de plugins](https://antigravity.google/docs/marketplace).
+Ele reúne skills de Flutter e Dart, regras de hot reload, o agente de
+acessibilidade do Flutter e o servidor MCP do Dart e Flutter.
+Os plugins instalados são sincronizados entre o app para desktop, a CLI e as
+extensões de IDE, então você só precisa instalar o plugin uma vez.
 
-**Antigravity App**
+**App do Antigravity**
 
-Add the plugin from the Marketplace:
+Adicione o plugin pelo Marketplace:
 
-1. In the left sidebar, click **Plugins**.
-1. Search for **Dart and Flutter**.
-1. Click **+** next to the plugin (or open the card and click **Add**).
+1. Na barra lateral esquerda, clique em **Plugins**.
+1. Pesquise por **Dart and Flutter**.
+1. Clique em **+** ao lado do plugin (ou abra o card e clique em **Adicionar**).
 
-To verify the installation, start a new conversation and ask the agent:
+Para verificar a instalação, inicie uma nova conversa e pergunte ao agente:
 
 ```text
 Summarize the Dart and Flutter tools and skills available in this project.
@@ -85,43 +88,43 @@ Summarize the Dart and Flutter tools and skills available in this project.
 
 **Antigravity CLI**
 
-The Antigravity CLI runs as the `agy` command in your terminal.
-If you haven't signed in yet, run `agy` once to authenticate in your browser.
+O Antigravity CLI é executado com o comando `agy` no seu terminal.
+Se você ainda não fez login, execute `agy` uma vez para autenticar no navegador.
 
-Install and verify the plugin from your terminal:
+Instale e verifique o plugin pelo terminal:
 
-1. Install the Dart and Flutter plugin:
+1. Instale o plugin Dart e Flutter:
 
    ```bash
    agy plugin install flutter@antigravity-plugins-official
    ```
 
-1. Check that the plugin is installed and enabled:
+1. Verifique se o plugin está instalado e habilitado:
 
    ```bash
    agy plugin list
    ```
 
-1. Start an interactive session in your project root:
+1. Inicie uma sessão interativa na raiz do seu projeto:
 
    ```bash
    agy
    ```
 
-**Antigravity extensions**
+**Extensões do Antigravity**
 
-Antigravity extensions for VS Code, Visual Studio, Eclipse, JetBrains IDEs,
-Android Studio, Zed, and Xcode automatically pick up plugins installed
-through the Antigravity App or CLI.
+As extensões do Antigravity para VS Code, Visual Studio, Eclipse, IDEs da JetBrains,
+Android Studio, Zed e Xcode detectam automaticamente os plugins instalados pelo
+app ou pela CLI do Antigravity.
 
-In the VS Code, Visual Studio, and Eclipse extensions,
-you can also install the plugin from the Antigravity panel:
+Nas extensões para VS Code, Visual Studio e Eclipse, você também pode instalar o
+plugin pelo painel do Antigravity:
 
-1. Open the sidebar inside the Antigravity panel and click **Plugins**.
-1. Search for **Dart and Flutter**.
-1. Click **+** next to the plugin (or open the card and click **Add**).
+1. Abra a barra lateral dentro do painel do Antigravity e clique em **Plugins**.
+1. Pesquise por **Dart and Flutter**.
+1. Clique em **+** ao lado do plugin (ou abra o card e clique em **Adicionar**).
 
-To verify the installation, start a new conversation and ask the agent:
+Para verificar a instalação, inicie uma nova conversa e pergunte ao agente:
 
 ```text
 Summarize the Dart and Flutter tools and skills available in this project.
@@ -131,28 +134,26 @@ Summarize the Dart and Flutter tools and skills available in this project.
 
 <Tab name="Claude Code">
 
-[Claude Code](https://code.claude.com/) is an agentic coding assistant from
-Anthropic that runs in your terminal.
+O [Claude Code](https://code.claude.com/) é um assistente de codificação agêntico
+da Anthropic que roda no seu terminal.
 
-**Install the official plugin**
+**Instale o plugin oficial**
 
-Equip Claude Code with official Flutter and Dart skills and MCP configuration
-by installing the
-[Dart and Flutter plugin](
-https://claude.com/marketplace/plugins/dart-and-flutter)
-from the Claude Marketplace:
+Equipe o Claude Code com as skills oficiais de Flutter e Dart e a configuração MCP
+instalando o
+[plugin Dart and Flutter](https://claude.com/marketplace/plugins/dart-and-flutter)
+do Marketplace do Claude:
 
 ```bash
 claude plugin install dart-and-flutter@anthropic-plugin-directory
 ```
 
-The plugin's source is available in the
-[`flutter/agent-plugins`](https://github.com/flutter/agent-plugins) repository.
+O código-fonte do plugin está disponível no repositório
+[`flutter/agent-plugins`](https://github.com/flutter/agent-plugins).
 
 :::note
-If you previously installed the plugin from the
-`flutter/agent-plugins` marketplace,
-remove that version to avoid having two copies of the plugin:
+Se você instalou o plugin antes pelo marketplace `flutter/agent-plugins`,
+remova essa versão para evitar ter duas cópias do plugin:
 
 ```bash
 claude plugin uninstall dart-flutter@dart-flutter
@@ -160,18 +161,18 @@ claude plugin marketplace remove dart-flutter
 ```
 :::
 
-**Configure agent rules**
+**Configure as regras do agente**
 
-Claude Code plugins discover skills and MCP servers,
-but don't automatically load plugin rules.
-To equip Claude Code with official Flutter rules,
-add the rules you want from the
-[official rules repository](https://github.com/flutter/agent-plugins/tree/main/rules)
-to your project's `CLAUDE.md` file.
+Os plugins do Claude Code descobrem skills e servidores MCP,
+mas não carregam automaticamente as regras dos plugins.
+Para equipar o Claude Code com as regras oficiais do Flutter,
+adicione as regras que você quiser do
+[repositório oficial de regras](https://github.com/flutter/agent-plugins/tree/main/rules)
+ao arquivo `CLAUDE.md` do seu projeto.
 
-**Verify installation**
+**Verifique a instalação**
 
-Verify that the plugin is active in Claude Code:
+Verifique se o plugin está ativo no Claude Code:
 
 ```bash
 claude plugin list
@@ -181,67 +182,66 @@ claude plugin list
 
 <Tab name="Cursor">
 
-[Cursor](https://cursor.com/) is an AI-powered code editor built on top of
-VS Code.
+O [Cursor](https://cursor.com/) é um editor de código com IA construído sobre o VS Code.
 
-**Install the official plugin**
+**Instale o plugin oficial**
 
-Equip Cursor with official Flutter and Dart skills and MCP configuration
-using any of the following methods:
+Equipe o Cursor com as skills oficiais de Flutter e Dart e a configuração MCP
+usando qualquer um dos seguintes métodos:
 
-* Visit the [Dart and Flutter plugin](https://cursor.com/marketplace/flutter)
-  on the Cursor Marketplace and select **Add to Cursor**.
-* In Cursor, open **Customize**, then search for and add **Dart and Flutter**.
-* In a Cursor chat session, run `/add-plugin dart-flutter`.
+* Acesse o [plugin Dart and Flutter](https://cursor.com/marketplace/flutter)
+  no Cursor Marketplace e selecione **Add to Cursor**.
+* No Cursor, abra **Customize**, depois pesquise e adicione **Dart and Flutter**.
+* Em uma sessão de chat do Cursor, execute `/add-plugin dart-flutter`.
 
-Cursor automatically discovers the bundled skills and configures the
-Dart and Flutter MCP server.
+O Cursor descobre automaticamente as skills incluídas e configura
+o servidor MCP do Dart e Flutter.
 
-**Configure agent rules**
+**Configure as regras do agente**
 
-Cursor supports file-scoped rules in the `.cursor/rules/` directory
-using `.mdc` files.
-To equip Cursor with official Flutter rules,
-download the `.mdc` files from the
-[official rules repository](https://github.com/flutter/agent-plugins/tree/main/rules)
-into your project's `.cursor/rules/` directory.
+O Cursor oferece suporte a regras com escopo por arquivo no diretório `.cursor/rules/`,
+usando arquivos `.mdc`.
+Para equipar o Cursor com as regras oficiais do Flutter,
+baixe os arquivos `.mdc` do
+[repositório oficial de regras](https://github.com/flutter/agent-plugins/tree/main/rules)
+para o diretório `.cursor/rules/` do seu projeto.
 
 </Tab>
 
 <Tab name="Codex">
 
-[Codex](https://chatgpt.com/codex) is an agentic coding assistant designed for
-terminal and IDE workflows.
+O [Codex](https://chatgpt.com/codex) é um assistente de codificação agêntico
+projetado para fluxos de trabalho no terminal e na IDE.
 
-**Install the official plugin**
+**Instale o plugin oficial**
 
-Equip Codex with official Flutter and Dart skills and MCP configuration:
+Equipe o Codex com as skills oficiais de Flutter e Dart e a configuração MCP:
 
-1. Add the Dart and Flutter marketplace for Codex plugins:
+1. Adicione o marketplace de plugins do Dart e Flutter para o Codex:
 
    ```bash
    codex plugin marketplace add flutter/agent-plugins
    ```
 
-1. Install the Dart and Flutter plugin:
+1. Instale o plugin do Dart e Flutter:
 
    ```bash
    codex plugin add dart-flutter@dart-flutter
    ```
 
-**Configure agent rules**
+**Configure as regras do agente**
 
-Codex plugins install skills and MCP servers,
-but don't automatically bundle rules.
-To equip Codex with official Flutter rules,
-download the `.md` rule files from the
-[official rules repository](https://github.com/flutter/agent-plugins/tree/main/rules)
-into your project's `.agent/rules/` directory,
-or append the rule instructions to `CODEX.md`.
+Os plugins do Codex instalam skills e servidores MCP,
+mas não incluem regras automaticamente.
+Para equipar o Codex com as regras oficiais do Flutter,
+baixe os arquivos de regra `.md` do
+[repositório oficial de regras](https://github.com/flutter/agent-plugins/tree/main/rules)
+para o diretório `.agent/rules/` do seu projeto,
+ou acrescente as instruções das regras ao `CODEX.md`.
 
-**Verify installation**
+**Verifique a instalação**
 
-Verify that the plugin is active in Codex:
+Verifique se o plugin está ativo no Codex:
 
 ```bash
 codex plugin list
@@ -251,14 +251,15 @@ codex plugin list
 
 <Tab name="GitHub Copilot">
 
-[GitHub Copilot](https://github.com/features/copilot) in VS Code supports
-agentic coding, tool calling via MCP, and custom workspace instructions.
+O [GitHub Copilot](https://github.com/features/copilot) no VS Code oferece suporte
+a codificação agêntica, chamada de ferramentas via MCP e instruções personalizadas
+para o workspace.
 
-**Configure the MCP server**
+**Configure o servidor MCP**
 
-1. Ensure the **Model Context Protocol (MCP)** extension is enabled in VS Code.
-1. Create or open `.vscode/mcp.json` in your workspace and add the Dart MCP
-   server:
+1. Verifique se a extensão **Model Context Protocol (MCP)** está habilitada no VS Code.
+1. Crie ou abra `.vscode/mcp.json` no seu workspace e adicione o servidor MCP
+   do Dart:
 
    ```json
    {
@@ -271,9 +272,9 @@ agentic coding, tool calling via MCP, and custom workspace instructions.
    }
    ```
 
-**Install agent skills**
+**Instale as skills de agente**
 
-In your Flutter project root, install official skills using the universal flag:
+Na raiz do seu projeto Flutter, instale as skills oficiais usando a flag universal:
 
 ```bash
 # Install Flutter skills
@@ -283,27 +284,27 @@ npx skills add flutter/agent-plugins --skill '*' --agent universal --yes
 npx skills add dart-lang/skills --skill '*' --agent universal --yes
 ```
 
-**Configure agent rules**
+**Configure as regras do agente**
 
-GitHub Copilot supports custom workspace instructions in
+O GitHub Copilot oferece suporte a instruções personalizadas do workspace em
 `.github/copilot-instructions.md`.
-To equip Copilot with official Flutter rules,
-add the rules you want from the
-[official rules repository](https://github.com/flutter/agent-plugins/tree/main/rules)
-to your project's `.github/copilot-instructions.md` file.
+Para equipar o Copilot com as regras oficiais do Flutter,
+adicione as regras que você quiser do
+[repositório oficial de regras](https://github.com/flutter/agent-plugins/tree/main/rules)
+ao arquivo `.github/copilot-instructions.md` do seu projeto.
 
 </Tab>
 
 <Tab name="Other">
 
-If you're using another coding assistant (such as Windsurf, Zed, or Cline)
-that supports the Model Context Protocol (MCP) or Agent Skills specification,
-configure the tools manually.
+Se você usa outro assistente de codificação (como Windsurf, Zed ou Cline)
+que oferece suporte ao Model Context Protocol (MCP) ou à especificação de Agent Skills,
+configure as ferramentas manualmente.
 
-**Configure the MCP server**
+**Configure o servidor MCP**
 
-Most MCP-compatible clients use a standard JSON configuration format. Add the
-following entry to your client's MCP configuration file:
+A maioria dos clientes compatíveis com MCP usa um formato de configuração JSON padrão.
+Adicione a seguinte entrada ao arquivo de configuração MCP do seu cliente:
 
 ```json
 {
@@ -316,14 +317,15 @@ following entry to your client's MCP configuration file:
 }
 ```
 
-For client-specific setup guides, command-line arguments, and troubleshooting,
-check out the [Dart and Flutter MCP server repository](
+Para guias de configuração específicos de cada cliente, argumentos de linha de comando
+e solução de problemas, consulte o
+[repositório do servidor MCP do Dart e Flutter](
 https://github.com/dart-lang/ai/tree/main/pkgs/dart_mcp_server).
 
-**Install agent skills**
+**Instale as skills de agente**
 
-Use the `skills` CLI to download skills into your workspace's standard
-`.agents/skills` directory:
+Use a CLI `skills` para baixar as skills para o diretório padrão
+`.agents/skills` do seu workspace:
 
 ```bash
 # Install Flutter skills
@@ -333,33 +335,33 @@ npx skills add flutter/agent-plugins --skill '*' --agent universal --yes
 npx skills add dart-lang/skills --skill '*' --agent universal --yes
 ```
 
-**Configure agent rules**
+**Configure as regras do agente**
 
-If your coding assistant supports project instructions or rules
-(such as Windsurf `.windsurfrules` or Cline `.clinerules`),
-copy or download rules from the
-[official rules repository](https://github.com/flutter/agent-plugins/tree/main/rules)
-into your assistant's configuration file.
+Se o seu assistente de código oferece suporte a instruções ou regras de projeto
+(como `.windsurfrules` do Windsurf ou `.clinerules` do Cline),
+copie ou baixe as regras do
+[repositório oficial de regras](https://github.com/flutter/agent-plugins/tree/main/rules)
+para o arquivo de configuração do seu assistente.
 
 </Tab>
 
 </Tabs>
 
-## Next steps
+## Próximos passos {:#next-steps}
 
-* To learn more about how skills and tools interact, check out
-  [How Flutter AI tools work](/ai/tools).
-* To discover and install skills from dependencies, refer to
-  [Package skills](https://dart.dev/ai/package-skills).
-* To publish skills with your own packages, refer to
-  [Ship skills with packages](https://dart.dev/tools/pub/package-skills).
-* To give your assistant search access to official Flutter and Dart
-  documentation, connect to the [Developer Knowledge MCP server](
+* Para saber mais sobre como skills e ferramentas interagem, confira
+  [Como as ferramentas de IA do Flutter funcionam](/ai/tools).
+* Para descobrir e instalar skills de dependências, consulte
+  [Skills de pacotes](https://dart.dev/ai/package-skills).
+* Para publicar skills com seus próprios pacotes, consulte
+  [Distribua skills com pacotes](https://dart.dev/tools/pub/package-skills).
+* Para dar ao seu assistente acesso de busca à documentação oficial de Flutter e Dart,
+  conecte-se ao [servidor MCP Developer Knowledge](
   https://developers.google.com/knowledge/mcp).
-* To explore the official plugins, check out the
-  [flutter/agent-plugins](https://github.com/flutter/agent-plugins) repository.
-* To equip your agent for Firebase services such as Cloud Firestore,
-  Authentication, and Firebase AI Logic, install skills from the
+* Para explorar os plugins oficiais, confira o repositório
+  [flutter/agent-plugins](https://github.com/flutter/agent-plugins).
+* Para equipar seu agente com os serviços do Firebase, como Cloud Firestore,
+  Authentication e Firebase AI Logic, instale as skills do repositório
   [firebase/agent-skills](https://github.com/firebase/agent-skills)
-  repository alongside the Flutter and Dart skills. To learn more, check out
-  [Firebase agent skills](https://firebase.google.com/docs/ai-assistance/agent-skills).
+  junto com as skills de Flutter e Dart. Para saber mais, confira
+  [Skills de agente do Firebase](https://firebase.google.com/docs/ai-assistance/agent-skills).

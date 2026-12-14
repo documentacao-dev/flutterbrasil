@@ -13,8 +13,8 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 
 ## Progresso
 
-- Páginas traduzidas: **770 / 770** (100.0%)
-- Linhas pendentes (aprox.): 0
+- Páginas traduzidas: **770 / 774** (99.5%)
+- Linhas pendentes (aprox.): 1553
 
 | Seção | Traduzidas | Total |
 |---|---:|---:|
@@ -26,7 +26,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 | `brand` | 1 | 1 |
 | `community` | 1 | 1 |
 | `contribute` | 11 | 11 |
-| `cookbook` | 90 | 90 |
+| `cookbook` | 90 | 91 |
 | `dash` | 1 | 1 |
 | `data-and-backend` | 14 | 14 |
 | `deployment` | 13 | 13 |
@@ -47,9 +47,9 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 | `tools` | 27 | 27 |
 | `tos` | 1 | 1 |
 | `ui` | 50 | 50 |
-| `release/breaking-changes` | 192 | 192 |
+| `release/breaking-changes` | 192 | 194 |
 | `release/release-notes` | 39 | 39 |
-| `tools/devtools/release-notes` | 62 | 62 |
+| `tools/devtools/release-notes` | 62 | 63 |
 
 ## Páginas por seção
 
@@ -122,7 +122,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `add-to-app/android/add-flutter-view.md` (152 linhas)
 - [x] `add-to-app/android/index.md` (6 linhas)
 - [x] `add-to-app/android/plugin-setup.md` (188 linhas)
-- [x] `add-to-app/android/project-setup.md` (505 linhas)
+- [x] `add-to-app/android/project-setup.md` (509 linhas)
 - [x] `add-to-app/debugging.md` (117 linhas)
 - [x] `add-to-app/index.md` (232 linhas)
 - [x] `add-to-app/ios/add-flutter-screen.md` (1175 linhas)
@@ -149,12 +149,12 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `ai/flutter-bench/cujs.md` (35 linhas)
 - [x] `ai/flutter-bench/index.md` (11 linhas)
 - [x] `ai/genui/components.md` (117 linhas)
-- [x] `ai/genui/get-started.md` (837 linhas)
+- [x] `ai/genui/get-started.md` (834 linhas)
 - [x] `ai/genui/index.md` (60 linhas)
 - [x] `ai/genui/input-events.md` (215 linhas)
-- [x] `ai/get-started.md` (343 linhas)
+- [x] `ai/get-started.md` (367 linhas)
 - [x] `ai/index.md` (8 linhas)
-- [x] `ai/tools.md` (216 linhas)
+- [x] `ai/tools.md` (219 linhas)
 
 ### `app-architecture` (16/16)
 
@@ -193,11 +193,11 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `contribute/docs/index.md` (107 linhas)
 - [x] `contribute/docs/markdown.md` (114 linhas)
 - [x] `contribute/docs/releases.md` (15 linhas)
-- [x] `contribute/docs/sidenav.md` (40 linhas)
+- [x] `contribute/docs/sidenav.md` (43 linhas)
 - [x] `contribute/docs/writing.md` (96 linhas)
-- [x] `contribute/index.md` (498 linhas)
+- [x] `contribute/index.md` (495 linhas)
 
-### `cookbook` (90/90)
+### `cookbook` (90/91)
 
 - [x] `cookbook/animation/animated-container.md` (232 linhas)
 - [x] `cookbook/animation/index.md` (7 linhas)
@@ -255,7 +255,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `cookbook/navigation/index.md` (7 linhas)
 - [x] `cookbook/navigation/named-routes.md` (240 linhas)
 - [x] `cookbook/navigation/navigate-with-arguments.md` (384 linhas)
-- [x] `cookbook/navigation/navigation-basics.md` (381 linhas)
+- [x] `cookbook/navigation/navigation-basics.md` (382 linhas)
 - [x] `cookbook/navigation/passing-data.md` (422 linhas)
 - [x] `cookbook/navigation/returning-data.md` (308 linhas)
 - [x] `cookbook/navigation/set-up-app-links.md` (234 linhas)
@@ -268,6 +268,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `cookbook/networking/send-data.md` (362 linhas)
 - [x] `cookbook/networking/update-data.md` (401 linhas)
 - [x] `cookbook/networking/web-sockets.md` (200 linhas)
+- [ ] `cookbook/persistence/firestore.md` (537 linhas)
 - [x] `cookbook/persistence/index.md` (7 linhas)
 - [x] `cookbook/persistence/key-value.md` (207 linhas)
 - [x] `cookbook/persistence/reading-writing-files.md` (234 linhas)
@@ -296,11 +297,11 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 
 ### `data-and-backend` (14/14)
 
-- [x] `data-and-backend/firebase.md` (295 linhas)
+- [x] `data-and-backend/firebase.md` (298 linhas)
 - [x] `data-and-backend/google-apis.md` (308 linhas)
 - [x] `data-and-backend/index.md` (6 linhas)
 - [x] `data-and-backend/networking.md` (49 linhas)
-- [x] `data-and-backend/persistence/choose-a-database.md` (201 linhas)
+- [x] `data-and-backend/persistence/choose-a-database.md` (204 linhas)
 - [x] `data-and-backend/persistence/index.md` (6 linhas)
 - [x] `data-and-backend/serialization/index.md` (6 linhas)
 - [x] `data-and-backend/serialization/json.md` (550 linhas)
@@ -318,13 +319,13 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `deployment/flavors-ios.md` (551 linhas)
 - [x] `deployment/flavors-linux.md` (325 linhas)
 - [x] `deployment/flavors-windows.md` (343 linhas)
-- [x] `deployment/flavors.md` (391 linhas)
+- [x] `deployment/flavors.md` (402 linhas)
 - [x] `deployment/index.md` (6 linhas)
 - [x] `deployment/ios.md` (512 linhas)
 - [x] `deployment/linux.md` (428 linhas)
 - [x] `deployment/macos.md` (500 linhas)
 - [x] `deployment/obfuscate.md` (184 linhas)
-- [x] `deployment/web.md` (471 linhas)
+- [x] `deployment/web.md` (474 linhas)
 - [x] `deployment/windows.md` (261 linhas)
 
 ### `embedded` (1/1)
@@ -334,7 +335,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 ### `flutter-for` (10/10)
 
 - [x] `flutter-for/android-devs.md` (2410 linhas)
-- [x] `flutter-for/compose-devs.md` (864 linhas)
+- [x] `flutter-for/compose-devs.md` (865 linhas)
 - [x] `flutter-for/dart-swift-concurrency.md` (304 linhas)
 - [x] `flutter-for/declarative.md` (78 linhas)
 - [x] `flutter-for/index.md` (9 linhas)
@@ -373,21 +374,21 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 
 - [x] `learn/index.md` (43 linhas)
 - [x] `learn/pathway/how-flutter-works.md` (129 linhas)
-- [x] `learn/pathway/index.md` (87 linhas)
+- [x] `learn/pathway/index.md` (74 linhas)
 - [x] `learn/pathway/quick-install.md` (25 linhas)
 - [x] `learn/pathway/tutorial/adaptive-layout.md` (418 linhas)
 - [x] `learn/pathway/tutorial/advanced-ui.md` (606 linhas)
 - [x] `learn/pathway/tutorial/change-notifier.md` (277 linhas)
 - [x] `learn/pathway/tutorial/create-an-app.md` (210 linhas)
 - [x] `learn/pathway/tutorial/devtools.md` (289 linhas)
-- [x] `learn/pathway/tutorial/http-requests.md` (221 linhas)
+- [x] `learn/pathway/tutorial/http-requests.md` (233 linhas)
 - [x] `learn/pathway/tutorial/implicit-animations.md` (265 linhas)
 - [x] `learn/pathway/tutorial/index.md` (39 linhas)
 - [x] `learn/pathway/tutorial/layout.md` (382 linhas)
-- [x] `learn/pathway/tutorial/listenable-builder.md` (542 linhas)
+- [x] `learn/pathway/tutorial/listenable-builder.md` (545 linhas)
 - [x] `learn/pathway/tutorial/navigation.md` (318 linhas)
 - [x] `learn/pathway/tutorial/set-up-state-project.md` (450 linhas)
-- [x] `learn/pathway/tutorial/slivers.md` (598 linhas)
+- [x] `learn/pathway/tutorial/slivers.md` (615 linhas)
 - [x] `learn/pathway/tutorial/stateful-widget.md` (366 linhas)
 - [x] `learn/pathway/tutorial/user-input.md` (762 linhas)
 - [x] `learn/pathway/tutorial/widget-fundamentals.md` (391 linhas)
@@ -459,7 +460,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `platform-integration/web/index.md` (108 linhas)
 - [x] `platform-integration/web/initialization.md` (390 linhas)
 - [x] `platform-integration/web/setup.md` (120 linhas)
-- [x] `platform-integration/web/wasm.md` (363 linhas)
+- [x] `platform-integration/web/wasm.md` (393 linhas)
 - [x] `platform-integration/web/web-content-in-flutter.md` (196 linhas)
 - [x] `platform-integration/web/web-dev-config-file.md` (118 linhas)
 - [x] `platform-integration/web/web-images.md` (126 linhas)
@@ -471,7 +472,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 ### `reference` (9/9)
 
 - [x] `reference/crash-reporting.md` (61 linhas)
-- [x] `reference/create-new-app.md` (443 linhas)
+- [x] `reference/create-new-app.md` (454 linhas)
 - [x] `reference/flutter-cli.md` (87 linhas)
 - [x] `reference/index.md` (8 linhas)
 - [x] `reference/learning-resources.md` (20 linhas)
@@ -490,7 +491,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 ### `resources` (13/13)
 
 - [x] `resources/ads-overview.md` (53 linhas)
-- [x] `resources/architectural-overview.md` (1096 linhas)
+- [x] `resources/architectural-overview.md` (1099 linhas)
 - [x] `resources/bug-reports.md` (112 linhas)
 - [x] `resources/courses.md` (87 linhas)
 - [x] `resources/faq.md` (763 linhas)
@@ -591,7 +592,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `ui/assets/assets-and-images.md` (549 linhas)
 - [x] `ui/assets/index.md` (6 linhas)
 - [x] `ui/design/cupertino/index.md` (77 linhas)
-- [x] `ui/design/graphics/fragment-shaders.md` (436 linhas)
+- [x] `ui/design/graphics/fragment-shaders.md` (448 linhas)
 - [x] `ui/design/graphics/index.md` (10 linhas)
 - [x] `ui/design/index.md` (7 linhas)
 - [x] `ui/design/material/index.md` (17 linhas)
@@ -605,7 +606,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `ui/interactivity/gestures/index.md` (230 linhas)
 - [x] `ui/interactivity/index.md` (791 linhas)
 - [x] `ui/interactivity/input/index.md` (7 linhas)
-- [x] `ui/internationalization/index.md` (1385 linhas)
+- [x] `ui/internationalization/index.md` (1368 linhas)
 - [x] `ui/layout/constraints.md` (2211 linhas)
 - [x] `ui/layout/index.md` (1364 linhas)
 - [x] `ui/layout/lists/index.md` (7 linhas)
@@ -613,11 +614,11 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `ui/layout/scrolling/slivers.md` (69 linhas)
 - [x] `ui/layout/tutorial.md` (593 linhas)
 - [x] `ui/navigation/deep-linking.md` (100 linhas)
-- [x] `ui/navigation/index.md` (186 linhas)
+- [x] `ui/navigation/index.md` (192 linhas)
 - [x] `ui/navigation/url-strategies.md` (86 linhas)
-- [x] `ui/widgets/index.md` (91 linhas)
+- [x] `ui/widgets/index.md` (99 linhas)
 
-### `release/breaking-changes` (192/192)
+### `release/breaking-changes` (192/194)
 
 - [x] `release/breaking-changes/1-22-deprecations.md` (836 linhas)
 - [x] `release/breaking-changes/2-10-deprecations.md` (658 linhas)
@@ -635,6 +636,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `release/breaking-changes/add-showAutocorrectionPromptRect.md` (108 linhas)
 - [x] `release/breaking-changes/android-14-nonlinear-text-scaling-migration.md` (83 linhas)
 - [x] `release/breaking-changes/android-activity-control-surface-attach.md` (145 linhas)
+- [ ] `release/breaking-changes/android-build-tool-minimum-versions.md` (327 linhas)
 - [x] `release/breaking-changes/android-java-gradle-migration-guide.md` (146 linhas)
 - [x] `release/breaking-changes/android-kitkat-deprecation.md` (32 linhas)
 - [x] `release/breaking-changes/android-large-screens-restrictions-ignored.md` (58 linhas)
@@ -691,6 +693,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `release/breaking-changes/flutter-driver-migration.md` (307 linhas)
 - [x] `release/breaking-changes/flutter-generate-i10n-source.md` (110 linhas)
 - [x] `release/breaking-changes/flutter-gradle-plugin-apply.md` (291 linhas)
+- [ ] `release/breaking-changes/flutter-gradle-plugin-variant-api.md` (587 linhas)
 - [x] `release/breaking-changes/flutter-lints-package.md` (136 linhas)
 - [x] `release/breaking-changes/flutter-memory-allocations.md` (54 linhas)
 - [x] `release/breaking-changes/flutter-plugins-configuration.md` (159 linhas)
@@ -707,7 +710,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `release/breaking-changes/image-filter-blur-tilemode.md` (88 linhas)
 - [x] `release/breaking-changes/image-provider-load-buffer.md` (134 linhas)
 - [x] `release/breaking-changes/imagecache-large-images.md` (103 linhas)
-- [x] `release/breaking-changes/index.md` (556 linhas)
+- [x] `release/breaking-changes/index.md` (560 linhas)
 - [x] `release/breaking-changes/input-decoration-collapsed.md` (78 linhas)
 - [x] `release/breaking-changes/insert-content-text-input-client.md` (102 linhas)
 - [x] `release/breaking-changes/integration-test-default-golden-comparator.md` (102 linhas)
@@ -726,7 +729,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `release/breaking-changes/material-localized-strings.md` (93 linhas)
 - [x] `release/breaking-changes/material-state.md` (119 linhas)
 - [x] `release/breaking-changes/material-theme-system-updates.md` (79 linhas)
-- [x] `release/breaking-changes/material-ui-and-cupertino-ui.md` (372 linhas)
+- [x] `release/breaking-changes/material-ui-and-cupertino-ui.md` (507 linhas)
 - [x] `release/breaking-changes/menus-text-style.md` (208 linhas)
 - [x] `release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers.md` (416 linhas)
 - [x] `release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors.md` (292 linhas)
@@ -854,7 +857,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `release/release-notes/release-notes-3.7.0.md` (939 linhas)
 - [x] `release/release-notes/release-notes-archive.md` (28 linhas)
 
-### `tools/devtools/release-notes` (62/62)
+### `tools/devtools/release-notes` (62/63)
 
 - [x] `tools/devtools/release-notes/index.md` (29 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.10.0.md` (49 linhas)
@@ -914,6 +917,7 @@ Prioridade: primeiro as páginas **traduzidas cujo inglês mudou** (aparecem em
 - [x] `tools/devtools/release-notes/release-notes-2.60.0.md` (61 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.61.0.md` (109 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.62.0.md` (43 linhas)
+- [ ] `tools/devtools/release-notes/release-notes-2.63.0.md` (102 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.7.0.md` (71 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.8.0.md` (100 linhas)
 - [x] `tools/devtools/release-notes/release-notes-2.9.1.md` (42 linhas)

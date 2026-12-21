@@ -157,7 +157,7 @@ Seu shader deve especificar este construtor para aceitar esses valores (por exem
 `sampler2D` e um `vec2`), mas você não deve defini-los a partir do seu código Dart.
 
 Ao direcionar OpenGLES, as coordenadas y da textura serão invertidas, portanto o
-shader de fragmento deve desempenhar as UVs ao fazer amostragem de texturas fornecidas pelo
+shader de fragmento deve desinverter as UVs ao fazer amostragem de texturas fornecidas pelo
 mecanismo.
 
 ```glsl
@@ -426,9 +426,9 @@ Da mesma forma, busque cada slot de uniform uma vez e reutilize-o,
 em vez de chamar `getUniformFloat` a cada quadro.
 
 Para um guia mais detalhado sobre como escrever shaders eficientes,
-confira [Escrevendo shaders eficientes][] no GitHub.
+confira [Escrevendo shaders eficientes][Writing efficient shaders] no GitHub.
 
-[Escrevendo shaders eficientes]: {{site.repo.flutter}}/blob/main/docs/engine/impeller/docs/shader_optimization.md
+[Writing efficient shaders]: {{site.repo.flutter}}/blob/main/docs/engine/impeller/docs/shader_optimization.md
 
 ## Outros recursos {:#other-resources}
 

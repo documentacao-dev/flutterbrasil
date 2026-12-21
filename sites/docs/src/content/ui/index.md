@@ -96,7 +96,7 @@ A tabela a seguir resume as diferenças entre esses pacotes:
 
 {:.table .table-striped}
 
-## Hello world
+## Olá, mundo {:#hello-world}
 
 O app Flutter mínimo simplesmente chama a função [`runApp()`][]
 com um widget:
@@ -137,7 +137,7 @@ O framework constrói esses widgets por sua vez até que o processo
 chegue ao fim em widgets que representam o [`RenderObject`][] subjacente,
 que computa e descreve a geometria do widget.
 
-## Basic widgets
+## Widgets básicos {:#basic-widgets}
 
 Flutter vem com um conjunto de widgets básicos poderosos,
 dos quais os seguintes são comumente usados:
@@ -282,7 +282,7 @@ que consiste em uma mensagem centralizada.
 
 Para mais informações, confira [Layouts][Layouts].
 
-## Using Material components
+## Usando componentes Material {:#using-material-components}
 
 Flutter fornece vários widgets que ajudam você a construir apps
 que seguem o Material Design. Um app Material começa com o
@@ -353,7 +353,7 @@ pode considerar ao projetar seus próprios widgets.
 
 Para mais informações, confira [widgets Material Components][Material Components widgets].
 
-## Handling gestures
+## Tratando gestos {:#handling-gestures}
 
 A maioria das aplicações inclui alguma forma de interação do usuário com o sistema.
 O primeiro passo na construção de uma aplicação interativa é detectar
@@ -411,7 +411,7 @@ que são acionados quando o usuário toca no widget.
 
 Para mais informações, confira [Gestos no Flutter][Gestures in Flutter].
 
-## Changing widgets in response to input
+## Alterando widgets em resposta a entradas {:#changing-widgets-in-response-to-input}
 
 Até agora, esta página usou apenas widgets stateless.
 Widgets stateless recebem argumentos do seu widget pai,
@@ -587,7 +587,7 @@ Para mais informações, confira:
 * [`StatefulWidget`][]
 * [`setState()`][]
 
-## Bringing it all together
+## Juntando tudo {:#bringing-it-all-together}
 
 O que segue é um exemplo mais completo que reúne
 esses conceitos: Uma aplicação hipotética de compras exibe vários
@@ -862,7 +862,7 @@ você não precisa escrever código separado para criar e
 atualizar widgets filhos. Em vez disso, você simplesmente implementa a função `build`,
 que lida com ambas as situações.
 
-## Responding to widget lifecycle events
+## Respondendo a eventos do ciclo de vida do widget {:#responding-to-widget-lifecycle-events}
 
 Após chamar [`createState()`][] no `StatefulWidget`,
 o framework insere o novo objeto de estado na árvore e
@@ -882,7 +882,7 @@ cancelar a inscrição de serviços de plataforma. Implementações de
 
 Para mais informações, confira [`State`][].
 
-## Keys
+## Chaves {:#keys}
 
 Use keys para controlar quais widgets o framework combina
 com outros widgets quando um widget reconstrói. Por padrão, o
@@ -912,7 +912,7 @@ preencher sua região visível:
 
 Para mais informações, confira a API [`Key`][].
 
-## Global keys
+## Chaves globais {:#global-keys}
 
 Use global keys para identificar exclusivamente widgets filhos.
 Global keys devem ser globalmente únicas em toda a

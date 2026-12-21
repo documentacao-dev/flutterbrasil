@@ -45,7 +45,7 @@ Além disso, saiba mais sobre a [cultura de inclusão][culture of inclusivity] e
   </a>
   <a class="card outlined-card" href="#contribute-code">
     <div class="card-header">
-      <span class="card-title">Contribute code</span>
+      <span class="card-title">Contribua com código</span>
     </div>
     <div class="card-content">
       <p>Contribua diretamente com o código que sustenta o Flutter.</p>
@@ -53,7 +53,7 @@ Além disso, saiba mais sobre a [cultura de inclusão][culture of inclusivity] e
   </a>
   <a class="card outlined-card" href="#write-documentation">
     <div class="card-header">
-      <span class="card-title">Write docs</span>
+      <span class="card-title">Escreva documentação</span>
     </div>
     <div class="card-content">
       <p>Melhore a experiência de aprendizado do Flutter escrevendo documentação.</p>
@@ -61,7 +61,7 @@ Além disso, saiba mais sobre a [cultura de inclusão][culture of inclusivity] e
   </a>
   <a class="card outlined-card" href="#triage-issues">
     <div class="card-header">
-      <span class="card-title">Triage issues</span>
+      <span class="card-title">Faça triagem de issues</span>
     </div>
     <div class="card-content">
       <p>Garanta que os contribuidores do Flutter possam causar o maior impacto.</p>
@@ -69,7 +69,7 @@ Além disso, saiba mais sobre a [cultura de inclusão][culture of inclusivity] e
   </a>
   <a class="card outlined-card" href="#strengthen-the-package-ecosystem">
     <div class="card-header">
-      <span class="card-title">Develop packages</span>
+      <span class="card-title">Desenvolva packages</span>
     </div>
     <div class="card-content">
       <p>Fortaleça o ecossistema de packages Dart e Flutter.</p>
@@ -77,7 +77,7 @@ Além disso, saiba mais sobre a [cultura de inclusão][culture of inclusivity] e
   </a>
   <a class="card outlined-card" href="#support-the-community">
     <div class="card-header">
-      <span class="card-title"><span>Support the community</span></span>
+      <span class="card-title"><span>Apoie a comunidade</span></span>
     </div>
     <div class="card-content">
       <p>Ajude outros desenvolvedores Flutter a se beneficiarem de sua experiência.</p>

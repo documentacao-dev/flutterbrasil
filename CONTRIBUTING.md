@@ -1,4 +1,4 @@
-<!-- ia-translated: true -->
+<!-- ia-translate: true -->
 
 Se você deseja contribuir para o projeto Flutter,
 ficamos felizes em ter sua ajuda! Qualquer pessoa pode contribuir, seja você novo no

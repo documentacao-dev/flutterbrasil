@@ -49,7 +49,7 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           # Mesma versão usada pelo upstream em .github/workflows/docs.yml.
-          sdk: 3.14.0-315.3.beta
+          sdk: 3.14.2
       - name: Buscar dependências
         run: dart pub get
       - name: Verificar excerpts

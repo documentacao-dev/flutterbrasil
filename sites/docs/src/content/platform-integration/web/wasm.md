@@ -154,29 +154,29 @@ Para saber mais sobre esses headers, confira
 Para tipos MIME de produção, pré-compressão, otimização de cold start e servir
 por CDN, consulte [Implantar WebAssembly em produção][deploy-wasm].
 
-#### Use multi-threaded mode with GPU workloads {:#multithreaded-rendering}
+#### Use o modo multithread com cargas de GPU {:#multithreaded-rendering}
 
-When `window.crossOriginIsolated` is `true`, Flutter runs its 2D WebAssembly
-rasterizer on a dedicated Web Worker with an `OffscreenCanvas` object.
-This setup offloads display-list rasterization from the browser main thread,
-while your Dart UI code continues to run on the main isolate.
+Quando `window.crossOriginIsolated` é `true`, o Flutter executa seu rasterizador
+2D de WebAssembly em um Web Worker dedicado, com um objeto `OffscreenCanvas`.
+Essa configuração tira a rasterização da display list da thread principal do
+navegador, enquanto o seu código de UI em Dart continua rodando no isolate principal.
 
-Keep the following behavior in mind for custom GPU or 3D workloads:
+Tenha em mente o seguinte comportamento para cargas de GPU ou 3D personalizadas:
 
-- **Custom GPU contexts stay on their host thread**:
-  WebGL2 or WebGPU work that your app runs on its own `<canvas>` element or
-  `OffscreenCanvas` object executes on the thread where you create that context.
-  That context still shares the browser's
-  underlying GPU command queue with Flutter.
-- **Per-frame `ImageBitmap` imports cross worker boundaries**:
-  In multi-threaded mode, importing a new `ImageBitmap` object every frame with
-  `ui_web.createImageFromImageBitmap` or `ui_web.createImageFromTextureSource`
-  transfers handles across Web Worker `postMessage` boundaries.
-  To avoid per-frame texture copies in full-viewport 3D scenes,
-  composite a DOM `<canvas>` element with an `HtmlElementView` widget.
-  Alternatively, force single-threaded WebAssembly rendering by setting the
-  `forceSingleThreadedSkwasm` option to `true` in
-  [Flutter web app initialization][force-st-wasm].
+- **Contextos de GPU personalizados permanecem na thread hospedeira**:
+  o trabalho de WebGL2 ou WebGPU que seu app executa no próprio elemento `<canvas>` ou
+  objeto `OffscreenCanvas` roda na thread em que você cria esse contexto.
+  Esse contexto ainda compartilha com o Flutter a
+  fila de comandos da GPU do navegador.
+- **Importações de `ImageBitmap` por frame cruzam fronteiras de worker**:
+  No modo multithread, importar um novo objeto `ImageBitmap` a cada frame com
+  `ui_web.createImageFromImageBitmap` ou `ui_web.createImageFromTextureSource`
+  transfere handles pelas fronteiras de `postMessage` dos Web Workers.
+  Para evitar cópias de textura por frame em cenas 3D de viewport inteira,
+  componha um elemento DOM `<canvas>` com um widget `HtmlElementView`.
+  Como alternativa, force a renderização WebAssembly single-thread definindo a
+  opção `forceSingleThreadedSkwasm` como `true` na
+  [inicialização do app Flutter web][force-st-wasm].
 
 [coep]: https://developer.chrome.com/blog/coep-credentialless-origin-trial
 [deploy-wasm]: /deployment/web#deploy-webassembly-in-production

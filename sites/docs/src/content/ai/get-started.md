@@ -61,24 +61,23 @@ oficiais e configurar as ferramentas para o desenvolvimento Flutter.
 
 <Tab name="Antigravity">
 
-O [Antigravity](
+O [Antigravity](https://antigravity.google/) é uma plataforma de desenvolvimento agêntico do Google, disponível como app de desktop, CLI (`agy`) e extensões para VS Code e outros editores.
+
+Instale o [plugin oficial de Dart e Flutter](
 https://antigravity.google/docs/build-with-google/#dart-and-flutter)
-é uma plataforma de desenvolvimento agêntico do Google que inclui o Antigravity
-IDE, extensões de IDE (para VS Code e outros editores) e o Antigravity CLI.
+do [Plugin Marketplace](https://antigravity.google/docs/marketplace).
+Ele reúne as skills de Flutter e Dart, as regras de hot reload, o agente de acessibilidade do Flutter e o servidor MCP do Dart e Flutter.
+Os plugins instalados são sincronizados entre o app de desktop, a CLI e as extensões de IDE, então você só precisa instalar o plugin uma vez.
 
-**Antigravity IDE e extensões**
+**Antigravity App**
 
-Equipe o Antigravity IDE ou a extensão do Antigravity (como no VS Code)
-com as ferramentas oficiais do Dart e do Flutter:
+Adicione o plugin pelo Marketplace:
 
-1. Abra **Settings** no Antigravity clicando no ícone de engrenagem ou pressionando
-   <kbd class="special-key">Cmd/Ctrl</kbd> + <kbd>,</kbd>.
-1. Clique na aba **Customizations**.
-1. Na seção **Build with Google Plugins**, clique em **Customize**.
-1. Clique em **Download** ao lado da integração **Dart and Flutter**.
+1. Na barra lateral esquerda, clique em **Plugins**.
+1. Pesquise por **Dart and Flutter**.
+1. Clique em **+** ao lado do plugin (ou abra o card e clique em **Add**).
 
-Para verificar a instalação, abra o painel **Agent**
-(<kbd class="special-key">Cmd/Ctrl</kbd> + <kbd>L</kbd>) e pergunte ao agente:
+Para verificar a instalação, inicie uma nova conversa e pergunte ao agente:
 
 ```text
 Summarize the Dart and Flutter tools and skills available in this project.
@@ -87,30 +86,20 @@ Summarize the Dart and Flutter tools and skills available in this project.
 **Antigravity CLI**
 
 O Antigravity CLI é executado com o comando `agy` no seu terminal.
+Se você ainda não fez login, execute `agy` uma vez para autenticar no seu navegador.
 
-1. Configure o servidor MCP do Dart e Flutter no arquivo `.agents/mcp_config.json`
-   do seu projeto (ou globalmente em
-   `~/.gemini/config/mcp_config.json`):
+Instale e verifique o plugin pelo terminal:
 
-   ```json
-   {
-     "mcpServers": {
-       "dart": {
-         "command": "dart",
-         "args": ["mcp-server"]
-       }
-     }
-   }
-   ```
-
-1. Instale as skills oficiais de Flutter e Dart no seu workspace:
+1. Instale o plugin de Dart e Flutter:
 
    ```bash
-   # Install Flutter skills
-   npx skills add flutter/agent-plugins --skill '*' --agent universal --yes
+   agy plugin install flutter@antigravity-plugins-official
+   ```
 
-   # Install Dart skills
-   npx skills add dart-lang/skills --skill '*' --agent universal --yes
+1. Verifique se o plugin está instalado e habilitado:
+
+   ```bash
+   agy plugin list
    ```
 
 1. Inicie uma sessão interativa na raiz do seu projeto:
@@ -118,6 +107,25 @@ O Antigravity CLI é executado com o comando `agy` no seu terminal.
    ```bash
    agy
    ```
+
+**Extensões do Antigravity**
+
+As extensões do Antigravity para VS Code, Visual Studio, Eclipse, IDEs da JetBrains,
+Android Studio, Zed e Xcode detectam automaticamente os plugins instalados
+pelo app ou pela CLI do Antigravity.
+
+Nas extensões para VS Code, Visual Studio e Eclipse, você também pode instalar
+o plugin pelo painel do Antigravity:
+
+1. Abra a barra lateral dentro do painel do Antigravity e clique em **Plugins**.
+1. Pesquise por **Dart and Flutter**.
+1. Clique em **+** ao lado do plugin (ou abra o card e clique em **Add**).
+
+Para verificar a instalação, inicie uma nova conversa e pergunte ao agente:
+
+```text
+Summarize the Dart and Flutter tools and skills available in this project.
+```
 
 </Tab>
 
@@ -128,19 +136,27 @@ da Anthropic que roda no seu terminal.
 
 **Instale o plugin oficial**
 
-Equipe o Claude Code com as skills oficiais de Flutter e Dart e a configuração MCP:
+Equipe o Claude Code com as skills oficiais de Flutter e Dart e a configuração MCP
+instalando o [plugin Dart and Flutter](
+https://claude.com/marketplace/plugins/dart-and-flutter)
+do Claude Marketplace:
 
-1. Adicione o marketplace de plugins do Claude Code:
+```bash
+claude plugin install dart-and-flutter@anthropic-plugin-directory
+```
 
-   ```bash
-   claude plugin marketplace add flutter/agent-plugins
-   ```
+O código-fonte do plugin está disponível no repositório
+[`flutter/agent-plugins`](https://github.com/flutter/agent-plugins).
 
-1. Instale o plugin de Flutter e Dart:
+:::note
+Se você já instalou o plugin pelo marketplace `flutter/agent-plugins`,
+remova essa versão para evitar ter duas cópias do plugin:
 
-   ```bash
-   claude plugin install dart-flutter@dart-flutter
-   ```
+```bash
+claude plugin uninstall dart-flutter@dart-flutter
+claude plugin marketplace remove dart-flutter
+```
+:::
 
 **Configure as regras do agente**
 
@@ -156,7 +172,7 @@ ao arquivo `CLAUDE.md` do seu projeto.
 Verifique se o plugin está ativo no Claude Code:
 
 ```bash
-claude plugin marketplace list
+claude plugin list
 ```
 
 </Tab>
@@ -341,3 +357,8 @@ para o arquivo de configuração do seu assistente.
   https://developers.google.com/knowledge/mcp).
 * Para explorar os plugins oficiais, confira o repositório
   [flutter/agent-plugins](https://github.com/flutter/agent-plugins).
+* Para equipar seu agente com os serviços do Firebase, como Cloud Firestore,
+  Authentication e Firebase AI Logic, instale as skills do repositório
+  [firebase/agent-skills](https://github.com/firebase/agent-skills)
+  junto com as skills de Flutter e Dart. Para saber mais, confira
+  [skills de agente do Firebase](https://firebase.google.com/docs/ai-assistance/agent-skills).

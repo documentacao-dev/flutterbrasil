@@ -193,7 +193,9 @@ de design a partir do contexto
 (como `Theme.of(context)` ou `MaterialLocalizations.of(context)`)
 continuem funcionando corretamente.
 
-No entanto, a ponte de compatibilidade não consegue resolver incompatibilidades de tipos
+##### Acoplamento na assinatura da API {:#api-signature-coupling}
+
+A ponte de compatibilidade não consegue resolver incompatibilidades de tipos
 quando uma dependência expõe, aceita ou retorna tipos do SDK do framework
 em suas assinaturas públicas de API (por exemplo, ao passar um
 `FloatingActionButtonLocation`, `ColorScheme` ou `TextTheme` como parâmetro
@@ -203,6 +205,67 @@ valores de `package:flutter/material.dart` não podem ser atribuídos a parâmet
 que esperam tipos de `package:material_ui`.
 Dependências com acoplamento na assinatura da API devem ser migradas para o
 pacote independente antes que o seu app possa passar tipos modernos para elas.
+
+##### Widgets ancestrais ausentes {:#missing-ancestor-widgets}
+
+A ponte também não fornece os widgets ancestrais que
+alguns widgets não migrados procuram na árvore.
+Depois da migração, o `Material`, o `Scaffold` e o `ScaffoldMessenger` do seu app
+vêm de `package:material_ui`, não de `package:flutter/material.dart`.
+Como o Dart trata essas classes como distintas, os widgets não migrados não conseguem
+encontrar esses ancestrais:
+
+* `Material`: exigido por widgets não migrados, como `InkWell`,
+  `InkResponse`, `ListTile` e `TextField`.
+* `Scaffold`: exigido por código não migrado que chama `Scaffold.of`.
+* `ScaffoldMessenger`: exigido por código não migrado que chama
+  `ScaffoldMessenger.of`.
+
+Por exemplo, uma dependência que cria um `InkWell` a partir de
+`package:flutter/material.dart` falha no modo debug com o erro
+"No Material widget found", mesmo com a ponte no lugar.
+
+Para contornar um `Material` ancestral ausente, envolva o widget não migrado
+em um `Material` transparente de `package:flutter/material.dart`:
+
+```dart
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy;
+import 'package:material_ui/material_ui.dart';
+import 'package:some_legacy_package/some_legacy_package.dart';
+
+// ...
+legacy.Material(
+  type: legacy.MaterialType.transparency,
+  child: LegacyPackageWidget(),
+)
+```
+
+Envolva cada widget não migrado individualmente, em vez de envolver o app inteiro.
+Widgets não migrados desenham os efeitos de tinta no `Material` mais próximo
+de `package:flutter/material.dart`.
+Se esse `Material` estiver acima do app, superfícies opacas entre ele e
+o widget, como o fundo de um `Scaffold`, cobrem esses efeitos.
+
+Não há uma solução pronta para `Scaffold.of` ou `ScaffoldMessenger.of`.
+Envolver o widget em um `Scaffold` legado cria um scaffold separado
+em vez de se conectar ao `Scaffold` do seu app.
+Também não fornece um `ScaffoldMessenger`, então `ScaffoldMessenger.of` continua falhando.
+Envolver o widget em um `ScaffoldMessenger` legado também não ajuda,
+porque ele só consegue mostrar snack bars e banners em
+`Scaffold`s legados, não no `Scaffold` do `material_ui` do seu app.
+Em vez disso, atualize para uma versão da dependência que
+use `package:material_ui`.
+
+:::warning
+Teste suas telas migradas no modo debug.
+A maioria das checagens de ancestral ausente, como "No Material widget found" e
+"No ScaffoldMessenger widget found", são asserções de debug que builds de release
+ignoram.
+Em builds de release, um widget afetado muitas vezes não falha até que o usuário
+interaja com ele, lançando um erro genérico
+"Null check operator used on a null value" ao tocar.
+:::
 
 ### Localizações desacopladas {:#decoupled-localizations}
 
@@ -271,23 +334,26 @@ CupertinoApp(
 
 #### Apps que usam gen-l10n {:#apps-that-use-gen-l10n}
 
-No Flutter 3.50, o `flutter gen-l10n` ainda importa
-`package:flutter_localizations/flutter_localizations.dart` no
-`app_localizations.dart` e monta
-`AppLocalizations.localizationsDelegates` com os delegates depreciados.
+A partir do Flutter 3.50.2 ([PR 194500][PR 194500]), o `flutter gen-l10n` verifica as
+dependências do seu `pubspec.yaml` e gera
+`AppLocalizations.localizationsDelegates` usando `material_ui` ou
+`cupertino_ui` automaticamente.
+Depois de migrar as dependências, execute novamente o `flutter gen-l10n` (ou o
+`flutter pub get`) para regenerar o `app_localizations.dart`.
 
-Em apps que usam `material_ui` ou `cupertino_ui`, isso causa dois problemas:
+No Flutter 3.50.0 e 3.50.1, o `flutter gen-l10n` ainda importa
+`package:flutter_localizations/flutter_localizations.dart` e monta
+`AppLocalizations.localizationsDelegates` com os delegates depreciados
+([Issue 191072][Issue 191072]).
+Em apps que usam `material_ui` ou `cupertino_ui`, isso causa avisos
+`deprecated_member_use` no arquivo gerado.
+Idiomas diferentes do inglês também falham em tempo de execução se você usar
+`AppLocalizations.localizationsDelegates`, porque `MaterialApp` e
+`CupertinoApp` usam delegates padrão somente em inglês.
 
-* O `flutter analyze` reporta avisos `deprecated_member_use` no
-  arquivo gerado.
-* Os delegates depreciados não fornecem o `MaterialLocalizations` do
-  `material_ui` nem o `CupertinoLocalizations` do `cupertino_ui`.
-  O inglês continua funcionando, porque `MaterialApp` e `CupertinoApp` usam
-  delegates padrão somente em inglês, mas outros idiomas falham em tempo de
-  execução se você usar `AppLocalizations.localizationsDelegates`.
-
-Até que a [Issue 191072][Issue 191072] ([PR 194500][PR 194500]) chegue a uma
-versão estável, você pode contornar os dois problemas:
+Atualize para o Flutter 3.50.2 ou posterior para resolver os dois problemas.
+Se não puder atualizar agora, você pode contorná-los no
+Flutter 3.50.0 e 3.50.1:
 
 1.  Em vez de `AppLocalizations.localizationsDelegates`,
     monte a lista de delegates com `AppLocalizations.delegate` e
@@ -317,8 +383,7 @@ versão estável, você pode contornar os dois problemas:
     header: '// ignore_for_file: deprecated_member_use'
     ```
 
-    Remova esse header quando você atualizar para uma versão do Flutter
-    que inclua a correção do `gen-l10n`.
+    Remova esse header quando você atualizar para o Flutter 3.50.2 ou posterior.
 
 ### Orientações para autores de pacotes {:#guidance-for-package-authors}
 
@@ -328,6 +393,76 @@ uma quebra de compatibilidade para os consumidores que não atualizaram suas dep
 Embora os símbolos e os nomes das classes permaneçam os mesmos,
 eles passam a ser referenciados a partir de uma biblioteca totalmente nova.
 Trate essa migração como um incremento de versão principal do seu pacote.
+
+No seu changelog, aponte os desenvolvedores que ainda não migraram para
+[Usando dependências migradas em um app não migrado][Using migrated dependencies in an unmigrated app].
+
+### Usando dependências migradas em um app não migrado {:#using-migrated-dependencies-in-an-unmigrated-app}
+
+Se o seu app ainda usa `package:flutter/material.dart` e você atualiza uma
+dependência para uma versão que usa `package:material_ui`,
+os widgets da dependência não encontram o `MaterialLocalizations`, o `Theme`
+ou os widgets ancestrais que o seu app fornece.
+As duas bibliotecas definem classes Dart separadas, e
+`MaterialUiCompatibilityBridge` só funciona em um app migrado, então
+ele não ajuda nessa direção.
+
+Você pode encontrar os seguintes problemas:
+
+* **Localizações ausentes**:
+  qualquer widget ou função do `material_ui` (como `showDialog`) que chame
+  `MaterialLocalizations.of` falha.
+  Builds de debug reportam um erro "No MaterialLocalizations found".
+  Builds de release ignoram essa checagem e lançam um erro genérico
+  "Null check operator used on a null value".
+* **Tema padrão**:
+  widgets do `material_ui` ignoram o tema do seu app e usam o tema padrão
+  claro do Material 3.
+  Nenhum erro é reportado, então cores, formas e estilos de texto podem
+  entrar em conflito com o seu app sem aviso (especialmente no modo escuro).
+* **Widgets ancestrais ausentes**:
+  widgets `material_ui` inline, como `InkWell`, `ListTile` e `TextField`,
+  não encontram um ancestral `Material`, e chamadas a `Scaffold.of` ou
+  `ScaffoldMessenger.of` não encontram o `Scaffold` ou o
+  `ScaffoldMessenger` legados do seu app.
+
+Se uma dependência só mostra a UI condicionalmente
+(como um aviso de atualização ou um diálogo de erro),
+essas falhas são fáceis de passar despercebidas nos testes.
+
+Para corrigir isso por completo, [migre o seu app](#migration-guide)
+ou permaneça na versão principal anterior da dependência até estar pronto.
+Se você precisar atualizar a dependência antes de migrar o seu app,
+pode evitar o crash de localização adicionando os delegates de localização do
+`material_ui` ao seu `MaterialApp`.
+Adicione o `material_ui` com `flutter pub add material_ui`,
+depois importe-o com um prefixo para evitar conflitos com
+`package:flutter/material.dart`:
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart' as material_ui;
+
+// ...
+MaterialApp(
+  localizationsDelegates: [
+    // List the delegates your app already uses first.
+    ...material_ui.GlobalMaterialLocalizations.delegates,
+  ],
+  // ...
+);
+```
+
+Este contorno só evita o crash de localização.
+Widgets da dependência migrada ainda usam o tema padrão do `material_ui`,
+e widgets que procuram um ancestral `Material`, `Scaffold` ou `ScaffoldMessenger`
+continuam falhando até você migrar o seu app.
+
+Se o seu app usa `CupertinoApp` de `package:flutter/cupertino.dart`
+e uma dependência migra para `package:cupertino_ui`,
+o mesmo descompasso se aplica a `CupertinoLocalizations` e `CupertinoTheme`.
+Use `GlobalCupertinoLocalizations.delegates` de `package:cupertino_ui`
+como o equivalente do contorno de localização.
 
 ## Linha do tempo {:#timeline}
 
@@ -368,5 +503,6 @@ Mudanças relacionadas em `package:material_ui`:
 [PR 194500]: {{site.repo.flutter}}/pull/194500
 [`package:cupertino_ui`]: {{site.pub-pkg}}/cupertino_ui
 [`package:material_ui`]: {{site.pub-pkg}}/material_ui
+[Using migrated dependencies in an unmigrated app]: #using-migrated-dependencies-in-an-unmigrated-app
 [Flutter's Material and Cupertino code freeze]: {{site.main-url}}/blog/flutters-material-and-cupertino-code-freeze
 [What's new in Flutter 3.47]: {{site.main-url}}/blog/whats-new-in-flutter-3-47

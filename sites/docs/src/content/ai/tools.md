@@ -58,6 +58,9 @@ As skills usam **divulgação progressiva** para economizar o contexto do modelo
 * [**dart-lang/skills**](https://github.com/dart-lang/skills): oferece skills
   para desenvolvimento Dart, incluindo criação de testes unitários, resolução de dependências
   e correção de análise estática.
+* [**firebase/agent-skills**](https://github.com/firebase/agent-skills): oferece skills
+  multiplataforma do Firebase (incluindo suporte a Flutter) para Cloud Firestore,
+  Authentication, Security Rules e Firebase AI Logic.
 
 ### Garantia de qualidade e lint {:#quality-assurance-and-linting}
 

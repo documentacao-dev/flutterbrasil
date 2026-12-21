@@ -66,6 +66,7 @@
       { "source": "/ai/best-practices/developer-experience", "destination": "/ai/get-started", "type": 301 },
       { "source": "/ai/evals", "destination": "/ai/tools", "type": 301 },
       { "source": "/ai/evals/:rest*", "destination": "/ai/tools", "type": 301 },
+      { "source": "/ai/flutter-bench", "destination": "https://flutter.dev/flutterbench", "type": 301 },
       { "source": "/android-release", "destination": "/deployment/android", "type": 301 },
       { "source": "/animations", "destination": "/ui/animations", "type": 301 },
       { "source": "/animations/:rest*", "destination": "/ui/animations/:rest*", "type": 301 },
@@ -336,8 +337,6 @@
       { "source": "/null-safety", "destination": "https://dartbrasil.dev/null-safety", "type": 301 },
       { "source": "/privacy", "destination": "https://www.google.com/intl/en/policies/privacy", "type": 301 },
       { "source": "/report-jank", "destination": "https://github.com/flutter/flutter/issues/74833", "type": 301 },
-      { "source": "/research-optout", "destination": "https://docs.google.com/forms/d/e/1FAIpQLSeG2Nhj0YQkr3m75P74Zb9G-v7zgNhAE9arCyig-a5B1A8uDw/viewform?usp=sf_link", "type": 301 },
-      { "source": "/research-signup", "destination": "https://docs.google.com/forms/d/e/1FAIpQLSe0i4De809KXVCdljGKrjMj3lxhuzbuFKCtY5PEQPCYtGxFMg/viewform?usp=sf_link", "type": 301 },
       { "source": "/resources/design-principles", "destination": "https://github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md", "type": 301 },
       { "source": "/style-guide*", "destination": "https://github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md", "type": 301 },
       { "source": "/youtube", "destination": "https://youtube.com/@flutterdev", "type": 301 },
@@ -986,6 +985,13 @@
         "source": "/f/*.json",
         "headers": [
           {"key": "Access-Control-Allow-Origin", "value": "*"}
+        ]
+      },
+      {
+        "source": "/assets/dartpad/*.tar.gz",
+        "headers": [
+          { "key": "Access-Control-Allow-Origin", "value": "*" },
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
         ]
       },
       {

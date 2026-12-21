@@ -1,4 +1,4 @@
-<!-- ia-translated: true -->
+<!-- ia-translate: true -->
 
 Se você deseja contribuir para o projeto Flutter,
 ficamos felizes em ter sua ajuda! Qualquer pessoa pode contribuir, seja você novo no
@@ -47,7 +47,6 @@ Outras maneiras de contribuir:
 * [Enviar PRs para docs.flutterbrasil.dev][doc-PRs]
 * [Nos siga no Twitter: @flutterdev](https://twitter.com/flutterdev/)
 * [Leia o blog do Flutter](https://blog.flutter.dev)
-* [Inscreva-se para futuros estudos de UX sobre Flutter](https://flutterbrasil.dev/research-signup)
 * [Participe do subreddit para acompanhar as últimas novidades da
    comunidade Flutter][reddit]
 * [Participe do Discord para se conectar com outros desenvolvedores

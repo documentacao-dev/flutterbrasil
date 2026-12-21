@@ -48,6 +48,14 @@ como input, layout e texto.
 
 <WidgetCatalogCategories />
 
+Combine `StreamBuilder` with `ListView.builder` to display streaming data
+in a scrollable list.
+For an end-to-end example that streams a collection from
+Cloud Firestore into a list, check out the
+[Persist data with Cloud Firestore][] recipe.
+
+[Persist data with Cloud Firestore]: /cookbook/persistence/firestore
+
 ## Widget of the Week
 
 Mais de 100 vídeos explicativos curtos de 1 minuto para

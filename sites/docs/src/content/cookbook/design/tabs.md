@@ -91,12 +91,8 @@ body: const TabBarView(
 ## Exemplo interativo {:#interactive-example}
 
 <?code-excerpt "lib/main.dart"?>
-```dartpad title="Exemplo prático de TabBar Flutter no DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Exemplo prático de TabBar Flutter no DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const TabBarDemo());

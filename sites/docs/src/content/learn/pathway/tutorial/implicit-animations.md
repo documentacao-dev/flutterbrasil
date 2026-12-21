@@ -15,7 +15,7 @@ precise gerenciar nenhum comportamento intermediário.
 title: O que você vai realizar
 items:
   - title: Descobrir animações implícitas no Flutter
-    icon: auto_awesome
+    icon: auto_awesome_motion
   - title: Animar mudanças de propriedades com AnimatedContainer
     icon: animation
   - title: Personalizar o tempo com duration e curves
@@ -204,7 +204,7 @@ subtitle: Aqui está um resumo do que você construiu e aprendeu nesta lição.
 completed: true
 items:
   - title: Descobriu animações implícitas
-    icon: auto_awesome
+    icon: auto_awesome_motion
     details: >-
       Animações implícitas são widgets que animam automaticamente
       mudanças em suas propriedades.

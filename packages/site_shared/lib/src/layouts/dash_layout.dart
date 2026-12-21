@@ -14,13 +14,87 @@ import '../utils/cache_busted_build_asset_url.dart';
 import '../utils/theme_script.dart';
 
 /// The base Jaspr Content layout for all sites.
+///
+/// Builds the `<head>` and `<body>` shell in [buildLayout] and [buildHead],
+/// resolving each `<head>` item according to its targets and resolution rules:
+///
+/// - **Title**
+///   - *Targets*: `<title>`, `meta[name="twitter:title"]`,
+///     `meta[property="og:title"]`
+///   - *Resolution*: Base title from `page.title ?? site.title` (trimmed).
+///     `twitter:title` and `og:title` use the base title directly; `<title>`
+///     appends ` | <titleBase>` when a base is resolved from
+///     `page.titleBase ?? titleBase ?? site.titleBase`.
+/// - **Description**
+///   - *Targets*: `meta[name="description"]`,
+///     `meta[name="twitter:description"]`, `meta[property="og:description"]`
+///   - *Resolution*: `page.description` (trimmed); omitted when null or empty.
+/// - **Robots**
+///   - *Targets*: `meta[name="robots"]`
+///   - *Resolution*: Emits `noindex` when `page.noindex` is `true` or `'true'`;
+///     otherwise omitted.
+/// - **Canonical & Page URL**
+///   - *Targets*: `link[rel="canonical"]`, `meta[property="og:url"]`
+///   - *Resolution*: `canonical` is omitted if `page.canonical` is `false` or
+///     `'false'`; if `page.canonical` is a non-empty string, it is resolved
+///     against `site.url`; otherwise defaults to the absolute page URL unless
+///     `noindex` is set (then omitted). `og:url` uses the resolved canonical
+///     URL if present, falling back to the absolute page URL.
+/// - **Alternate JSON**
+///   - *Targets*: `link[rel="alternate"][type="application/json"]`
+///   - *Resolution*: `page.alternateJson` (trimmed); omitted when null or
+///     empty.
+/// - **Client Redirect**
+///   - *Targets*: Inline `<script>` (`window.location.replace(...)`)
+///   - *Resolution*: `page.redirectTo`; omitted when null or empty.
+/// - **Icons**
+///   - *Targets*: `link[rel="icon"]`, `link[rel="apple-touch-icon"]`
+///   - *Resolution*: Always emits [iconUrl] (`64x64`) and [iconUrlApple]
+///     (unsized); optionally emits [iconUrlApple152] (`152x152`),
+///     [iconUrlApple180] (`180x180`), and [iconUrlApple167] (`167x167`) when
+///     non-null. All URLs pass through [resolveAssetUrl].
+/// - **Social Image & Card**
+///   - *Targets*: `meta[name="twitter:card"]`, `meta[name="twitter:site"]`,
+///     `meta[name="twitter:image"]`, `meta[name="twitter:image:alt"]`,
+///     `meta[property="og:image"]`, `meta[property="og:image:alt"]`
+///   - *Resolution*: Page image takes the first non-empty string from
+///     `page.socialImage` -> `page.coverImage.url` -> `page.image`, falling
+///     back to [resolveAssetUrl] on [twitterDefaultImageUrl], then resolved
+///     against `site.url`. `twitter:card` is `summary_large_image` when a page
+///     image is set, else `summary`. `twitter:site` uses [twitterSiteTag].
+///     `og:image` is always emitted; `twitter:image` is omitted when no page
+///     image is set and [omitDefaultTwitterImage] is `true`. Alt text
+///     (`twitter:image:alt`, `og:image:alt`) is omitted when `page.socialImage`
+///     is set, otherwise uses `page.coverImage.alt` if non-empty.
+/// - **Fonts & Stylesheets**
+///   - *Targets*: `link[rel="preconnect"]`, `link[rel="stylesheet"]`
+///   - *Resolution*: Preconnects to Google Fonts and `www.gstatic.com`, then
+///     emits [fontUrls] and cache-busted [stylesUrl].
+/// - **Scripts & Speculation Rules**
+///   - *Targets*: `<script>`, `<script type="speculationrules">`,
+///     `link[rel="prefetch"]`
+///   - *Resolution*: Emits per-page `page.js` entries (`{url, defer}`), [buildExtraHead], the
+///     `lite-youtube` module script, and speculation rules plus prefetch
+///     fallback links from [speculationUrls].
 abstract class DashLayout implements PageLayout {
   const DashLayout();
 
   @override
-  String get name;
+  Pattern get name;
 
-  List<String> get defaultBodyClasses => [];
+  List<String> get defaultBodyClasses => const [];
+
+  /// Whether pages using this layout support switching to a dark theme.
+  ///
+  /// When `true`, the saved theme preference is applied before the page paints.
+  bool get supportsDarkMode => true;
+
+  /// Whether to render the `#skip-to-main` link at the top of `<body>`.
+  bool get includeSkipToMain => true;
+
+  /// Whether to omit the `twitter:image` meta tag when no page-specific
+  /// social image (`socialImage`, `coverImage.url`, or `image`) is set.
+  bool get omitDefaultTwitterImage => false;
 
   String? get titleBase => null;
   String get siteHost;
@@ -32,6 +106,13 @@ abstract class DashLayout implements PageLayout {
   String? get iconUrlApple180 => null;
   String get twitterSiteTag;
   String get twitterDefaultImageUrl;
+
+  /// Resolves a build-time asset URL (such as an icon or default sharing image)
+  /// using the active [BuildContext].
+  ///
+  /// Subclasses that hash or transform assets via `BuildContext` can override
+  /// this to resolve paths dynamically.
+  String resolveAssetUrl(BuildContext context, String url) => url;
 
   /// Returns page-specific URLs to eagerly speculate on, in addition to
   /// the document-level rules that match all internal links.
@@ -46,9 +127,6 @@ abstract class DashLayout implements PageLayout {
   /// Override this to add, remove, or replace site-level font resources.
   List<String> get fontUrls => const [
     'https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..72,400..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap',
-    'https://fonts.googleapis.com/css2?'
-        'family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0'
-        '&display=block',
   ];
 
   /// The stylesheet URL for the site's built styles.
@@ -56,7 +134,8 @@ abstract class DashLayout implements PageLayout {
 
   Iterable<Component> buildExtraHead(Page page) => const [];
 
-  Iterable<Component> _buildHead(Page page) {
+  @mustCallSuper
+  Iterable<Component> buildHead(Page page) {
     final pageData = page.data.page;
     final siteData = page.data.site;
 
@@ -66,12 +145,34 @@ abstract class DashLayout implements PageLayout {
     }
     final siteBaseUrl = Uri.parse(siteUrl);
 
-    final pageTitle = (pageData['title'] ?? siteData['title']) as String;
-    final pageDescription = pageData['description'] as String?;
-    final pageImage = pageData['image'] as String?;
+    final pageTitle = ((pageData['title'] ?? siteData['title']) as String)
+        .trim();
+    final pageDescription = (pageData['description'] as String?)?.trim();
+    final coverImage = pageData['coverImage'];
+    final coverImageUrl = switch (coverImage) {
+      {'url': final String url} when url.isNotEmpty => url,
+      _ => null,
+    };
+    final explicitSocialImage = switch (pageData['socialImage']) {
+      final String url when url.isNotEmpty => url,
+      _ => null,
+    };
+    final fallbackImage = switch (pageData['image']) {
+      final String url when url.isNotEmpty => url,
+      _ => null,
+    };
+    final pageImage = explicitSocialImage ?? coverImageUrl ?? fallbackImage;
+    final socialImageAlt = switch (pageData) {
+      {'socialImage': final String url} when url.isNotEmpty => null,
+      {'coverImage': {'alt': final String alt}} when alt.isNotEmpty => alt,
+      _ => null,
+    };
 
-    final windowTitle = titleBase != null
-        ? '$pageTitle | $titleBase'
+    final resolvedTitleBase =
+        (pageData['titleBase'] ?? titleBase ?? siteData['titleBase'])
+            as String?;
+    final windowTitle = resolvedTitleBase != null
+        ? '$pageTitle | $resolvedTitleBase'
         : pageTitle;
 
     final noIndex =
@@ -86,61 +187,98 @@ abstract class DashLayout implements PageLayout {
       _ => noIndex ? null : pageUrl,
     };
     final socialPageUrl = canonicalUrl ?? pageUrl;
-    final socialImageUrl = _absoluteUrl(
-      siteBaseUrl,
-      pageImage ?? twitterDefaultImageUrl,
-    );
 
     return [
       Component.element(tag: 'title', children: [.text(windowTitle)]),
-      if (pageDescription case final String desc)
+      if (pageDescription case final String desc when desc.isNotEmpty)
         meta(name: 'description', content: desc),
 
       // Set indexing and canonical URL configuration.
       if (noIndex) const meta(name: 'robots', content: 'noindex'),
       if (canonicalUrl != null) link(rel: 'canonical', href: canonicalUrl),
+      if (pageData['alternateJson'] case final String alternateJson
+          when alternateJson.trim().isNotEmpty)
+        link(
+          rel: 'alternate',
+          type: 'application/json',
+          href: alternateJson.trim(),
+          attributes: const {'title': 'JSON'},
+        ),
       if (pageData['redirectTo'] case final String redirectTo
           when redirectTo.isNotEmpty)
         RawText('<script>window.location.replace("$redirectTo");</script>'),
 
-      // Set site icons.
-      link(rel: 'icon', href: iconUrl, attributes: {'sizes': '64x64'}),
-      link(rel: 'apple-touch-icon', href: iconUrlApple),
-      if (iconUrlApple152 case final url?)
-        link(
-          rel: 'apple-touch-icon',
-          href: url,
-          attributes: {'sizes': '152x152'},
-        ),
-      if (iconUrlApple180 case final url?)
-        link(
-          rel: 'apple-touch-icon',
-          href: url,
-          attributes: {'sizes': '180x180'},
-        ),
-      if (iconUrlApple167 case final url?)
-        link(
-          rel: 'apple-touch-icon',
-          href: url,
-          attributes: {'sizes': '167x167'},
-        ),
+      // Set site icons and social media metadata, resolving asset URLs with
+      // BuildContext when overridden by subclasses.
+      Builder(
+        builder: (context) {
+          final resolvedIconUrl = resolveAssetUrl(context, iconUrl);
+          final resolvedIconUrlApple = resolveAssetUrl(context, iconUrlApple);
+          final resolvedDefaultSocialImage = resolveAssetUrl(
+            context,
+            twitterDefaultImageUrl,
+          );
+          final socialImageUrl = _absoluteUrl(
+            siteBaseUrl,
+            pageImage ?? resolvedDefaultSocialImage,
+          );
 
-      // Set social media metadata.
-      meta(
-        name: 'twitter:card',
-        content: pageImage != null ? 'summary_large_image' : 'summary',
+          return .fragment([
+            link(
+              rel: 'icon',
+              href: resolvedIconUrl,
+              attributes: const {'sizes': '64x64'},
+            ),
+            link(rel: 'apple-touch-icon', href: resolvedIconUrlApple),
+            if (iconUrlApple152 case final url?)
+              link(
+                rel: 'apple-touch-icon',
+                href: resolveAssetUrl(context, url),
+                attributes: const {'sizes': '152x152'},
+              ),
+            if (iconUrlApple180 case final url?)
+              link(
+                rel: 'apple-touch-icon',
+                href: resolveAssetUrl(context, url),
+                attributes: const {'sizes': '180x180'},
+              ),
+            if (iconUrlApple167 case final url?)
+              link(
+                rel: 'apple-touch-icon',
+                href: resolveAssetUrl(context, url),
+                attributes: const {'sizes': '167x167'},
+              ),
+
+            meta(
+              name: 'twitter:card',
+              content: pageImage != null ? 'summary_large_image' : 'summary',
+            ),
+            meta(name: 'twitter:site', content: twitterSiteTag),
+            meta(name: 'twitter:title', content: pageTitle),
+            if (pageDescription case final String desc when desc.isNotEmpty)
+              meta(name: 'twitter:description', content: desc),
+            if (pageImage != null || !omitDefaultTwitterImage)
+              meta(name: 'twitter:image', content: socialImageUrl),
+            if (socialImageAlt != null)
+              meta(name: 'twitter:image:alt', content: socialImageAlt),
+
+            meta(attributes: {'property': 'og:title', 'content': pageTitle}),
+            if (pageDescription case final String desc when desc.isNotEmpty)
+              meta(attributes: {'property': 'og:description', 'content': desc}),
+            meta(attributes: {'property': 'og:url', 'content': socialPageUrl}),
+            meta(
+              attributes: {'property': 'og:image', 'content': socialImageUrl},
+            ),
+            if (socialImageAlt != null)
+              meta(
+                attributes: {
+                  'property': 'og:image:alt',
+                  'content': socialImageAlt,
+                },
+              ),
+          ]);
+        },
       ),
-      meta(name: 'twitter:site', content: twitterSiteTag),
-      meta(name: 'twitter:title', content: pageTitle),
-      if (pageDescription case final String desc)
-        meta(name: 'twitter:description', content: desc),
-      meta(name: 'twitter:image', content: socialImageUrl),
-
-      meta(attributes: {'property': 'og:title', 'content': pageTitle}),
-      if (pageDescription case final String desc)
-        meta(attributes: {'property': 'og:description', 'content': desc}),
-      meta(attributes: {'property': 'og:url', 'content': socialPageUrl}),
-      meta(attributes: {'property': 'og:image', 'content': socialImageUrl}),
 
       // Set site fonts and related preconnection information.
       const link(rel: 'preconnect', href: 'https://fonts.googleapis.com'),
@@ -189,6 +327,13 @@ abstract class DashLayout implements PageLayout {
   Component buildLayout(Page page, Component child) {
     final pageData = page.data.page;
     final bodyClass = pageData['bodyClass'] as String?;
+    final bodyTags = pageData['bodyTags'] as String?;
+    final classes = [
+      if (bodyClass != null && bodyClass.isNotEmpty) bodyClass,
+      if (bodyTags != null && bodyTags.isNotEmpty)
+        ...bodyTags.split(' ').where((t) => t.isNotEmpty),
+      ...defaultBodyClasses,
+    ];
 
     return Component.element(
       tag: 'html',
@@ -202,23 +347,24 @@ abstract class DashLayout implements PageLayout {
               name: 'viewport',
               content: 'width=device-width, initial-scale=1',
             ),
-            ..._buildHead(page),
+            ...buildHead(page),
           ],
         ),
         Component.element(
           tag: 'body',
-          classes: [?bodyClass, ...defaultBodyClasses].toClasses,
+          classes: classes.isEmpty ? null : classes.toClasses,
           children: [
             // The theme setting logic should remain before other scripts to
             // avoid a flash of the initial theme on load.
-            themeInitScript,
-            const a(
-              id: 'skip-to-main',
-              classes: 'filled-button',
-              href: '#site-content-title',
-              attributes: {'tabindex': '1'},
-              [.text('Skip to main content')],
-            ),
+            if (supportsDarkMode) themeInitScript,
+            if (includeSkipToMain)
+              const a(
+                id: 'skip-to-main',
+                classes: 'filled-button',
+                href: '#site-content-title',
+                attributes: {'tabindex': '1'},
+                [.text('Skip to main content')],
+              ),
             buildBody(page, child),
           ],
         ),
@@ -233,8 +379,8 @@ abstract class DashLayout implements PageLayout {
         (page.data.site['showBanner'] as bool?) ??
         false;
     if (showBanner) {
-      if (page.data['banner'] case final List<Object?> bannerData) {
-        return DashBanner(BannerContent.fromList(bannerData));
+      if (page.data['banner'] case final Map<Object?, Object?> bannerData) {
+        return DashBanner(BannerContent.fromMap(bannerData));
       }
     }
 

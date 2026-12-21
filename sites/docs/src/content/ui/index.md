@@ -28,7 +28,7 @@ importar para seu app ou pacote.
 
 A biblioteca `widgets` (`package:flutter/widgets.dart`)
 fornece os blocos de construção fundamentais e neutros em estilo
-do framework Flutter. Ela inclui primitivas de layout (`Row,` `Column,` `Stack)`,
+do framework Flutter. Ela inclui primitivas de layout (`Row`, `Column`, `Stack`),
 modelos de interação (`GestureDetector`), controladores de animação
 e widgets básicos de apresentação (`CustomPaint`, `Image`, `RichText`).
 
@@ -62,7 +62,7 @@ cores dinâmicas, elevação, tipografia e feedback de interação
 * **Prototipagem rápida e desenvolvimento de funcionalidades:**
   O Material 3 fornece estruturas de tela pré-compostas
   (`Scaffold`, `AppBar`, `NavigationBar`) e controles interativos
-  (`ElevatedButton,` `FloatingActionButton,` `TextField,` `Dialog)`
+  (`ElevatedButton`, `FloatingActionButton`, `TextField`, `Dialog`)
   para que você não precise montá-los do zero.
 * **Aproveitando os temas do Material:**
   Quando você quer tirar proveito de `ColorScheme.fromSeed`,
@@ -96,18 +96,14 @@ A tabela a seguir resume as diferenças entre esses pacotes:
 
 {:.table .table-striped}
 
-## Hello world
+## Olá, mundo {:#hello-world}
 
 O app Flutter mínimo simplesmente chama a função [`runApp()`][]
 com um widget:
 
 <?code-excerpt "lib/main.dart"?>
-```dartpad title="Flutter Hello World hands-on example in DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Flutter Hello World hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -141,7 +137,7 @@ O framework constrói esses widgets por sua vez até que o processo
 chegue ao fim em widgets que representam o [`RenderObject`][] subjacente,
 que computa e descreve a geometria do widget.
 
-## Basic widgets
+## Widgets básicos {:#basic-widgets}
 
 Flutter vem com um conjunto de widgets básicos poderosos,
 dos quais os seguintes são comumente usados:
@@ -174,12 +170,8 @@ dos quais os seguintes são comumente usados:
 Abaixo estão alguns widgets simples que combinam esses e outros widgets:
 
 <?code-excerpt "lib/main_myappbar.dart"?>
-```dartpad title="Flutter combining widgets hands-on example in DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Flutter combining widgets hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 class MyAppBar extends StatelessWidget {
   const MyAppBar({required this.title, super.key});
@@ -290,7 +282,7 @@ que consiste em uma mensagem centralizada.
 
 Para mais informações, confira [Layouts][Layouts].
 
-## Using Material components
+## Usando componentes Material {:#using-material-components}
 
 Flutter fornece vários widgets que ajudam você a construir apps
 que seguem o Material Design. Um app Material começa com o
@@ -302,12 +294,8 @@ entre telas da sua aplicação. Usar o widget [`MaterialApp`][]
 é totalmente opcional, mas uma boa prática.
 
 <?code-excerpt "lib/main_tutorial.dart"?>
-```dartpad title="Flutter Material design hands-on example in DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Flutter Material design hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MaterialApp(title: 'Flutter Tutorial', home: TutorialHome()));
@@ -365,19 +353,15 @@ pode considerar ao projetar seus próprios widgets.
 
 Para mais informações, confira [widgets Material Components][Material Components widgets].
 
-## Handling gestures
+## Tratando gestos {:#handling-gestures}
 
 A maioria das aplicações inclui alguma forma de interação do usuário com o sistema.
 O primeiro passo na construção de uma aplicação interativa é detectar
 gestos de entrada. Veja como isso funciona criando um botão simples:
 
 <?code-excerpt "lib/main_mybutton.dart"?>
-```dartpad title="Flutter button hands-on example in DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Flutter button hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 class MyButton extends StatelessWidget {
   const MyButton({super.key});
@@ -427,7 +411,7 @@ que são acionados quando o usuário toca no widget.
 
 Para mais informações, confira [Gestos no Flutter][Gestures in Flutter].
 
-## Changing widgets in response to input
+## Alterando widgets em resposta a entradas {:#changing-widgets-in-response-to-input}
 
 Até agora, esta página usou apenas widgets stateless.
 Widgets stateless recebem argumentos do seu widget pai,
@@ -443,12 +427,8 @@ objetos `State`, que são então usados para manter estado.
 Considere este exemplo básico, usando o [`ElevatedButton`][] mencionado anteriormente:
 
 <?code-excerpt "lib/main_counter.dart"?>
-```dartpad title="Flutter state management hands-on example in DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Flutter state management hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 class Counter extends StatefulWidget {
   // This class is the configuration for the state.
@@ -531,12 +511,8 @@ O exemplo um pouco mais complexo a seguir mostra como
 isso funciona na prática:
 
 <?code-excerpt "lib/main_counterdisplay.dart"?>
-```dartpad title="Flutter Hello World hands-on example in DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Flutter counter display hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 class CounterDisplay extends StatelessWidget {
   const CounterDisplay({required this.count, super.key});
@@ -611,7 +587,7 @@ Para mais informações, confira:
 * [`StatefulWidget`][]
 * [`setState()`][]
 
-## Bringing it all together
+## Juntando tudo {:#bringing-it-all-together}
 
 O que segue é um exemplo mais completo que reúne
 esses conceitos: Uma aplicação hipotética de compras exibe vários
@@ -620,12 +596,8 @@ compras pretendidas. Comece definindo a classe de apresentação,
 `ShoppingListItem`:
 
 <?code-excerpt "lib/main_shoppingitem.dart"?>
-```dartpad title="Flutter complete shopping list item hands-on example in DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Flutter complete shopping list item hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 class Product {
   const Product({required this.name});
@@ -728,12 +700,8 @@ construídos anteriormente e aplica apenas as diferenças ao
 Aqui está um exemplo de widget pai que armazena estado mutável:
 
 <?code-excerpt "lib/main_shoppinglist.dart"?>
-```dartpad title="Flutter storing mutable state hands-on example in DartPad" run="true"
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+```dartpad title="Flutter storing mutable state hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
+import 'package:material_ui/material_ui.dart';
 
 class Product {
   const Product({required this.name});
@@ -894,7 +862,7 @@ você não precisa escrever código separado para criar e
 atualizar widgets filhos. Em vez disso, você simplesmente implementa a função `build`,
 que lida com ambas as situações.
 
-## Responding to widget lifecycle events
+## Respondendo a eventos do ciclo de vida do widget {:#responding-to-widget-lifecycle-events}
 
 Após chamar [`createState()`][] no `StatefulWidget`,
 o framework insere o novo objeto de estado na árvore e
@@ -914,7 +882,7 @@ cancelar a inscrição de serviços de plataforma. Implementações de
 
 Para mais informações, confira [`State`][].
 
-## Keys
+## Chaves {:#keys}
 
 Use keys para controlar quais widgets o framework combina
 com outros widgets quando um widget reconstrói. Por padrão, o
@@ -944,7 +912,7 @@ preencher sua região visível:
 
 Para mais informações, confira a API [`Key`][].
 
-## Global keys
+## Chaves globais {:#global-keys}
 
 Use global keys para identificar exclusivamente widgets filhos.
 Global keys devem ser globalmente únicas em toda a

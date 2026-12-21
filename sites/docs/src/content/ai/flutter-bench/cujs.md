@@ -4,7 +4,7 @@ title: Jornadas críticas do usuário no Flutter
 shortTitle: CUJs do Flutter
 description: >-
   Navegue pelo catálogo de jornadas críticas do usuário canônicas do Flutter e
-  do Dart, que as avaliações do FlutterBench testam.
+  do Dart, que as avaliações do Flutter Bench testam.
 bodyClass: wide-site-content
 showToc: false
 sitemap: false
@@ -23,7 +23,7 @@ Equipes de produto do Google tratam as CUJs como fonte de verdade:
 é por meio delas que as equipes alinham prioridades, definem roadmaps,
 medem a saúde do produto e muito mais.
 A equipe do Flutter usa as CUJs para derivar tarefas de avaliação e
-prompts para o FlutterBench.
+prompts para o [Flutter Bench][].
 
 O catálogo a seguir lista as CUJs da equipe do Flutter. Ele representa uma
 afirmação sobre o que importa no desenvolvimento com Flutter. Se a forma como
@@ -32,4 +32,5 @@ incompleta, e incentivamos [você a abrir uma issue com seu feedback][you to ope
 
 <CujIndex />
 
+[Flutter Bench]: https://flutter.dev/flutterbench
 [you to open an issue with your feedback]: https://github.com/flutter/evals/issues

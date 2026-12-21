@@ -73,16 +73,14 @@ Comece instalando o Flutter e configurando seu ambiente de desenvolvimento:
 
 <img src="/assets/images/docs/learn/beginner.jpg" alt="Dash cercada de pontos de interrogação, com ar curioso." class="image-wrapper learn-image-wrapper">
 
+## Depois da trilha {:#after-the-pathway}
 
+A trilha foca na UI do Flutter e no estado do lado do cliente.
+Quando você estiver pronto para armazenar dados na nuvem, autenticar usuários
+ou sincronizar entre dispositivos, conheça os seguintes recursos do Firebase:
 
-<Card title="Feedback" additional-classes="display-card">
-
-Estamos sempre buscando maneiras de melhorar a experiência de primeiros passos.
-Daqui para frente, planejamos adicionar mais recursos a esta seção do site.
-Adoraríamos saber o que você acha e o que gostaria de ver.
-
-Reserve um momento para compartilhar seu feedback com a gente.
-
-<a href="https://google.qualtrics.com/jfe/form/SV_6A9KxXR7XmMrNsy?page='index'" class="outlined-button">Deixar feedback</a>
-
-</Card>
+* [Firebase para Flutter](/data-and-backend/firebase):
+  conecte um app Flutter ao Firebase para autenticação, bancos de dados,
+  armazenamento e funções Dart serverless.
+* [Persista dados com o Cloud Firestore](/cookbook/persistence/firestore):
+  veja como ler, gravar e transmitir seus primeiros dados na nuvem.

@@ -195,6 +195,13 @@ Widget _buildTrailing(List<Contact> contacts, BuildContext context) {
 Este auxiliar cria o conteúdo trailing para cada item da lista.
 Ele mostra a contagem de contatos e uma seta para frente.
 
+O auxiliar usa a classe `Contact`,
+então adicione o seguinte import ao topo do arquivo:
+
+```dart
+import '../data/contact.dart';
+```
+
 Agora, atualize o `CupertinoListSection` em `_ContactGroupsView` para
 usar ícones e o auxiliar trailing. Atualize o código dentro do
 callback `ValueListenableBuilder.builder` no método `build`:
@@ -361,6 +368,14 @@ class ContactListsPage extends StatelessWidget {
 }
 ```
 
+A view usa a classe `ContactGroup` e a variável `contactGroupsModel`,
+então adicione os seguintes imports ao topo de `lib/screens/contacts.dart`:
+
+```dart
+import '../data/contact_group.dart';
+import '../main.dart';
+```
+
 Esta implementação básica demonstra como usar slivers com dados
 dinâmicos em um componente reutilizável.
 
@@ -473,6 +488,13 @@ class ContactListSection extends StatelessWidget {
 
 Este widget cria as seções alfabetizadas familiares que
 você vê no app Contacts do iOS.
+
+O widget usa a classe `Contact`,
+então adicione o seguinte import ao topo do arquivo:
+
+```dart
+import '../data/contact.dart';
+```
 
 ### Use `SliverList` para as seções alfabetizadas {:#use-sliverlist-for-the-alphabetized-sections}
 

@@ -99,7 +99,7 @@ Neste modo:
 Habilite o modo multi-view configurando `multiViewEnabled: true` no
 método `initializeEngine` como mostrado:
 
-```js highlightLines=8 title="flutter_bootstrap.js"
+```js highlightLines=7 title="flutter_bootstrap.js"
 {% raw %}{{flutter_js}}{% endraw %}
 {% raw %}{{flutter_build_config}}{% endraw %}
 
@@ -145,7 +145,7 @@ O exemplo a seguir, do _Multi View Playground_, encapsula
 o acima em um widget `MultiViewApp` que pode ser usado como o widget raiz para
 seu app. Uma [função `WidgetBuilder`][`WidgetBuilder` function] executa para cada `FlutterView`:
 
-```dart highlightLines=25,39,46-49,56-61,72 title="multi_view_app.dart"
+```dart highlightLines=19,33,40-43,50-55,66 title="multi_view_app.dart"
 import 'dart:ui' show FlutterView;
 import 'package:flutter/widgets.dart';
 

@@ -294,7 +294,7 @@ complete as seguintes instruções:
 6. Agora, execute `flutter pub get` ou `flutter run` e
    a geração de código acontece automaticamente.
    Você deve encontrar arquivos gerados no diretório no caminho que você especificou
-   com as opções `arb-dir` ou `output-dir`
+   com as opções `arb-dir` ou `output-dir`.
    Alternativamente, você também pode executar `flutter gen-l10n` para
    gerar os mesmos arquivos sem executar o app.
 
@@ -323,41 +323,24 @@ complete as seguintes instruções:
    );
    ```
 
-   A classe `AppLocalizations` também fornece uma
-   lista `supportedLocales` gerada automaticamente.
-   Você pode usá-la em vez de fornecer os locales manualmente.
+   A classe `AppLocalizations` também fornece as listas
+   `localizationsDelegates` e `supportedLocales` geradas automaticamente.
+   Você pode usá-las em vez de fornecê-las manualmente.
 
    <?code-excerpt "gen_l10n_example/lib/examples.dart (material-app)"?>
-   ```dart highlightLines=7
+   ```dart highlightLines=3-4
    const MaterialApp(
      title: 'Localizations Sample App',
-     localizationsDelegates: [
-       AppLocalizations.delegate,
-       ...GlobalMaterialLocalizations.delegates,
-     ],
+     localizationsDelegates: AppLocalizations.localizationsDelegates,
      supportedLocales: AppLocalizations.supportedLocales,
    );
    ```
 
-   :::warning
-   `gen-l10n` também gera uma lista `AppLocalizations.localizationsDelegates`,
-   mas no Flutter 3.50 ela ainda preenche essa lista com os delegates
-   obsoletos de `flutter_localizations` em vez dos de `material_ui`.
-   Esses delegates não fornecem o `MaterialLocalizations` do `material_ui`:
-   o inglês ainda funciona porque o `MaterialApp` usa seu delegate padrão
-   somente em inglês, mas locales que não são inglês falham em tempo de execução.
-   Até que [flutter/flutter#191072][] seja resolvido, monte a lista você mesmo
-   a partir de `AppLocalizations.delegate` e
-   `GlobalMaterialLocalizations.delegates`, como no exemplo anterior.
-
-   O arquivo gerado também dispara avisos `deprecated_member_use`.
-   Para ignorá-los até que `gen-l10n` seja atualizado, adicione um `header` ao
-   `l10n.yaml` e rode `flutter gen-l10n` novamente:
-
-   <?code-excerpt "gen_l10n_example/l10n.yaml (header)"?>
-   ```yaml title="l10n.yaml"
-   header: '// ignore_for_file: deprecated_member_use'
-   ```
+   :::note
+   Em apps que usam `material_ui` ou `cupertino_ui`,
+   `AppLocalizations.localizationsDelegates` requer o Flutter 3.50.2
+   ou posterior. Se você usa o Flutter 3.50.0 ou 3.50.1, consulte
+   [Apps que usam gen-l10n][Apps that use gen-l10n] para uma solução alternativa.
    :::
 
 8. Uma vez que o app Material tenha iniciado,
@@ -400,7 +383,7 @@ return MaterialApp(
 ```
 
 [App Resource Bundle]: https://github.com/google/app-resource-bundle
-[flutter/flutter#191072]: {{site.repo.flutter}}/issues/191072
+[Apps that use gen-l10n]: /release/breaking-changes/material-ui-and-cupertino-ui#apps-that-use-gen-l10n
 [`gen_l10n_example`]: {{site.repo.this}}/tree/main/examples/internationalization/gen_l10n_example
 [`MaterialApp.onGenerateTitle`]: {{site.material_ui}}/MaterialApp/onGenerateTitle.html
 
@@ -882,7 +865,7 @@ na linha de comando ou consulte a tabela a seguir:
 | Opção                               | Descrição |
 | ------------------------------------| ------------------ |
 | `arb-dir`                           | O diretório onde os arquivos arb de template e traduzidos estão localizados. O padrão é `lib/l10n`. |
-| `output-dir`                        | O diretório onde as classes de localização geradas são escritas. Esta opção é relevante apenas se você quiser gerar o código de localizações em outro lugar no projeto Flutter. Você também precisa definir a flag `synthetic-package` como false.<br /><br />O app deve importar o arquivo especificado na opção `output-localization-file` deste diretório. Se não especificado, o padrão é o mesmo diretório do diretório de entrada especificado em `arb-dir`. |
+| `output-dir`                        | O diretório onde as classes de localização geradas são escritas. Esta opção é relevante apenas se você quiser gerar o código de localizações em outro lugar no projeto Flutter.<br /><br />O app deve importar o arquivo especificado na opção `output-localization-file` deste diretório. Se não especificado, o padrão é o mesmo diretório do diretório de entrada especificado em `arb-dir`. |
 | `template-arb-file`                 | O arquivo arb de template que é usado como base para gerar os arquivos Dart de localização e mensagens. O padrão é `app_en.arb`. |
 | `output-localization-file`          | O nome do arquivo para as classes de localização de saída e delegate de localizações. O padrão é `app_localizations.dart`. |
 | `untranslated-messages-file`        | A localização de um arquivo que descreve as mensagens de localização que ainda não foram traduzidas. Usar esta opção cria um arquivo JSON na localização alvo, no seguinte formato: <br /> <br />`"locale": ["message_1", "message_2" ... "message_n"]`<br /><br /> Se esta opção não for especificada, um resumo das mensagens que não foram traduzidas é impresso na linha de comando. |
@@ -892,7 +875,7 @@ na linha de comando ou consulte a tabela a seguir:
 | `header-file`                       | O cabeçalho a ser anexado aos arquivos Dart de localizações gerados. O valor desta opção é o nome do arquivo que contém o texto do cabeçalho que é inserido no topo de cada arquivo Dart gerado. <br /><br /> Alternativamente, confira a opção `header` para passar uma string para um cabeçalho mais simples.<br /><br />Este arquivo deve ser colocado no diretório especificado em `arb-dir`. |
 | `[no-]use-deferred-loading`         | Especifica se deve gerar o arquivo Dart de localização com locales importados como deferred, permitindo carregamento preguiçoso de cada locale no Flutter web.<br /><br />Isso pode reduzir o tempo de inicialização inicial de um app web diminuindo o tamanho do bundle JavaScript. Quando esta flag está definida como true, as mensagens para um locale específico são apenas baixadas e carregadas pelo app Flutter conforme necessário. Para projetos com muitos locales diferentes e muitas strings de localização, pode melhorar o desempenho adiar o carregamento. Para projetos com um pequeno número de locales, a diferença é negligenciável e pode retardar a inicialização comparado a agrupar as localizações com o resto do aplicativo.<br /><br />Note que esta flag não afeta outras plataformas como mobile ou desktop. |
 | `gen-inputs-and-outputs-list`      | Quando especificado, a ferramenta gera um arquivo JSON contendo as entradas e saídas da ferramenta, chamado `gen_l10n_inputs_and_outputs.json`.<br /><br />Isso pode ser útil para rastrear quais arquivos do projeto Flutter foram usados ao gerar o último conjunto de localizações. Por exemplo, o sistema de build da ferramenta Flutter usa este arquivo para rastrear quando chamar gen_l10n durante hot reload.<br /><br />O valor desta opção é o diretório onde o arquivo JSON é gerado. Quando null, o arquivo JSON não será gerado. |
-| `synthetic-package`                 | Determina se os arquivos de saída gerados são gerados como um pacote sintético ou em um diretório especificado no projeto Flutter. Esta flag é `true` por padrão. Quando `synthetic-package` está definido como `false`, gera os arquivos de localizações no diretório especificado por `arb-dir` por padrão. Se `output-dir` for especificado, os arquivos são gerados lá. |
+| `synthetic-package`                 | Obsoleta. A ferramenta não gera mais um pacote sintético, então remova esta opção. Defini-la como `true` causa um erro, e defini-la como `false` não tem efeito. Os arquivos de localização são gerados no diretório especificado em `output-dir`, ou no diretório `arb-dir` se `output-dir` não for especificado.<br /><br />Para saber mais, visite [Mensagens localizadas são geradas no código-fonte](/release/breaking-changes/flutter-generate-i10n-source). |
 | `project-dir`                       | Quando especificado, a ferramenta usa o caminho passado para esta opção como o diretório do projeto Flutter raiz.<br /><br />Quando null, o caminho relativo ao diretório de trabalho atual é usado. |
 | `[no-]required-resource-attributes` | Requer que todos os IDs de recurso contenham um atributo de recurso correspondente.<br /><br />Por padrão, mensagens simples não requerem metadados, mas é altamente recomendado pois isso fornece contexto para o significado de uma mensagem aos leitores.<br /><br />Atributos de recurso ainda são obrigatórios para mensagens plurais. |
 | `[no-]nullable-getter`              | Especifica se o getter da classe de localizações é nullable.<br /><br />Por padrão, este valor é true para que `Localizations.of(context)` retorne um valor nullable para compatibilidade retroativa. Se este valor for false, então uma verificação de null é realizada no valor retornado de `Localizations.of(context)`, removendo a necessidade de verificação de null no código do usuário. |

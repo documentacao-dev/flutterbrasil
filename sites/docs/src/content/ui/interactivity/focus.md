@@ -300,7 +300,7 @@ que eles se tornem entrada de texto, por exemplo.
 ### Controlando o que recebe foco {:#controlling-what-gets-focus}
 
 Um dos aspectos principais do foco é controlar o que pode receber foco e como.
-Os atributos `canRequestFocus`, `skipTraversal,` e `descendantsAreFocusable`
+Os atributos `canRequestFocus`, `skipTraversal` e `descendantsAreFocusable`
 controlam como este nó e seus descendentes participam do processo de foco.
 
 Se o atributo `skipTraversal` for true, então este nó de foco não participa

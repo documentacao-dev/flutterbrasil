@@ -64,8 +64,9 @@ adicione o plugin do Cloud Firestore.
 $ flutter pub add cloud_firestore
 ```
 
-Depois, siga o [guia rápido do Cloud Firestore][firestore-quickstart]
-para configurar o seu banco de dados.
+Depois, siga a [receita Persista dados com o Cloud Firestore][firestore-recipe]
+para adicionar, ler, atualizar e excluir documentos, ou comece pelo
+[guia rápido do Cloud Firestore][firestore-quickstart].
 
 :::note
 O Cloud Firestore é o banco de dados NoSQL recomendado pelo Firebase para novos apps,
@@ -169,6 +170,7 @@ Para começar a criar um app com um banco de dados na nuvem, veja os recursos a 
 
 * [Adicione o Firebase ao seu app Flutter][firebase-setup]
 * [Firebase para Flutter][firebase-page]
+* [Persista dados com o Cloud Firestore][firestore-recipe]
 * [Comece com o Cloud Firestore][firestore-quickstart]
 * [Firebase SQL Connect para Flutter][sql-connect-flutter]
 
@@ -188,6 +190,7 @@ Para começar a criar um app com um banco de dados na nuvem, veja os recursos a 
 [firebase-storage]: {{site.firebase}}/docs/storage/flutter/start
 [`firebase_storage`]: {{site.pub-pkg}}/firebase_storage
 [firestore-quickstart]: {{site.firebase}}/docs/firestore/quickstart
+[firestore-recipe]: /cookbook/persistence/firestore
 [firestore-rules]: {{site.firebase}}/docs/firestore/security/get-started
 [`flutter_secure_storage`]: {{site.pub-pkg}}/flutter_secure_storage
 [key-value-architecture]: /app-architecture/design-patterns/key-value-data

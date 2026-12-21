@@ -74,7 +74,7 @@ Os uniforms disponíveis dependem de como o shader foi definido.
 ```dart
 void updateShader(Canvas canvas, Rect rect, FragmentProgram program) {
   var shader = program.fragmentShader();
-  shader.setFloat(0, 42.0);
+  shader.getUniformFloat('uScale').set(42.0);
   canvas.drawRect(rect, Paint()..shader = shader);
 }
 ```
@@ -150,13 +150,14 @@ usado para limitar a área afetada pelo [`ImageFilter`][]. Sem um
 [`ClipRect`][] o [`BackdropFilter`][] será aplicado a toda a tela.
 
 Os shaders de fragmento `ImageFilter` recebem alguns uniforms automaticamente do
-mecanismo. O valor `sampler2D` no índice 0 é definido como a imagem de entrada do filtro, e
-os valores `float` nos índices 0 e 1 são definidos como a largura e altura da imagem.
+mecanismo. O primeiro uniform `sampler2D` é definido como a imagem de entrada do filtro,
+e o primeiro uniform `float`, que deve ser um `vec2`, é definido como a largura
+e a altura da imagem.
 Seu shader deve especificar este construtor para aceitar esses valores (por exemplo, um
 `sampler2D` e um `vec2`), mas você não deve defini-los a partir do seu código Dart.
 
 Ao direcionar OpenGLES, as coordenadas y da textura serão invertidas, portanto o
-shader de fragmento deve desempenhar as UVs ao fazer amostragem de texturas fornecidas pelo
+shader de fragmento deve desinverter as UVs ao fazer amostragem de texturas fornecidas pelo
 mecanismo.
 
 ```glsl
@@ -216,19 +217,24 @@ e então definindo esses valores em Dart para
 cada instância de shader de fragmento.
 
 Os uniformes de ponto flutuante com os tipos GLSL `float`, `vec2`, `vec3` e `vec4`
-são definidos usando o método [`FragmentShader.setFloat`][] ou
-[`FragmentShader.getUniformFloat`][]. Os valores do amostrador GLSL, que usam o
-tipo `sampler2D`, são definidos usando o método [`FragmentShader.setImageSampler`][] ou
+são definidos usando o método [`FragmentShader.getUniformFloat`][], que busca
+um uniform pelo nome com o qual ele foi declarado no programa de fragmento.
+Os valores do amostrador GLSL, que usam o tipo `sampler2D`,
+são definidos usando o método [`FragmentShader.setImageSampler`][] ou
 [`FragmentShader.getImageSampler`][].
 
-O índice correto para cada valor `uniform` é determinado pela ordem em que os
-valores uniformes são definidos no programa de fragmento. Para tipos de dados compostos de
-múltiplos floats, como um `vec4`, você deve chamar [`FragmentShader.setFloat`][]
-ou [`UniformFloatSlot.set`][] uma vez para cada valor.
+Para tipos de dados compostos de múltiplos floats, como um `vec4`,
+passe o índice de cada componente para [`FragmentShader.getUniformFloat`][]
+e chame [`UniformFloatSlot.set`][] uma vez para cada valor.
+Para definir todos os componentes com uma única chamada, use
+[`FragmentShader.getUniformVec2`][], [`FragmentShader.getUniformVec3`][] ou
+[`FragmentShader.getUniformVec4`][] em vez disso.
 
-[`FragmentShader.setFloat`]: {{site.api}}/flutter/dart-ui/FragmentShader/setFloat.html
 [`UniformFloatSlot.set`]: {{site.api}}/flutter/dart-ui/UniformFloatSlot/set.html
 [`FragmentShader.getUniformFloat`]: {{site.api}}/flutter/dart-ui/FragmentShader/getUniformFloat.html
+[`FragmentShader.getUniformVec2`]: {{site.api}}/flutter/dart-ui/FragmentShader/getUniformVec2.html
+[`FragmentShader.getUniformVec3`]: {{site.api}}/flutter/dart-ui/FragmentShader/getUniformVec3.html
+[`FragmentShader.getUniformVec4`]: {{site.api}}/flutter/dart-ui/FragmentShader/getUniformVec4.html
 [`FragmentShader.setImageSampler`]: {{site.api}}/flutter/dart-ui/FragmentShader/setImageSampler.html
 [`FragmentShader.getImageSampler`]: {{site.api}}/flutter/dart-ui/FragmentShader/getImageSampler.html
 
@@ -274,10 +280,6 @@ class Foobar {
 }
  ```
 
-Ao usar [`FragmentShader.setFloat`][], observe que os índices não contam com o
-uniform `sampler2D`. Este uniform é definido separadamente com
-[`FragmentShader.setImageSampler`][], com o índice começando do 0.
-
 Qualquer uniforme de ponto flutuante que permanecer não inicializado será padrão para `0.0`.
 
 Os dados de reflexão gerados pelo compilador de shader do Flutter podem ser auditados
@@ -285,7 +287,7 @@ com os seguintes comandos para ver coisas como deslocamentos uniformes.
 
 ```shell
 cd $FLUTTER
-# Gerar o arquivo .sl.
+# Generate the .sl file.
 `find bin/ -name impellerc` \
   --runtime-stage-metal \
   --iplr \
@@ -294,12 +296,12 @@ cd $FLUTTER
   --spirv=foo.spirv \
   --include=engine/src/flutter/impeller/compiler/shader_lib/ \
   --input-type=frag
-# Converter o arquivo .sl para .json
+# Convert the .sl file to .json
 flatc \
   --json \
   ./engine/src/flutter/impeller/runtime_stage/runtime_stage.fbs \
   -- ./foo.sl
-# Ver resultados
+# View results
 cat foo.json
 ```
 
@@ -371,10 +373,18 @@ e precisa ser emulada no shader.
 
 ```dart
 class SDFPainter {
-  SDFPainter(this.sdfShader, this.renderShader);
+  SDFPainter(this.sdfShader, this.renderShader)
+    : _sdfSize = sdfShader.getUniformVec2('uSize'),
+      _sdfRadius = sdfShader.getUniformFloat('uRadius'),
+      _renderSize = renderShader.getUniformVec2('uSize'),
+      _renderTexture = renderShader.getImageSampler('uTexture');
 
-  FragmentShader sdfShader;
-  FragmentShader renderShader;
+  final FragmentShader sdfShader;
+  final FragmentShader renderShader;
+  final UniformVec2Slot _sdfSize;
+  final UniformFloatSlot _sdfRadius;
+  final UniformVec2Slot _renderSize;
+  final ImageSamplerSlot _renderTexture;
   Image? _sdf;
   bool isDirty = false;
   double radius = 0.5;
@@ -384,18 +394,16 @@ class SDFPainter {
       final recorder = PictureRecorder();
       final subCanvas = Canvas(recorder);
       final paint = Paint()..shader = sdfShader;
-      sdfShader.setFloat(0, size.width);
-      sdfShader.setFloat(1, size.height);
-      sdfShader.setFloat(2, radius);
+      _sdfSize.set(size.width, size.height);
+      _sdfRadius.set(radius);
       subCanvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paint);
       final picture = recorder.endRecording();
       _sdf = picture.toImageSync(size.width.toInt(), size.height.toInt());
       isDirty = false;
     }
 
-    renderShader.setFloat(0, size.width);
-    renderShader.setFloat(1, size.height);
-    renderShader.setImageSampler(0, _sdf!);
+    _renderSize.set(size.width, size.height);
+    _renderTexture.set(_sdf!);
 
     canvas.drawRect(
       Rect.fromLTWH(0, 0, size.width, size.height),
@@ -414,11 +422,13 @@ objetos do programa de fragmento antes de iniciar a animação.
 
 Você pode reutilizar um objeto `FragmentShader` entre quadros; isso é mais eficiente
 do que criar um novo `FragmentShader` para cada quadro.
+Da mesma forma, busque cada slot de uniform uma vez e reutilize-o,
+em vez de chamar `getUniformFloat` a cada quadro.
 
 Para um guia mais detalhado sobre como escrever shaders eficientes,
-confira [Escrevendo shaders eficientes][] no GitHub.
+confira [Escrevendo shaders eficientes][Writing efficient shaders] no GitHub.
 
-[Escrevendo shaders eficientes]: {{site.repo.flutter}}/blob/main/docs/engine/impeller/docs/shader_optimization.md
+[Writing efficient shaders]: {{site.repo.flutter}}/blob/main/docs/engine/impeller/docs/shader_optimization.md
 
 ## Outros recursos {:#other-resources}
 

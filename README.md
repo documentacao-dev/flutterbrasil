@@ -188,7 +188,7 @@ seguindo as instruções em [Obter os pré-requisitos](#obter-os-pré-requisitos
 ### Verificar documentação e código de exemplo
 
 Se você fez alterações no código nos
-diretórios `/examples`, `/sites` ou `/tool`,
+diretórios `/examples`, `/packages`, `/sites` ou `/tool`,
 faça commit do seu trabalho e então execute o seguinte comando para
 verificar se está atualizado e corresponde aos padrões do site.
 
@@ -227,15 +227,18 @@ compile o site localmente e execute os seguintes comandos.
 
 1.  Verifique se todas as referências de links Markdown estão resolvidas.
 
+    Passe `--site=www` antes do subcomando para verificar o `flutter.dev`.
+
     ```bash
     dart run dash_site check-link-references
     ```
 
 1.  Verifique se todos os links internos são válidos.
 
-    Este comando depende de a ferramenta de CLI `firebase` estar no seu PATH.
+    Este comando depende da ferramenta de CLI `firebase` estar no seu PATH.
     Se você não a instalou ou não a atualizou há algum tempo,
     siga [Set up or update the Firebase CLI][firebase-install].
+    Passe `--site=www` antes de `check-links` para verificar o `flutter.dev`.
 
     ```bash
     dart run dash_site check-links

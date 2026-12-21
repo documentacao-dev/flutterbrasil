@@ -4,15 +4,26 @@ description: Visão geral dos recursos de navegação e roteamento do Flutter
 ia-translate: true
 ---
 
-O Flutter fornece um sistema completo para navegação entre telas e tratamento
-de deep links. Aplicações pequenas sem deep linking complexo podem usar o
-[`Navigator`][], enquanto aplicações com requisitos específicos de deep linking
-e navegação também devem usar o [`Router`][] para tratar corretamente deep links
-no Android e iOS, e para permanecer sincronizado com a barra de endereços quando
-o aplicativo está em execução na web.
+O Flutter permite que os usuários naveguem entre telas e abram um app em uma
+tela específica a partir de um link.
 
-Para configurar seu aplicativo Android ou iOS para lidar com deep links, consulte
-[Deep linking][].
+A navegação no Flutter usa os seguintes termos:
+
+* Uma [`Route`][] é uma entrada na pilha de navegação. Ela pode representar uma
+  tela ou um diálogo.
+* Uma [`Page`][] descreve a configuração de uma rota. O [`Navigator`][]
+  cria uma rota a partir de cada página na sua lista de páginas.
+* Um _deep link_ é uma URL que leva o usuário a uma tela específica ou a um
+  conteúdo específico, como um item em um app de compras.
+  Consulte [Deep linking][] para instruções de configuração.
+
+Para um exemplo completo de abrir uma tela e voltar, comece por
+[Navegue para uma nova tela e volte][Navigate to a new screen and back].
+
+Apps pequenos sem deep linking complexo podem usar o [`Navigator`][] diretamente.
+Apps com necessidades mais complexas de navegação ou deep linking devem usar o
+[`Router`][] para tratar links no Android e iOS e manter o app sincronizado com
+a barra de endereços do navegador na web.
 
 ## Usando o Navigator {:#using-the-navigator}
 
@@ -172,6 +183,8 @@ recursos:
 
 [`Navigator`]: {{site.api}}/flutter/widgets/Navigator-class.html
 [`Router`]: {{site.api}}/flutter/widgets/Router-class.html
+[`Route`]: {{site.api}}/flutter/widgets/Route-class.html
+[Navigate to a new screen and back]: /cookbook/navigation/navigation-basics
 [Deep linking]: /ui/navigation/deep-linking
 [navigation recipes]: /cookbook/navigation
 [`MaterialApp.routes`]: {{site.material_ui}}/MaterialApp/routes.html

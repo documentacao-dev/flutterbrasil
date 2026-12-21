@@ -391,9 +391,11 @@ siga a documentação do SDK desse provedor para implementar uma conexão
 e transmita os resultados para um `A2uiTransportAdapter`.
 
 :::warning
-`PromptBuilder.chat()` gera um prompt de sistema que pode ter
-**3.000–5.000+ tokens**, o que pode exceder a janela de contexto
-de modelos on-device ou pequenos.
+`PromptBuilder.chat()` gera um prompt de sistema que, mesmo com o catálogo
+básico, pode exceder a janela de contexto de um modelo pequeno ou on-device.
+O tamanho do prompt depende do catálogo de widgets e dos
+`systemPromptFragments` que você fornece. Use o tokenizador do seu modelo
+para contar os tokens e compare essa contagem com a janela de contexto do modelo.
 Se você estiver mirando um LLM on-device, considere:
 
 - Escrever um prompt de sistema personalizado e compacto que cubra apenas o

@@ -255,9 +255,12 @@ configurações de compressão:
 
 * **Isolamento de origem cruzada para renderização multithread**:
   retorne `Cross-Origin-Opener-Policy: same-origin` e
-  `Cross-Origin-Embedder-Policy: credentialless` (ou `require-corp`) na
-  resposta do documento para habilitar `SharedArrayBuffer` e a renderização WebAssembly
-  multithread (consulte o [guia de COOP e COEP no web.dev][coep]).
+  `Cross-Origin-Embedder-Policy: credentialless` (Chromium e Firefox) ou
+  `require-corp` (todos os navegadores, incluindo Safari) na resposta do
+  documento para habilitar `SharedArrayBuffer` e a renderização WebAssembly
+  multithread.
+  O Safari não suporta `credentialless`, então use `require-corp`.
+  Para detalhes, consulte o [guia de COOP e COEP no web.dev][coep].
 * **Tipo MIME de Wasm e pré-compressão estática**:
   sirva todos os arquivos `.wasm` (tanto `main.dart.wasm` quanto os binários do motor
   hospedados por você) com `Content-Type: application/wasm`, e pré-comprima arquivos `.wasm`,

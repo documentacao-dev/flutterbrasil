@@ -439,5 +439,16 @@ confira a [referência do Flutter CLI][cli-reference].
 
 [cli-reference]: /reference/flutter-cli
 
+## Next steps
+
+Ready to add data?
+Follow the [Persist data with Cloud Firestore][firestore-recipe] recipe
+for cloud storage with realtime sync,
+or browse the [persistence cookbook][] for other options,
+including on-device storage.
+
+[firestore-recipe]: /cookbook/persistence/firestore
+[persistence cookbook]: /cookbook/persistence
+
 [flutter-setup]: /install
 [package-name]: {{site.dart-site}}/effective-dart/style#do-name-packages-and-file-system-entities-using-lowercase-with-underscores

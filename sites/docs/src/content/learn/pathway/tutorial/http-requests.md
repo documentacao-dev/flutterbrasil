@@ -156,6 +156,18 @@ confira o tutorial [Getting started with Dart][].
 [JSON]: {{site.dart-site}}/tutorial/json
 [Getting started with Dart]: {{site.dart-site}}/tutorial
 
+:::note
+Esta lição apenas lê dados de uma API pública.
+Quando você criar um app que precisa gravar dados e
+mantê-los sincronizados entre dispositivos sem gerenciar a sua própria API de backend,
+considere um banco de dados em nuvem, como o [Cloud Firestore][].
+Para um passo a passo, confira a receita
+[Persistir dados com Cloud Firestore][Persist data with Cloud Firestore].
+:::
+
+[Cloud Firestore]: /data-and-backend/firebase#store-and-sync-nosql-data-with-cloud-firestore
+[Persist data with Cloud Firestore]: /cookbook/persistence/firestore
+
 ### Revisão {:#review}
 
 <SummaryCard>

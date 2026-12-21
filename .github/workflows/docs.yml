@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: 3.14.0-315.3.beta
+          sdk: 3.14.2
       - name: Fetch Dart dependencies
         run: dart pub get
       - name: Check if excerpts are up to date
@@ -95,7 +95,7 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         if: steps.mudancas.outputs.site == 'true'
         with:
-          sdk: 3.14.0-315.3.beta
+          sdk: 3.14.2
       - name: Fetch Dart dependencies
         if: steps.mudancas.outputs.site == 'true'
         run: dart pub get
@@ -135,7 +135,7 @@ jobs:
           persist-credentials: false
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
-          sdk: 3.14.0-315.3.beta
+          sdk: 3.14.2
       - name: Fetch Dart dependencies
         run: dart pub get
       - name: Validate the firebase.json file

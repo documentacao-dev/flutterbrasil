@@ -427,12 +427,12 @@ conveniente quando você trabalha em ambas as partes simultaneamente
 e itera rapidamente, mas sua equipe deve instalar o
 Flutter SDK para construir o app host.
 
-:::tip
-Por padrão, o app host fornece o projeto Gradle `:app`.
-Para alterar o nome deste projeto, defina
-`flutter.hostAppProjectName` no arquivo
-`gradle.properties` do módulo Flutter.
-Inclua este projeto no arquivo `settings.gradle` do app host.
+:::note
+Os exemplos a seguir assumem que o projeto Gradle do seu app host é `:app`.
+No Flutter 3.50 e posteriores, um projeto de app host com qualquer nome pode depender de `:flutter` sem definir `flutter.hostAppProjectName`.
+Definir `flutter.hostAppProjectName` no arquivo `gradle.properties` raiz do projeto host não tem efeito e gera um aviso;
+consulte [Remova a propriedade hostAppProjectName][Remove the hostAppProjectName property].
+No Flutter 3.47 e anteriores, defina `flutter.hostAppProjectName` no arquivo `gradle.properties` raiz do seu projeto host quando o app host não se chamar `:app`.
 :::
 
 #### Atualizando `settings.gradle` {:#updating-settings-gradle}
@@ -502,4 +502,5 @@ Continue para o guia [Adicionando uma tela Flutter a um app Android][Adding a Fl
 [Flutter plugin]: https://plugins.jetbrains.com/plugin/9212-flutter
 [local repository]: https://docs.gradle.org/current/userguide/declaring_repositories.html#sub:maven_local
 [only supports]: /resources/faq#what-devices-and-os-versions-does-flutter-run-on
+[Remove the hostAppProjectName property]: /release/breaking-changes/flutter-gradle-plugin-variant-api#remove-the-hostappprojectname-property
 [Using Flutter in China]: /community/china

@@ -33,8 +33,19 @@ Se nenhum sidenav for especificado, o sidenav `default` é usado.
 
 ## Icons for top-level sections
 
-Entradas de seção de nível superior suportam um campo opcional `icon` para renderizar um ícone do Material Symbols à esquerda do título da seção. Use o identificador do ícone (por exemplo, `flag`, `download` ou `build`). Esse ícone aparece apenas para os itens de primeiro nível.
+Para exibir um ícone do Material Symbols ao lado do título de uma seção
+de nível superior, defina o campo YAML opcional `icon` com o nome canônico
+do ícone. Por exemplo, use `icon: 10k` para a constante Dart
+`MaterialSymbols.icon_10k`.
 
-Os ícones usam a fonte Material Symbols do site. Escolha identificadores no [catálogo do Material Symbols](https://fonts.google.com/icons) do Google.
+O sidenav renderiza esses ícones como SVGs inline.
+Navegue pelo [catálogo do Material Symbols][Material Symbols catalog]
+do Google para visualizar os ícones. As chaves entre aspas do mapa
+`_byName` na [lista de ícones suportados][supported icon list]
+fornecem os nomes canônicos, exceto as chaves que terminam em `_filled`,
+que selecionam a variante preenchida de um ícone.
+
+[Material Symbols catalog]: https://fonts.google.com/icons
+[supported icon list]: https://raw.githubusercontent.com/flutter/website/main/packages/site_shared/lib/src/icon/material_symbols_data.dart
 
 ## Infrastructure

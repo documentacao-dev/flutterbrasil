@@ -5,6 +5,7 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../../../material_symbols.dart';
 import '../button.dart';
 
 /// Provides the user options to provide feedback on the specified page.
@@ -40,12 +41,12 @@ final class _FeedbackComponentState extends State<FeedbackComponent> {
           _FeedbackState.none => [
             div(classes: 'feedback-buttons', [
               Button(
-                icon: 'thumb_up',
+                icon: MaterialSymbols.thumb_up,
                 title: 'Sim, esta página foi útil.',
                 onClick: () => _provideFeedback(helpful: true),
               ),
               Button(
-                icon: 'thumb_down',
+                icon: MaterialSymbols.thumb_down,
                 title: 'Não, esta página não foi útil ou teve um problema',
                 onClick: () => _provideFeedback(helpful: false),
               ),
@@ -54,7 +55,7 @@ final class _FeedbackComponentState extends State<FeedbackComponent> {
           _FeedbackState.helpful => [
             Button(
               content: 'Forneça detalhes',
-              icon: 'feedback',
+              icon: MaterialSymbols.feedback,
               title: 'Forneça feedback detalhado.',
               href: component.issueUrl,
               attributes: const {'target': '_blank', 'rel': 'noopener'},
@@ -63,7 +64,7 @@ final class _FeedbackComponentState extends State<FeedbackComponent> {
           _FeedbackState.unhelpful => [
             Button(
               content: 'Forneça detalhes',
-              icon: 'bug_report',
+              icon: MaterialSymbols.bug_report,
               title: 'Forneça feedback ou reporte um problema.',
               href: component.issueUrl,
               attributes: const {'target': '_blank', 'rel': 'noopener'},
@@ -76,11 +77,11 @@ final class _FeedbackComponentState extends State<FeedbackComponent> {
 }
 
 enum _FeedbackState {
-  none('O conteúdo desta página foi útil?'),
-  helpful('Obrigado pelo seu feedback!'),
+  none('Was this page\'s content helpful?'),
+  helpful('Thank you for your feedback!'),
   unhelpful(
-    'Obrigado pelo seu feedback! '
-    'Por favor, nos informe o que podemos fazer para melhorar.',
+    'Thank you for your feedback! '
+    'Please let us know what we can do to improve.',
   );
 
   const _FeedbackState(this.introduction);

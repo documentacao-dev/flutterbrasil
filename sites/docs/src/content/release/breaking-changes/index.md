@@ -35,14 +35,20 @@ considere submeter seus testes para o [registro de testes][test registry] do fra
 Os seguintes guias estão disponíveis.
 Eles estão organizados por versão e listados em ordem alfabética:
 
-<!-- ### Ainda não lançado na stable -->
+### Ainda não lançado na stable {:#not-yet-released-to-stable}
+
+* [Componentes deferidos do Android exigem o Play Feature Delivery][Android deferred components require Play Feature Delivery]
+
+[Android deferred components require Play Feature Delivery]: /release/breaking-changes/deferred-components-play-feature-delivery
 
 <FragmentTarget id="released-in-flutter-350" />
 
 ### Lançado no Flutter 3.50 {:#released-in-flutter-3-50}
 
 * [Adicionado `enabled` ao `DropdownButtonFormField` e `onChanged` tornado opcional][Added `enabled` to `DropdownButtonFormField` and made `onChanged` optional] (`material_ui` 1.8.0)
+* [O Flutter Gradle Plugin usa a API Variant do Android Gradle Plugin][Flutter Gradle Plugin uses the Android Gradle Plugin Variant API]
 * [Migre para os pacotes independentes `material_ui` e `cupertino_ui`][Migrate to standalone `material_ui` and `cupertino_ui` packages]
+* [Versões mínimas das ferramentas de build do Android aumentadas][Raised minimum Android build tool versions]
 * [Restringe flags do engine Android em modo release][Restrict Android engine flags in release mode]
 * [Hifens suaves são renderizados nas quebras de linha][Soft hyphens render at line breaks]
 * [Verificação mais rigorosa de `Intent` do Android para entrypoints de apps][Stricter Android `Intent` verification for app entrypoints]
@@ -50,7 +56,9 @@ Eles estão organizados por versão e listados em ordem alfabética:
 * [Ordem de WidgetSpan em texto da direita para a esquerda][WidgetSpan order in right-to-left text]
 
 [Added `enabled` to `DropdownButtonFormField` and made `onChanged` optional]: /release/breaking-changes/dropdownbuttonformfield-enabled-parameter
+[Flutter Gradle Plugin uses the Android Gradle Plugin Variant API]: /release/breaking-changes/flutter-gradle-plugin-variant-api
 [Migrate to standalone `material_ui` and `cupertino_ui` packages]: /release/breaking-changes/material-ui-and-cupertino-ui
+[Raised minimum Android build tool versions]: /release/breaking-changes/android-build-tool-minimum-versions
 [Restrict Android engine flags in release mode]: /release/breaking-changes/restrict-android-engine-flags-release-mode
 [Soft hyphens render at line breaks]: /release/breaking-changes/soft-hyphen-rendering
 [Stricter Android `Intent` verification for app entrypoints]: /release/breaking-changes/stricter-android-entrypoint-intent-verification

@@ -203,8 +203,10 @@ class _TaskListState extends State<TaskList> {
 A persistência offline é habilitada por padrão no Android e nas plataformas
 Apple (e pode ser habilitada na web), para que seu app possa ler e
 gravar documentos em cache sem conexão de rede e sincronizar
-automaticamente as mudanças quando a conectividade voltar. Para começar, siga o
-[guia de início rápido do Cloud Firestore][firestore-quickstart].
+automaticamente as mudanças quando a conectividade voltar. Para um
+passo a passo de como adicionar, ler, atualizar e excluir documentos,
+siga a receita [Persist data with Cloud Firestore][firestore-recipe], ou
+comece pelo [guia de início rápido do Cloud Firestore][firestore-quickstart].
 
 ## Consultar dados SQL relacionais com Firebase SQL Connect {:#query-relational-sql-data-with-firebase-sql-connect}
 
@@ -288,6 +290,7 @@ seguintes recursos oficiais e da comunidade.
 [firebase-storage]: {{site.firebase}}/docs/storage/flutter/start
 [`firebase_storage`]: {{site.pub-pkg}}/firebase_storage
 [firestore-quickstart]: {{site.firebase}}/docs/firestore/quickstart
+[firestore-recipe]: /cookbook/persistence/firestore
 [sql-connect-flutter]: {{site.firebase}}/docs/sql-connect/flutter-sdk
 [started]: {{site.firebase}}/docs/flutter/setup
 [video]: {{site.yt.watch}}/DqJ_KjFzL9I&t#38s

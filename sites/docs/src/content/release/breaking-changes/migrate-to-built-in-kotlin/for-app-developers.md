@@ -49,17 +49,17 @@ e `android.newDsl=false` ao seu arquivo `gradle.properties`.
 Se essas flags não estiverem no seu arquivo `gradle.properties`,
 a ferramenta do Flutter as adiciona automaticamente na próxima vez que você
 compilar ou executar o seu app com `flutter run` ou `flutter build apk`.
-
-Como alternativa, compilar o projeto usando as ferramentas do Android Studio
-também adiciona essas flags automaticamente.
-Ao concluir o processo, verifique se as flags foram adicionadas.
+Isso inclui executar o projeto Flutter a partir de uma IDE com o plugin Flutter,
+que chama `flutter run`.
+Compilar com o Gradle diretamente, como executar `./gradlew` ou abrir o
+diretório `android/` como um projeto do Android Studio, não adiciona as flags.
+Depois que a compilação terminar, verifique se as flags foram adicionadas.
 Para mais detalhes, consulte a [issue #183910][issue-183910] do Flutter.
 
-Todos os projetos add-to-app devem adicionar manualmente
-`android.builtInKotlin=false` e `android.newDsl=false` ao arquivo
-`gradle.properties` do app host Android.
-A ferramenta de migração do Flutter não pode ser executada durante a compilação
-do app host Android em add-to-app, porque o app host é um projeto Android puramente nativo.
+A ferramenta do Flutter não consegue adicionar as flags a um app host Android
+em add-to-app, porque o app host é compilado diretamente com o Gradle.
+Se o app host ou algum plugin Flutter aplicar o KGP, adicione as duas flags
+manualmente ao arquivo `gradle.properties` do app host.
 
 ```properties diff title="<host-app-project>/gradle.properties"
 # ...

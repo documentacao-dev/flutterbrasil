@@ -6,7 +6,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
 
-import '../../utils/page_source_info.dart';
+import 'package:site_shared/seo.dart';
 
 /// Aviso, no topo do conteúdo, de que a página ainda está em inglês.
 ///

@@ -1,73 +1,74 @@
 ---
-title: Android deferred components require Play Feature Delivery
+ia-translate: true
+title: Componentes diferidos do Android exigem Play Feature Delivery
 description: >-
-  The Flutter Android embedding now uses Play Feature Delivery
-  instead of the Play Core library for deferred components.
+  O embedding Android do Flutter agora usa o Play Feature Delivery
+  em vez da biblioteca Play Core para componentes diferidos.
 ---
 
 {% render "docs/breaking-changes.md" %}
 
-## Summary
+## Resumo {:#summary}
 
-Android apps that use deferred components must depend on
-`com.google.android.play:feature-delivery` instead of
+Apps Android que usam componentes diferidos devem depender de
+`com.google.android.play:feature-delivery` em vez de
 `com.google.android.play:core`.
-Apps that still depend on Play Core can fail to build in release mode
-with `Missing class com.google.android.gms.tasks.Task` errors from R8,
-or crash with a `java.lang.NoSuchMethodError`
-when they load a deferred component.
+Apps que ainda dependem do Play Core podem falhar no build em modo release
+com erros `Missing class com.google.android.gms.tasks.Task` do R8,
+ou travar com um `java.lang.NoSuchMethodError`
+ao carregar um componente diferido.
 
-## Background
+## Contexto {:#background}
 
-Flutter's default deferred components implementation,
-`PlayStoreDeferredComponentManager`, uses Google Play's
-split install APIs to download deferred components.
-The Flutter Android embedding was previously compiled against
-the monolithic Play Core library (`com.google.android.play:core`),
-and the [deferred components guide][] told apps to add it.
+A implementação padrão de componentes diferidos do Flutter,
+`PlayStoreDeferredComponentManager`, usa as APIs de instalação dividida
+(split install) do Google Play para baixar os componentes diferidos.
+O embedding Android do Flutter era compilado com a biblioteca monolítica Play Core
+(`com.google.android.play:core`), e o [guia de componentes diferidos][deferred components guide]
+orientava os apps a adicioná-la.
 
-Play Core 1.x is incompatible with apps that target
-Android 14 (API 34) or later,
-and Google Play Console flags apps that include it.
-Google split Play Core into standalone libraries,
-such as Play Feature Delivery.
-Play Feature Delivery returns
-`com.google.android.gms.tasks.Task` from its APIs
-instead of `com.google.android.play.core.tasks.Task`,
-so apps couldn't switch libraries without the
-embedding crashing ([Issue 195160][]).
+O Play Core 1.x é incompatível com apps que têm como alvo o
+Android 14 (API 34) ou posterior, e o Google Play Console sinaliza os apps que
+a incluem.
+O Google dividiu o Play Core em bibliotecas independentes,
+como o Play Feature Delivery.
+O Play Feature Delivery retorna
+`com.google.android.gms.tasks.Task` em suas APIs
+em vez de `com.google.android.play.core.tasks.Task`,
+então os apps não conseguiam trocar de biblioteca sem que o embedding
+travasse ([Issue 195160][Issue 195160]).
 
-The Flutter Android embedding is now compiled against
+O embedding Android do Flutter agora é compilado com o
 Play Feature Delivery 2.1.0.
-The embedding doesn't declare Play Feature Delivery as a dependency,
-so apps that use deferred components must add it themselves.
+O embedding não declara o Play Feature Delivery como dependência,
+então os apps que usam componentes diferidos devem adicioná-lo por conta própria.
 
-In release builds of apps that haven't migrated,
-R8 can fail with errors like the following:
+Em builds release de apps que ainda não migraram,
+o R8 pode falhar com erros como os seguintes:
 
 ```plaintext
 Missing class com.google.android.gms.tasks.Task (referenced from: void io.flutter.embedding.engine.deferredcomponents.PlayStoreDeferredComponentManager.installDeferredComponent(int, java.lang.String))
 ```
 
-If the build succeeds, for example because another dependency
-includes the `com.google.android.gms.tasks` classes,
-the app crashes when it calls `loadLibrary()` on a deferred import
-with an error like the following:
+Se o build funcionar, por exemplo porque outra dependência
+inclui as classes `com.google.android.gms.tasks`,
+o app trava quando chama `loadLibrary()` em um import diferido,
+com um erro como o seguinte:
 
 ```plaintext
 java.lang.NoSuchMethodError: No interface method startInstall(Lcom/google/android/play/core/splitinstall/SplitInstallRequest;)Lcom/google/android/gms/tasks/Task; in class Lcom/google/android/play/core/splitinstall/SplitInstallManager;
 ```
 
-Because `loadLibrary()` reaches the embedding through native code,
-crash reports can show this as a native crash (`SIGABRT`)
-with the Java error logged right before it.
+Como o `loadLibrary()` chega ao embedding por meio de código nativo,
+os relatórios de falha podem mostrar isso como uma falha nativa (`SIGABRT`),
+com o erro Java registrado logo antes.
 
-## Migration guide
+## Guia de migração {:#migration-guide}
 
-In your app-level `build.gradle.kts` or `build.gradle` file,
-replace the Play Core dependency with Play Feature Delivery.
+No arquivo `build.gradle.kts` ou `build.gradle` no nível do app,
+substitua a dependência do Play Core pelo Play Feature Delivery.
 
-Code before migration:
+Código antes da migração:
 
 <Tabs key="android-build-language">
 <Tab name="Kotlin">
@@ -90,7 +91,7 @@ dependencies {
 </Tab>
 </Tabs>
 
-Code after migration:
+Código após a migração:
 
 <Tabs key="android-build-language">
 <Tab name="Kotlin">
@@ -113,53 +114,54 @@ dependencies {
 </Tab>
 </Tabs>
 
-The same applies to any other Play Core version, such as `1.10.3`.
-Remove Play Core instead of keeping both libraries.
-The two libraries contain many of the same classes,
-so keeping both causes duplicate class build errors.
+O mesmo vale para qualquer outra versão do Play Core, como a `1.10.3`.
+Remova o Play Core em vez de manter as duas bibliotecas.
+As duas bibliotecas contêm muitas das mesmas classes,
+então mantê-las juntas causa erros de build por classes duplicadas.
 
-Play Core can also come in through other dependencies.
-If you use `com.google.android.play:core-ktx`,
-replace it with `com.google.android.play:feature-delivery-ktx:2.1.0`.
-If you still see duplicate class errors,
-run `./gradlew :app:dependencies` from your `android` directory
-to find which dependency brings in Play Core,
-and migrate it as described in Android's [Play Core migration guide][].
-If your own Android code imports `com.google.android.play.core.tasks.*`,
-change those imports to `com.google.android.gms.tasks.*`.
+O Play Core também pode entrar por meio de outras dependências.
+Se você usa `com.google.android.play:core-ktx`,
+substitua-a por `com.google.android.play:feature-delivery-ktx:2.1.0`.
+Se você ainda vir erros de classes duplicadas,
+execute `./gradlew :app:dependencies` no diretório `android`
+para descobrir qual dependência traz o Play Core,
+e migre-a conforme descrito no [guia de migração do Play Core][Play Core migration guide]
+do Android.
+Se o seu código Android importa `com.google.android.play.core.tasks.*`,
+troque esses imports por `com.google.android.gms.tasks.*`.
 
-Play Feature Delivery keeps the same package names as Play Core
-for its split install classes, such as
+O Play Feature Delivery mantém os mesmos nomes de pacote do Play Core
+para as classes de instalação dividida, como
 `com.google.android.play.core.splitcompat.SplitCompatApplication`.
-If your app uses `FlutterPlayStoreSplitApplication`,
-`SplitCompatApplication`, or `SplitCompat`,
-you don't need to change your `AndroidManifest.xml` or app code.
+Se o seu app usa `FlutterPlayStoreSplitApplication`,
+`SplitCompatApplication` ou `SplitCompat`,
+você não precisa alterar o `AndroidManifest.xml` nem o código do app.
 
-If R8 reports missing `com.google.android.gms.tasks` or
-`com.google.android.play.core` classes,
-add the Play Feature Delivery dependency
-instead of adding `-dontwarn` rules.
-`-dontwarn` rules hide the missing dependency
-until the app crashes at runtime.
-If your app doesn't use deferred components,
-these errors usually come from a broad keep rule,
-such as `-keep class io.flutter.** { *; }`.
-Narrow that rule instead.
+Se o R8 reportar classes ausentes de `com.google.android.gms.tasks` ou
+`com.google.android.play.core`,
+adicione a dependência do Play Feature Delivery
+em vez de adicionar regras `-dontwarn`.
+As regras `-dontwarn` escondem a dependência ausente
+até que o app trave em tempo de execução.
+Se o seu app não usa componentes diferidos,
+esses erros geralmente vêm de uma regra de keep ampla,
+como `-keep class io.flutter.** { *; }`.
+Restrinja essa regra.
 
-## Timeline
+## Linha do tempo {:#timeline}
 
-Landed in version: TBD<br>
-In stable release: Not yet
+Incluído na versão: TBD<br>
+Na versão estável: Ainda não
 
-## References
+## Referências {:#references}
 
-Relevant issues:
+Issues relevantes:
 
-* [Issue 195160][]
+* [Issue 195160][Issue 195160]
 
-Relevant PRs:
+PRs relevantes:
 
-* [Migrate deferred components to Play Feature Delivery][]
+* [Migrate deferred components to Play Feature Delivery][Migrate deferred components to Play Feature Delivery]
 
 [deferred components guide]: /perf/deferred-components
 [Issue 195160]: {{site.repo.flutter}}/issues/195160

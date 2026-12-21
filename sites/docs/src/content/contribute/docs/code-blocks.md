@@ -27,28 +27,29 @@ Este documento é um trabalho em progresso.
 
 ## DartPad
 
-Use a `dartpad` block for a complete Dart or Flutter program that
-fits in one file, includes `main()`, and runs in a browser.
-Readers can edit the code and select **Run** to start the example.
-Use a `dart` block for partial snippets or examples that need
-additional project files, local assets, or unsupported platform features.
+Use um bloco `dartpad` para um programa Dart ou Flutter completo que caiba
+em um único arquivo, inclua `main()` e rode no navegador.
+Quem lê pode editar o código e selecionar **Run** para executar o exemplo.
+Use um bloco `dart` para trechos parciais ou exemplos que precisem de
+arquivos extras do projeto, assets locais ou recursos de plataforma
+não suportados.
 
-### Declare dependencies
+### Declarar dependências {:#declare-dependencies}
 
-Set the `dependencies` option on every `dartpad` block,
-even if you sync the code with a [code excerpt][].
-The site uses this option to generate the DartPad project's `pubspec.yaml`.
-When you change an example's dependencies,
-update the option on each affected block by hand.
+Defina a opção `dependencies` em todo bloco `dartpad`,
+mesmo que você sincronize o código com um [trecho de código][code excerpt].
+O site usa essa opção para gerar o `pubspec.yaml` do projeto do DartPad.
+Quando você mudar as dependências de um exemplo,
+atualize a opção manualmente em cada bloco afetado.
 
-Write the dependencies as a YAML map enclosed in double quotes.
-Separate each package name from its [package descriptor][]
-with a colon and a space.
-For a Dart program without package dependencies, use `dependencies="{}"`.
+Escreva as dependências como um mapa YAML entre aspas duplas.
+Separe o nome de cada pacote do seu [descritor de pacote][package descriptor]
+com dois-pontos e um espaço.
+Para um programa Dart sem dependências de pacotes, use `dependencies="{}"`.
 
-For Flutter examples, include `flutter: {sdk: flutter}` and
-each package the example imports, such as `material_ui` or `cupertino_ui`.
-The following example uses `material_ui` to display a greeting.
+Em exemplos Flutter, inclua `flutter: {sdk: flutter}` e
+cada pacote que o exemplo importa, como `material_ui` ou `cupertino_ui`.
+O exemplo a seguir usa `material_ui` para exibir uma saudação.
 
 ````markdown
 ```dartpad title="Display a greeting with Flutter" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
@@ -64,23 +65,23 @@ void main() {
 ```
 ````
 
-### Customize the embedded DartPad
+### Personalizar o DartPad incorporado {:#customize-the-embedded-dartpad}
 
-You can also set these options on the opening line of the code block.
+Você também pode definir estas opções na linha de abertura do bloco de código.
 
 `title`
-: Give each example a distinct, descriptive title so
-  screen reader users can distinguish the examples on a page.
-  The default is `Runnable Flutter example`.
+: Dê a cada exemplo um título distinto e descritivo para que usuários de
+  leitores de tela consigam diferenciar os exemplos de uma página.
+  O padrão é `Runnable Flutter example`.
 
 `height`
-: Set the height in pixels with a positive whole number,
-  such as `height="520"`.
-  The default is 400 pixels.
+: Defina a altura em pixels com um número inteiro positivo,
+  como `height="520"`.
+  O padrão é 400 pixels.
 
 `theme`
-: Set the initial theme to `light` (the default) or `dark`.
-  Use `theme="auto"` to let DartPad choose the theme.
+: Defina o tema inicial como `light` (o padrão) ou `dark`.
+  Use `theme="auto"` para deixar o DartPad escolher o tema.
 
 [code excerpt]: /contribute/docs/excerpts
 [package descriptor]: {{site.dart-site}}/tools/pub/dependencies#package-descriptors

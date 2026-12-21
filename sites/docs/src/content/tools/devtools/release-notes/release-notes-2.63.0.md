@@ -1,102 +1,109 @@
 ---
-title: DevTools 2.63.0 release notes
-shortTitle: 2.63.0 release notes
+ia-translate: true
+title: Notas de lançamento do DevTools 2.63.0
+shortTitle: Notas de lançamento 2.63.0
 breadcrumb: 2.63.0
 showToc: false
 ---
 
-The 2.63.0 release of the Dart and Flutter DevTools
-includes the following changes among other general improvements.
-To learn more about DevTools, check out the
-[DevTools overview](/tools/devtools).
+A versão 2.63.0 do Dart e Flutter DevTools
+inclui as seguintes mudanças, entre outras melhorias gerais.
+Para saber mais sobre o DevTools, confira a
+[visão geral do DevTools](/tools/devtools).
 
-## General updates
+## Atualizações gerais {:#general-updates}
 
-* Handled network failures when fetching survey metadata without an unhandled
-  exception. - [#8562](https://github.com/flutter/devtools/issues/8562)
-* Reused source maps across error reports instead of fetching and parsing them
-  repeatedly. - [#10084](https://github.com/flutter/devtools/pull/10084)
-* Added guidance to run `flutter attach` when a Flutter debug app cannot
-  evaluate expressions and a debug-only screen is unavailable. -
+* Tratadas falhas de rede ao buscar os metadados de pesquisa sem uma exceção
+  não tratada. - [#8562](https://github.com/flutter/devtools/issues/8562)
+* Reutilizados source maps entre relatórios de erro, em vez de buscá-los e
+  analisá-los repetidamente. - [#10084](https://github.com/flutter/devtools/pull/10084)
+* Adicionada orientação para executar `flutter attach` quando um app Flutter em
+  modo debug não consegue avaliar expressões e uma tela disponível apenas em
+  debug não está acessível. -
   [#4091](https://github.com/flutter/devtools/issues/4091)
-* Improved the readability of ANSI-colored text in the console and logging
-  screens: colors that are hard to see against the current light or dark theme,
-  such as black or white, are now adjusted to remain legible. -
+* Melhorada a legibilidade do texto colorido com ANSI nas telas de console e de
+  logs: cores difíceis de ver no tema claro ou escuro atual, como preto ou
+  branco, agora são ajustadas para continuar legíveis. -
   [#10028](https://github.com/flutter/devtools/pull/10028)
-* Validated incoming DevTools server requests by requiring `POST` (with
-  `X-DevTools-Request`) or `OPTIONS` methods and validating `Host`, `Origin`,
-  and `Sec-Fetch-Site` headers to protect against cross-site request forgery
-  (CSRF), DNS rebinding, and cross-origin attacks. -
+* Validadas as requisições recebidas do servidor do DevTools, exigindo os
+  métodos `POST` (com `X-DevTools-Request`) ou `OPTIONS` e validando os
+  cabeçalhos `Host`, `Origin` e `Sec-Fetch-Site`, para proteger contra
+  Cross-Site Request Forgery (CSRF), DNS rebinding e ataques de origem cruzada. -
   [#10082](https://github.com/flutter/devtools/pull/10082)
-* Restricted VM service connection URIs to allowed schemes and loopback hosts. -
+* Restringidas as URIs de conexão com o serviço da VM aos esquemas permitidos e
+  aos hosts de loopback. -
   [#10091](https://github.com/flutter/devtools/pull/10091)
-* Validated package root URIs detected from VM service connections before
-  registering them as Dart Tooling Daemon (DTD) IDE workspace roots. -
+* Validadas as URIs de raiz de package detectadas a partir de conexões com o
+  serviço da VM antes de registrá-las como raízes de workspace de IDE no Dart
+  Tooling Daemon (DTD). -
   [#10096](https://github.com/flutter/devtools/pull/10096)
 
-## Performance updates
+## Atualizações de desempenho {:#performance-updates}
 
-* Fixed the Frame Analysis tab showing "No timeline event analysis data
-  available for this frame" when a frame is selected before its timeline events
-  have been fetched from the VM. -
+* Corrigido o problema em que a aba Frame Analysis exibia "No timeline event
+  analysis data available for this frame" quando um frame era selecionado antes
+  de seus eventos de timeline terem sido buscados da VM. -
   [#10050](https://github.com/flutter/devtools/pull/10050)
-* Fixed a bug where data exported from the Performance screen could be
-  missing the most recent timeline events. -
+* Corrigido um bug em que os dados exportados da tela Performance podiam estar
+  sem os eventos de timeline mais recentes. -
   [#10055](https://github.com/flutter/devtools/pull/10055),
   [#9731](https://github.com/flutter/devtools/issues/9731)
 
-## Network profiler updates
+## Atualizações do profiler de rede {:#network-profiler-updates}
 
-* Fixed an issue where the Network screen's toolbar controls and footer status
-  bar would overflow and overlap on narrow screens. On compact widths, the
-  video tutorial link and the embedded DevTools actions moved into the
-  More actions menu in the footer. -
+* Corrigido um problema em que os controles da barra de ferramentas e a barra de
+  status do rodapé da tela Network transbordavam e se sobrepunham em telas
+  estreitas. Em larguras compactas, o link do vídeo tutorial e as ações
+  embutidas do DevTools foram movidos para o menu More actions no rodapé. -
   [#10004](https://github.com/flutter/devtools/issues/10004)
 
-## Logging updates
+## Atualizações de logs {:#logging-updates}
 
-* Corrected time units and cumulative nature of GC events. -
+* Corrigidas as unidades de tempo e a natureza cumulativa dos eventos de GC. -
   [#9890](https://github.com/flutter/devtools/pull/9890)
-* Fixed a bug where long `dart:developer` log messages lost their structured
-  Details view. -
+* Corrigido um bug em que mensagens de log longas do `dart:developer` perdiam a
+  visualização estruturada de Details. -
   [#10011](https://github.com/flutter/devtools/pull/10011)
-* Fixed ANSI-colored log messages rendering with black text and a larger font,
-  and removed raw ANSI escape codes from the Details view. -
+* Corrigida a renderização de mensagens de log com cores ANSI, que aparecia com
+  texto preto e fonte maior, e removidos os códigos de escape ANSI brutos da
+  visualização Details. -
   [#10028](https://github.com/flutter/devtools/pull/10028)
 
-## App size tool updates
+## Atualizações da ferramenta de tamanho do app {:#app-size-tool-updates}
 
-* Fixed treemap tooltip text color across light and dark themes. -
+* Corrigida a cor do texto da dica de ferramenta (tooltip) do treemap nos temas
+  claro e escuro. -
   [#10035](https://github.com/flutter/devtools/pull/10035)
 
-## DevTools extension updates
+## Atualizações das extensões do DevTools {:#devtools-extension-updates}
 
-* Validated DevTools extension filesystem access by rejecting non-local
-  `file://` URIs (such as UNC paths), invalid `buildLocation` paths, and broken
-  or out-of-bounds symbolic links to prevent extensions from accessing arbitrary
-  files outside the package root or build directory. -
+* Validado o acesso ao sistema de arquivos pelas extensões do DevTools, rejeitando
+  URIs `file://` não locais (como caminhos UNC), caminhos `buildLocation`
+  inválidos e links simbólicos quebrados ou fora dos limites, para impedir que
+  extensões acessem arquivos arbitrários fora da raiz do package ou do diretório
+  de build. -
   [#10083](https://github.com/flutter/devtools/pull/10083)
-* Fixed a race condition when running DevTools from the CLI or standalone so
-  the connected app's package root is registered with the Dart Tooling Daemon
-  before available DevTools extensions are refreshed. -
+* Corrigida uma condição de corrida ao executar o DevTools pela CLI ou de forma
+  standalone, para que a raiz do package do app conectado seja registrada no Dart
+  Tooling Daemon antes de as extensões do DevTools disponíveis serem atualizadas. -
   [#10086](https://github.com/flutter/devtools/pull/10086)
-* Confined DevTools extension options file access to currently served
-  extensions, rejected symlinked `devtools_options.yaml` files, and prevented
-  creating missing parent directories. -
+* Restrito o acesso ao arquivo de opções das extensões do DevTools às extensões
+  atualmente servidas, rejeitados os arquivos `devtools_options.yaml` que são
+  links simbólicos e impedida a criação de diretórios pai ausentes. -
   [#10088](https://github.com/flutter/devtools/pull/10088)
-* Validated DevTools extension version strings and prevented extension
-  identifier collisions when serving extension assets. -
+* Validadas as strings de versão das extensões do DevTools e evitadas colisões de
+  identificadores de extensão ao servir os assets das extensões. -
   [#10090](https://github.com/flutter/devtools/pull/10090)
-* Resolved the connected application's package root on the DevTools server via
-  the VM service URI when serving DevTools extensions instead of accepting a
-  package root file URI from the client. -
+* Passou a ser resolvida a raiz do package do app conectado no servidor do
+  DevTools, por meio da URI do serviço da VM, ao servir as extensões do DevTools,
+  em vez de aceitar uma URI de arquivo de raiz do package enviada pelo cliente. -
   [#10097](https://github.com/flutter/devtools/pull/10097)
-* Validated `MessageEvent.origin` and `MessageEvent.source` on `postMessage`
-  events between DevTools and embedded DevTools extensions to reject messages
-  from untrusted origins or unexpected window sources. -
+* Validados `MessageEvent.origin` e `MessageEvent.source` em eventos `postMessage`
+  entre o DevTools e as extensões incorporadas, para rejeitar mensagens de origens
+  não confiáveis ou de fontes de janela inesperadas. -
   [#10099](https://github.com/flutter/devtools/pull/10099)
 
-## Full commit history
+## Histórico completo de commits {:#full-commit-history}
 
-To find a complete list of changes in this release, check out the
-[DevTools git log](https://github.com/flutter/devtools/tree/v2.63.0).
+Para encontrar a lista completa de mudanças nesta versão, confira o
+[log de git do DevTools](https://github.com/flutter/devtools/tree/v2.63.0).

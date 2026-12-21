@@ -287,7 +287,7 @@ com os seguintes comandos para ver coisas como deslocamentos uniformes.
 
 ```shell
 cd $FLUTTER
-# Gerar o arquivo .sl.
+# Generate the .sl file.
 `find bin/ -name impellerc` \
   --runtime-stage-metal \
   --iplr \
@@ -296,12 +296,12 @@ cd $FLUTTER
   --spirv=foo.spirv \
   --include=engine/src/flutter/impeller/compiler/shader_lib/ \
   --input-type=frag
-# Converter o arquivo .sl para .json
+# Convert the .sl file to .json
 flatc \
   --json \
   ./engine/src/flutter/impeller/runtime_stage/runtime_stage.fbs \
   -- ./foo.sl
-# Ver resultados
+# View results
 cat foo.json
 ```
 

@@ -25,7 +25,7 @@ abstract class FlutterDocsLayout extends DashLayout {
   String get name;
 
   @override
-  String get siteHost => 'docs.flutter.dev';
+  String get siteHost => 'docs.flutterbrasil.dev';
   @override
   String get iconUrl => '/assets/images/branding/flutter/icon/64.png';
   @override
@@ -36,13 +36,6 @@ abstract class FlutterDocsLayout extends DashLayout {
   @override
   String get twitterDefaultImageUrl =>
       '/assets/images/flutter-logo-sharing.png';
-
-  @override
-  String get tagManagerId => 'GTM-ND4LWWZ';
-
-  @override
-  String? get googleSiteVerification =>
-      'HFqxhSbf9YA_0rBglNLzDiWnrHiK_w4cqDh2YD2GEY4';
 
   String get defaultSidenav => 'default';
 

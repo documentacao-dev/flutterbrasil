@@ -11,6 +11,7 @@ import 'package:site_shared/markdown.dart';
 import 'package:site_shared/navigation.dart';
 
 import '../components/layout/toc.dart';
+import '../components/layout/untranslated_notice.dart';
 import 'flutter_layout.dart';
 
 /// The Jaspr Content layout to use for normal docs pages,
@@ -87,6 +88,8 @@ class DocLayout extends FlutterDocsLayout {
                 markdownUrl: _canonicalMarkdownOutput.routeForPage(page),
               ),
 
+              if (UntranslatedNotice.appliesTo(page))
+                const UntranslatedNotice(),
               child,
               PrevNext(
                 previousPage: PageNavigationEntry.fromData(pageData['prev']),

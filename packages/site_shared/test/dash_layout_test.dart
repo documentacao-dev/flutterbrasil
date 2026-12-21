@@ -36,9 +36,6 @@ final class _TestDashLayout extends DashLayout {
   String get twitterDefaultImageUrl => '/default-share.png';
 
   @override
-  String get tagManagerId => 'GTM-TEST';
-
-  @override
   final bool supportsDarkMode;
 
   @override

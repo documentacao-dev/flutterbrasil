@@ -36,9 +36,6 @@ class DefaultLayout extends DashLayout {
   @override
   String get twitterDefaultImageUrl => '/images/flutter-logo-sharing.png';
 
-  @override
-  String get tagManagerId => 'GTM-ND4LWWZ';
-
   /// CSS classes to include on the document `<body>` element by default.
   List<String> get defaultBodyTags => const [];
 
@@ -52,17 +49,7 @@ class DefaultLayout extends DashLayout {
   bool get includeSkipToMain => false;
 
   @override
-  bool get includeGtmNoscript => false;
-
-  @override
   bool get omitDefaultTwitterImage => true;
-
-  @override
-  String get cookieNotificationCategory => '2A';
-
-  @override
-  String? get googleSiteVerification =>
-      'HFqxhSbf9YA_0rBglNLzDiWnrHiK_w4cqDh2YD2GEY4';
 
   /// Additional font stylesheet URLs required by this layout.
   List<String> get additionalFontUrls => const [];

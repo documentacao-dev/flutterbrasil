@@ -29,7 +29,7 @@ final class OnThisPageButton extends StatelessComponent {
     },
     const [
       Icon(MaterialSymbols.list),
-      span([.text('On this page')]),
+      span([.text('Nesta página')]),
     ],
   );
 }

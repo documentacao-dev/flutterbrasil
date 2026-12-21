@@ -2,5 +2,5 @@
 # Supports inline Markdown links and attributes such as `{:target="_blank"}`.
 
 text: >-
-  Flutter Wrapped 2026 is here! Read the
-  [blog post](https://flutter.dev/blog/flutter-wrapped-2026){:target="_blank"}.
+  O Flutter Wrapped 2026 chegou! Leia o
+  [post do blog](https://flutter.dev/blog/flutter-wrapped-2026){:target="_blank"}.

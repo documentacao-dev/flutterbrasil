@@ -8,11 +8,16 @@ import 'package:jaspr_content/jaspr_content.dart';
 final class PageSourceInfo {
   const PageSourceInfo({
     required this.issueUrl,
+    required this.translationIssueUrl,
     this.sourceUrl,
   });
 
   /// The URL to create a new issue for this page.
   final String issueUrl;
+
+  /// The URL to create a new translation issue for this page
+  /// (Flutter Brasil).
+  final String translationIssueUrl;
 
   /// The URL to view the source of this page on GitHub.
   ///
@@ -58,8 +63,26 @@ extension PageSourceInfoExtension on Page {
       },
     );
 
+    final translationIssueUri = repoUri.replace(
+      pathSegments: [...repoUri.pathSegments, 'issues', 'new'],
+      queryParameters: {
+        'title': 'Problema de tradução em: $pageUrl',
+        'body':
+            '**URL da página:** $siteUrl$pageUrl\n\n'
+            '**Problema encontrado:**\n'
+            '<!-- Descreva o problema de tradução que você encontrou -->\n\n'
+            '- [ ] Página não traduzida\n'
+            '- [ ] Tradução incorreta ou incompleta\n'
+            '- [ ] Erro de português\n'
+            '- [ ] Outro (descrever abaixo)\n\n'
+            '**Descrição:**\n'
+            '<!-- Explique em detalhes o problema encontrado -->\n\n',
+      },
+    );
+
     return PageSourceInfo(
       issueUrl: issueUri.toString(),
+      translationIssueUrl: translationIssueUri.toString(),
       sourceUrl: sourceUrl,
     );
   }

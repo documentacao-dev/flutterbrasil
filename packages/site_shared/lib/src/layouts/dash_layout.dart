@@ -66,21 +66,14 @@ import '../utils/theme_script.dart';
 ///     image is set and [omitDefaultTwitterImage] is `true`. Alt text
 ///     (`twitter:image:alt`, `og:image:alt`) is omitted when `page.socialImage`
 ///     is set, otherwise uses `page.coverImage.alt` if non-empty.
-/// - **Site Verification**
-///   - *Targets*: `meta[name="google-site-verification"]`
-///   - *Resolution*: [googleSiteVerification] when non-null in production
-///     builds; otherwise omitted.
 /// - **Fonts & Stylesheets**
 ///   - *Targets*: `link[rel="preconnect"]`, `link[rel="stylesheet"]`
 ///   - *Resolution*: Preconnects to Google Fonts and `www.gstatic.com`, then
-///     emits [fontUrls], the Glue cookie notification CSS, and cache-busted
-///     [stylesUrl].
+///     emits [fontUrls] and cache-busted [stylesUrl].
 /// - **Scripts & Speculation Rules**
 ///   - *Targets*: `<script>`, `<script type="speculationrules">`,
 ///     `link[rel="prefetch"]`
-///   - *Resolution*: Emits production GTM initialization ([tagManagerId]), the
-///     Glue cookie banner script ([cookieNotificationCategory], [siteHost]),
-///     per-page `page.js` entries (`{url, defer}`), [buildExtraHead], the
+///   - *Resolution*: Emits per-page `page.js` entries (`{url, defer}`), [buildExtraHead], the
 ///     `lite-youtube` module script, and speculation rules plus prefetch
 ///     fallback links from [speculationUrls].
 abstract class DashLayout implements PageLayout {
@@ -99,19 +92,9 @@ abstract class DashLayout implements PageLayout {
   /// Whether to render the `#skip-to-main` link at the top of `<body>`.
   bool get includeSkipToMain => true;
 
-  /// Whether to include the `<noscript>` GTM fallback iframe in `<body>`.
-  bool get includeGtmNoscript => false;
-
   /// Whether to omit the `twitter:image` meta tag when no page-specific
   /// social image (`socialImage`, `coverImage.url`, or `image`) is set.
   bool get omitDefaultTwitterImage => false;
-
-  /// The cookie notification bar category passed to the Glue cookie script.
-  String get cookieNotificationCategory => '2B';
-
-  /// Optional Google Search Console site verification token emitted in
-  /// production builds.
-  String? get googleSiteVerification => null;
 
   String? get titleBase => null;
   String get siteHost;
@@ -123,8 +106,6 @@ abstract class DashLayout implements PageLayout {
   String? get iconUrlApple180 => null;
   String get twitterSiteTag;
   String get twitterDefaultImageUrl;
-
-  String get tagManagerId;
 
   /// Resolves a build-time asset URL (such as an icon or default sharing image)
   /// using the active [BuildContext].
@@ -299,12 +280,6 @@ abstract class DashLayout implements PageLayout {
         },
       ),
 
-      if (productionBuild && googleSiteVerification != null)
-        meta(
-          name: 'google-site-verification',
-          content: googleSiteVerification!,
-        ),
-
       // Set site fonts and related preconnection information.
       const link(rel: 'preconnect', href: 'https://fonts.googleapis.com'),
       const link(
@@ -315,53 +290,9 @@ abstract class DashLayout implements PageLayout {
       const link(rel: 'preconnect', href: 'https://www.gstatic.com'),
       for (final font in fontUrls) link(rel: 'stylesheet', href: font),
 
-      // Load the managed cookie banner styles before our theme overrides.
-      const link(
-        rel: 'stylesheet',
-        href:
-            'https://www.gstatic.com/glue/cookienotificationbar/'
-            'cookienotificationbar.min.css',
-      ),
-
       link(
         rel: 'stylesheet',
         href: cacheBustedBuildAssetUrl(stylesUrl),
-      ),
-
-      // Initialize GTM after the cookie banner indicates.
-      // If changing or removing the cookie banner setup,
-      // ensure this setup is updated as well.
-      if (productionBuild)
-        script(
-          content:
-              '''
-window.dataLayer = window.dataLayer || [];
-function glueCookieNotificationBarLoaded() {
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','$tagManagerId');
-}
-''',
-        ),
-
-      // The managed cookie script handles
-      // regional visibility and dismissal.
-      // If you change or remove this script,
-      // revisit GTM initialization above.
-      // Google could also update this script independently
-      // requiring changes to our GTM setup.
-      script(
-        src:
-            'https://www.gstatic.com/glue/cookienotificationbar/'
-            'cookienotificationbar.min.js',
-        attributes: {
-          'data-glue-cookie-notification-bar-category':
-              cookieNotificationCategory,
-          'data-glue-cookie-notification-bar-site-id': siteHost,
-        },
-        defer: true,
       ),
 
       // Set site scripts.
@@ -426,10 +357,6 @@ function glueCookieNotificationBarLoaded() {
             // The theme setting logic should remain before other scripts to
             // avoid a flash of the initial theme on load.
             if (supportsDarkMode) themeInitScript,
-            if (includeGtmNoscript && productionBuild)
-              RawText(
-                '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=$tagManagerId" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>',
-              ),
             if (includeSkipToMain)
               const a(
                 id: 'skip-to-main',

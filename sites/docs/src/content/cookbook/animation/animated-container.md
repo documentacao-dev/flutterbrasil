@@ -1,45 +1,44 @@
 ---
-ia-translate: true
-title: Animar as propriedades de um container
-description: Como animar propriedades de um container usando animações implícitas.
+title: Animate the properties of a container
+description: How to animate properties of a container using implicit animations.
 ---
 
 <?code-excerpt path-base="cookbook/animation/animated_container/"?>
 
-A classe [`Container`][] fornece uma maneira conveniente
-de criar um widget com propriedades específicas:
-largura, altura, cor de fundo, padding, bordas, e mais.
+The [`Container`][] class provides a convenient way
+to create a widget with specific properties:
+width, height, background color, padding, borders, and more.
 
-Animações simples frequentemente envolvem mudar essas propriedades ao longo do tempo.
-Por exemplo,
-você pode querer animar a cor de fundo de cinza para verde para
-indicar que um item foi selecionado pelo usuário.
+Simple animations often involve changing these properties over time.
+For example,
+you might want to animate the background color from grey to green to
+indicate that an item has been selected by the user.
 
-Para animar essas propriedades,
-Flutter fornece o widget [`AnimatedContainer`][].
-Como o widget `Container`, `AnimatedContainer` permite que você defina
-a largura, altura, cores de fundo, e mais. No entanto, quando o
-`AnimatedContainer` é reconstruído com novas propriedades, ele automaticamente
-anima entre os valores antigos e novos. No Flutter, esses tipos de
-animações são conhecidos como "animações implícitas".
+To animate these properties,
+Flutter provides the [`AnimatedContainer`][] widget.
+Like the `Container` widget, `AnimatedContainer` allows you to define
+the width, height, background colors, and more. However, when the
+`AnimatedContainer` is rebuilt with new properties, it automatically
+animates between the old and new values. In Flutter, these types of
+animations are known as "implicit animations."
 
-Esta receita descreve como usar um `AnimatedContainer` para animar o tamanho,
-cor de fundo, e raio da borda quando o usuário toca em um botão
-usando os seguintes passos:
+This recipe describes how to use an `AnimatedContainer` to animate the size,
+background color, and border radius when the user taps a button
+using the following steps:
 
-1.  Criar um `StatefulWidget` com propriedades padrão.
-1.  Construir um `AnimatedContainer` usando as propriedades.
-1.  Iniciar a animação reconstruindo com novas propriedades.
+1.  Create a `StatefulWidget` with default properties.
+1.  Build an `AnimatedContainer` using the properties.
+1.  Start the animation by rebuilding with new properties.
 
-## 1. Criar um `StatefulWidget` com propriedades padrão {:#1-create-a-statefulwidget-with-default-properties}
+## 1. Create a `StatefulWidget` with default properties
 
-Para começar, crie classes [`StatefulWidget`][] e [`State`][].
-Use a classe `State` customizada para definir as propriedades que mudam ao
-longo do tempo. Neste exemplo, isso inclui a largura, altura, cor e raio
-da borda. Você também pode definir o valor padrão de cada propriedade.
+To start, create [`StatefulWidget`][] and [`State`][] classes.
+Use the custom `State` class to define the properties that change over
+time. In this example, that includes the width, height, color, and border
+radius. You can also define the default value of each property.
 
-Essas propriedades pertencem a uma classe `State` customizada para que
-possam ser atualizadas quando o usuário toca em um botão.
+These properties belong to a custom `State` class so they
+can be updated when the user taps a button.
 
 <?code-excerpt "lib/starter.dart (Starter)" remove="return Container();"?>
 ```dart
@@ -65,11 +64,11 @@ class _AnimatedContainerAppState extends State<AnimatedContainerApp> {
 }
 ```
 
-## 2. Construir um `AnimatedContainer` usando as propriedades {:#2-build-an-animatedcontainer-using-the-properties}
+## 2. Build an `AnimatedContainer` using the properties
 
-Em seguida, construa o `AnimatedContainer` usando as propriedades definidas no
-passo anterior. Além disso, forneça uma `duration` que define quanto tempo
-a animação deve executar.
+Next, build the `AnimatedContainer` using the properties defined in the
+previous step. Furthermore, provide a `duration` that defines how long
+the animation should run.
 
 <?code-excerpt "lib/main.dart (AnimatedContainer)" replace="/^child: //g;/^\),$/)/g"?>
 ```dart
@@ -88,20 +87,20 @@ AnimatedContainer(
 )
 ```
 
-## 3. Iniciar a animação reconstruindo com novas propriedades {:#3-start-the-animation-by-rebuilding-with-new-properties}
+## 3. Start the animation by rebuilding with new properties
 
-Finalmente, inicie a animação reconstruindo o
-`AnimatedContainer` com as novas propriedades.
-Como acionar uma reconstrução?
-Use o método [`setState()`][].
+Finally, start the animation by rebuilding the
+`AnimatedContainer` with the new properties.
+How to trigger a rebuild?
+Use the [`setState()`][] method.
 
-Adicione um botão ao app. Quando o usuário toca no botão, atualize
-as propriedades com uma nova largura, altura, cor de fundo e raio da borda
-dentro de uma chamada para `setState()`.
+Add a button to the app. When the user taps the button, update
+the properties with a new width, height, background color, and border radius
+inside a call to `setState()`.
 
-Um app real normalmente transiciona entre valores fixos (por exemplo,
-de um fundo cinza para um verde). Para este app,
-gere novos valores cada vez que o usuário toca no botão.
+A real app typically transitions between fixed values (for example,
+from a grey to a green background). For this app,
+generate new values each time the user taps the button.
 
 <?code-excerpt "lib/main.dart (FAB)" replace="/^floatingActionButton: //g;/^\),$/)/g"?>
 ```dart
@@ -136,17 +135,13 @@ FloatingActionButton(
 )
 ```
 
-## Exemplo interativo {:#interactive-example}
+## Interactive example
 
 <?code-excerpt "lib/main.dart"?>
-```dartpad title="Exemplo prático de animated container Flutter no DartPad" run="true"
+```dartpad title="Flutter animated container hands-on example in DartPad" dependencies="{flutter: {sdk: flutter}, material_ui: ^1.11.0}"
 import 'dart:math';
 
-// DartPad doesn't support `material_ui` yet,
-// so this example imports Material from the Flutter SDK.
-// To run locally, depend on `material_ui` and use this import instead:
-// import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const AnimatedContainerApp());
 

@@ -39,5 +39,14 @@ Aprofunde-se em tópicos mais específicos do desenvolvimento Flutter com códig
   <a href="/app-architecture" class="outlined-button">Começar a aprender</a>
 </Card>
 
+<Card title="Add a backend with Firebase" additional-classes="display-card">
+  <p>
+    Connect your Flutter app to Firebase for authentication,
+    a cloud database with realtime sync and offline support,
+    file storage, and serverless functions written in Dart.
+  </p>
+  <a href="/data-and-backend/firebase" class="outlined-button">Get started</a>
+</Card>
+
 
 

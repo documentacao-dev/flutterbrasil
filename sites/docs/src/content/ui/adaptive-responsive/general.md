@@ -151,7 +151,7 @@ e um rail de navegação para aquelas com 600 pixels de largura ou mais.
 Novamente, sua escolha não deve depender do _tipo_ de dispositivo,
 mas do tamanho de janela disponível do dispositivo.
 
-[Material layout]: https://m3.material.io/foundations/layout/applying-layout/window-size-classes
+[Material layout]: https://m3.material.io/foundations/layout/breakpoints/overview
 
 Para trabalhar através de um exemplo que alterna entre um
 `NavigationRail` e um `NavigationBar`, confira

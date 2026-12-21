@@ -48,7 +48,7 @@ Para incorporar o Flutter ao seu app existente com qualquer método,
 crie primeiro um módulo Flutter. Use o comando a seguir para criar um módulo Flutter.
 
 ```console
-$ cd /path/to/my_flutter
+$ cd /path/to/
 $ flutter create --template module my_flutter
 ```
 

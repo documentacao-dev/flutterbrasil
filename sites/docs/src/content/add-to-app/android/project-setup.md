@@ -1,27 +1,26 @@
 ---
-ia-translate: true
-title: Integre um módulo Flutter ao seu projeto Android
-shortTitle: Integre Flutter
-description: Aprenda como integrar um módulo Flutter ao seu projeto Android existente.
+title: Integrate a Flutter module into your Android project
+shortTitle: Integrate Flutter
+description: Learn how to integrate a Flutter module into your existing Android project.
 ---
 
-Flutter pode ser incorporado ao seu aplicativo Android
-existente gradualmente, como um subprojeto Gradle de código-fonte
-ou como AARs.
+Flutter can be embedded into your existing Android
+application piecemeal, as a source code Gradle
+subproject or as AARs.
 
-O fluxo de integração pode ser feito usando a IDE Android Studio
-com o [plugin Flutter][Flutter plugin] ou manualmente.
+The integration flow can be done using the Android Studio
+IDE with the [Flutter plugin][] or manually.
 
 :::warning
-Seu app Android existente pode suportar arquiteturas
-como `mips` ou `x86`. Flutter atualmente [suporta apenas][only supports]
-a construção de bibliotecas compiladas ahead-of-time (AOT)
-para `x86_64`, `armeabi-v7a` e `arm64-v8a`.
+Your existing Android app might support architectures
+such as `mips` or `x86`. Flutter currently [only supports][]
+building ahead-of-time (AOT) compiled libraries
+for `x86_64`, `armeabi-v7a`, and `arm64-v8a`.
 
-Considere usar a API [`abiFilters`][`abiFilters`] do Android Gradle
-Plugin para limitar as arquiteturas suportadas no seu APK.
-Fazer isso evita uma falha de runtime de `libflutter.so` ausente,
-por exemplo:
+Consider using the [`abiFilters`][] Android Gradle
+Plugin API to limit the supported architectures in your APK.
+Doing this avoids a missing `libflutter.so` runtime crash,
+for example:
 
 <Tabs key="android-build-language">
 <Tab name="Kotlin">
@@ -56,121 +55,121 @@ android {
 </Tab>
 </Tabs>
 
-O engine Flutter também tem uma versão `x86_64`.
-Ao usar um emulador no modo debug Just-In-Time (JIT),
-o módulo Flutter ainda funciona corretamente.
+The Flutter engine also has an `x86_64` version.
+When using an emulator in debug Just-In-Time (JIT) mode,
+the Flutter module still runs correctly.
 :::
 
-## Integre seu módulo Flutter {:#integrate-your-flutter-module}
+## Integrate your Flutter module
 
 <Tabs key="android-integrate-flow">
 <Tab name="With Android Studio">
 
-### Integre com Android Studio {:.no_toc #integrate-with-android-studio}
+### Integrate with Android Studio {:.no_toc}
 
-A IDE Android Studio pode ajudar a integrar seu módulo Flutter.
-Usando o Android Studio, você pode editar tanto seu código Android quanto Flutter
-na mesma IDE.
+The Android Studio IDE can help integrate your Flutter module.
+Using Android Studio, you can edit both your Android and Flutter code
+in the same IDE.
 
-Você também pode usar a funcionalidade do plugin Flutter do IntelliJ como
-autocompletar código Dart, hot reload e widget inspector.
+You can also use IntelliJ Flutter plugin functionality like
+Dart code completion, hot reload, and widget inspector.
 
-Para construir seu app, o plugin Android Studio configura seu
-projeto Android para adicionar seu módulo Flutter como uma dependência.
+To build your app, the Android Studio plugin configures your
+Android project to add your Flutter module as a dependency.
 
-1. Abra seu projeto Android no Android Studio.
+1. Open your Android project in Android Studio.
 
-1. Vá para **File** > **New** > **New Project...**.
-    O diálogo **New Project** é exibido.
+1. Go to **File** > **New** > **New Project...**.
+    The **New Project** dialog displays.
 
-1. Clique em **Flutter**.
+1. Click **Flutter**.
 
-1. Se solicitado a fornecer seu **Flutter SDK path**, faça-o e clique em **Next**.
+1. If asked to provide your **Flutter SDK path**, do so and click **Next**.
 
-1. Complete a configuração do seu módulo Flutter.
+1. Complete the configuration of your Flutter module.
 
-    * Se você tiver um projeto existente:
-
-        {: type="a"}
-        1. Para escolher um projeto existente, clique em **...**
-           à direita da caixa **Project location**.
-        1. Navegue até o diretório do seu projeto Flutter.
-        1. Clique em **Open**.
-
-    * Se você precisar criar um novo projeto Flutter:
+    * If you have an existing project:
 
         {: type="a"}
-        1. Complete o diálogo de configuração.
-        1. No menu **Project type**, selecione **Module**.
+        1. To choose an existing project, click **...**
+           to the right of the **Project location** box.
+        1. Navigate to your Flutter project directory.
+        1. Click **Open**.
 
-1. Clique em **Finish**.
+    * If you need to create a new Flutter project:
+
+        {: type="a"}
+        1. Complete the configuration dialog.
+        1. In the **Project type** menu, select **Module**.
+
+1. Click **Finish**.
 
 :::tip
-Por padrão, o painel Project do seu projeto pode mostrar a visualização 'Android'.
-Se você não conseguir ver seus novos arquivos Flutter no painel Project,
-configure seu painel Project para exibir **Project Files**.
-Isso mostra todos os arquivos sem filtro.
+By default, your project's Project pane might show the 'Android' view.
+If you can't see your new Flutter files in the Project pane,
+set your Project pane to display **Project Files**.
+This shows all files without filtering.
 :::
 
 </Tab>
 <Tab name="Without Android Studio">
 
-### Integre sem Android Studio {:.no_toc #integrate-without-android-studio}
+### Integrate without Android Studio {:.no_toc}
 
-Para integrar um módulo Flutter com um app Android existente
-manualmente, sem usar o plugin Android Studio do Flutter,
-siga estas etapas:
+To integrate a Flutter module with an existing Android app
+manually, without using Flutter's Android Studio plugin,
+follow these steps:
 
-#### Crie um módulo Flutter {:#create-a-flutter-module}
+#### Create a Flutter module
 
-Supondo que você tem um app Android existente em
-`some/path/MyApp`, e que você quer seu projeto
-Flutter como um irmão, faça o seguinte:
+Assuming that you have an existing Android app at
+`some/path/MyApp`, and that you want your Flutter
+project as a sibling, do the following:
 
 ```console
 cd some/path/
 flutter create -t module --org com.example flutter_module
 ```
 
-Isso cria um projeto de módulo Flutter `some/path/flutter_module/`
-com algum código Dart para você começar e uma subpasta
-oculta `.android/`. A pasta `.android` contém um
-projeto Android que pode tanto ajudá-lo a executar uma versão
-autônoma básica do seu módulo Flutter com `flutter run`
-quanto é também um wrapper que ajuda a fazer o bootstrap do módulo
-Flutter em uma biblioteca Android incorporável.
+This creates a `some/path/flutter_module/` Flutter module project
+with some Dart code to get you started and a `.android/`
+hidden subfolder. The `.android` folder contains an
+Android project that can both help you run a barebones
+standalone version of your Flutter module with `flutter run`
+and it's also a wrapper that helps bootstrap the Flutter
+module an embeddable Android library.
 
 :::warning
-**Não** edite arquivos em `.android/` para adicionar funcionalidade nativa.
-Esta pasta é gerada para fins de teste e **será sobrescrita**
-sempre que você executar `flutter pub get` ou compilar o módulo.
+**Do not** edit files in `.android/` to add native functionality.
+This folder is generated for testing purposes and **will be overwritten**
+whenever you run `flutter pub get` or build the module.
 
-* Para adicionar código nativo que você possa usar em vários apps/módulos,
-  crie um [Flutter Plugin](/packages-and-plugins/developing-packages#plugin)
-  e dependa dele.
-* Para adicionar código nativo **específico do app**,
-  adicione-o diretamente ao seu aplicativo Android host existente.
+* To add native code that you can use across apps/modules,
+  create a [Flutter Plugin](/packages-and-plugins/developing-packages#plugin)
+  and depend on it.
+* To add **app-specific** native code,
+  add it directly to your existing Android host application.
 
-O diretório `.android` contém um projeto Android gerado que usa Java
-para fazer o bootstrap do módulo Flutter, então **não** o adicione ao controle de versão.
-Essa abordagem ajuda você a executar uma versão autônoma básica
-do seu módulo Flutter (com `flutter run`) e verificar a funcionalidade básica.
-Usar Java aqui não impede que você use Kotlin no seu app host ou em plugins.
+The `.android` directory contains a generated Android project that uses Java
+to bootstrap the Flutter module, so **do not** add it to source control.
+This approach helps you run a barebones standalone version
+of your Flutter module (with `flutter run`) and verify basic functionality.
+Using Java here doesn't prevent you from using Kotlin in your host app or plugins.
 :::
 
 :::note
-Para evitar problemas de mesclagem Dex, `flutter.androidPackage` não deve
-ser idêntico ao nome do pacote do seu app host.
+To avoid Dex merging issues, `flutter.androidPackage` should
+not be identical to your host app's package name.
 :::
 
-#### Requisito de versão Java {:#java-version-requirement}
+#### Java version requirement
 
-Flutter requer que seu projeto declare compatibilidade com Java 17 ou posterior.
+Flutter requires your project to declare compatibility with Java 17 or later.
 
-Antes de tentar conectar seu projeto de módulo Flutter
-ao seu app Android host, certifique-se de que seu app Android
-host declare a seguinte compatibilidade de origem no
-arquivo `build.gradle` do seu app, sob o bloco `android { }`.
+Before attempting to connect your Flutter module project
+to your host Android app, ensure that your host Android
+app declares the following source compatibility within your
+app's `build.gradle` file, under the `android { }` block.
 
 ```groovy title="MyApp/app/build.gradle"
 android {
@@ -183,16 +182,16 @@ android {
 }
 ```
 
-#### Centralize as configurações de repositório {:#centralize-repository-settings}
+#### Centralize repository settings
 
-A partir do Gradle 7, Android recomenda usar declarações de repositório
-centralizadas em `settings.gradle` em vez de declarações de nível de projeto
-ou módulo em arquivos `build.gradle`.
+Starting with Gradle 7, Android recommends using centralized repository
+declarations in `settings.gradle` instead of project or module level
+declarations in `build.gradle` files.
 
-Antes de tentar conectar seu projeto de módulo Flutter ao seu
-app Android host, faça as seguintes alterações no seu app host:
+Before attempting to connect your Flutter module project to your
+host Android app, make the following changes to your host app:
 
-1. Remova o bloco `repositories` em todos os arquivos `build.gradle` do seu app.
+1. Remove the `repositories` block in all of your app's `build.gradle` files.
 
    ```groovy
    // Remove the following block, starting on the next line
@@ -203,8 +202,8 @@ app Android host, faça as seguintes alterações no seu app host:
    // ...to the previous line
    ```
 
-1. Adicione o `dependencyResolutionManagement` exibido nesta etapa ao
-   arquivo `settings.gradle`.
+1. Add the `dependencyResolutionManagement` displayed in this step to the
+   `settings.gradle` file.
 
 <Tabs key="android-build-language">
 <Tab name="Kotlin">
@@ -244,49 +243,49 @@ dependencyResolutionManagement {
 </Tab>
 </Tabs>
 
-## Adicione o módulo Flutter como uma dependência {:#add-the-flutter-module-as-a-dependency}
+## Add the Flutter module as a dependency
 
-Adicione o módulo Flutter como uma dependência do seu
-app existente no Gradle. Você pode conseguir isso de duas maneiras.
+Add the Flutter module as a dependency of your
+existing app in Gradle. You can achieve this in two ways.
 
 1. **Android archive**
-    O mecanismo AAR cria AARs Android genéricos como
-    intermediários que empacotam seu módulo Flutter.
-    Isso é bom quando seus construtores de aplicativos downstream não
-    querem ter o Flutter SDK instalado. Mas,
-    adiciona mais uma etapa de construção se você construir frequentemente.
+    The AAR mechanism creates generic Android AARs as
+    intermediaries that packages your Flutter module.
+    This is good when your downstream app builders don't
+    want to have the Flutter SDK installed. But,
+    it adds one more build step if you build frequently.
 
-1. **Código-fonte do módulo**
-    O mecanismo de subprojeto de código-fonte é um
-    processo de construção conveniente de um clique, mas requer o Flutter SDK.
-    Este é o mecanismo usado pelo plugin da IDE Android Studio.
+1. **Module source code**
+    The source code subproject mechanism is a convenient
+    one-click build process, but requires the Flutter SDK.
+    This is the mechanism used by the Android Studio IDE plugin.
 
 <Tabs key="android-archive">
 <Tab name="Android Archive">
 
-### Dependa do Android Archive (AAR) {:.no_toc #depend-on-the-android-archive-aar}
+### Depend on the Android Archive (AAR) {:.no_toc}
 
-Esta opção empacota sua biblioteca Flutter como um repositório
-Maven local genérico composto de artefatos AARs e POMs.
-Esta opção permite que sua equipe construa o app host sem
-instalar o Flutter SDK. Você pode então distribuir os
-artefatos de um repositório local ou remoto.
+This option packages your Flutter library as a generic local
+Maven repository composed of AARs and POMs artifacts.
+This option allows your team to build the host app without
+installing the Flutter SDK. You can then distribute the
+artifacts from a local or remote repository.
 
-Vamos supor que você construiu um módulo Flutter em
-`some/path/flutter_module`, e então execute:
+Let's assume you built a Flutter module at
+`some/path/flutter_module`, and then run:
 
 ```console
 cd some/path/flutter_module
 flutter build aar
 ```
 
-Em seguida, siga as instruções na tela para integrar.
+Then, follow the on-screen instructions to integrate.
 
 <DashImage figure image="development/add-to-app/android/project-setup/build-aar-instructions.png" />
 
-Mais especificamente, este comando cria
-(por padrão todos os modos debug/profile/release)
-um [repositório local][local repository], com os seguintes arquivos:
+More specifically, this command creates
+(by default all debug/profile/release modes)
+a [local repository][], with the following files:
 
 <FileTree>
 
@@ -312,11 +311,11 @@ um [repositório local][local repository], com os seguintes arquivos:
 
 </FileTree>
 
-Para depender do AAR, o app host deve ser capaz
-de encontrar esses arquivos.
+To depend on the AAR, the host app must be able
+to find these files.
 
-Para fazer isso, edite `settings.gradle` no seu app host
-para que ele inclua o repositório local e a dependência:
+To do that, edit `settings.gradle` in your host app
+so that it includes the local repository and the dependency:
 
 <Tabs key="android-build-language">
 <Tab name="Kotlin">
@@ -365,11 +364,11 @@ dependencyResolutionManagement {
 
 ### Kotlin DSL based Android Project
 
-Após uma construção `aar` de um projeto Android baseado em Kotlin DSL,
-siga estas etapas para adicionar o flutter_module.
+After an `aar` build of a Kotlin DSL-based Android project,
+follow these steps to add the flutter_module.
 
-Inclua o módulo flutter como uma dependência no
-arquivo `app/build.gradle` do app host.
+Include the flutter module as a dependency in
+the host app's `app/build.gradle` file.
 
 ```kotlin title="MyApp/app/build.gradle.kts"
 android {
@@ -393,8 +392,8 @@ dependencies {
 }
 ```
 
-Adicione a configuração de dependência customizada `profileImplementation` ao final
-do mesmo arquivo build.gradle no nível do app.
+Add the custom `profileImplementation` dependency configuration to the end
+of the same app-level build.gradle file.
 
 ```kotlin title="MyApp/app/build.gradle.kts"
 configurations {
@@ -404,14 +403,14 @@ configurations {
 ```
 
 :::important
-Se você estiver localizado na China, use um site espelho em vez do
-domínio `storage.googleapis.com`. Para saber mais sobre sites espelho,
-consulte a página [Usando Flutter na China][Using Flutter in China].
+If you're located in China, use a mirror site rather than the
+`storage.googleapis.com` domain. To learn more about mirror sites,
+check out [Using Flutter in China][] page.
 :::
 
 :::tip
-Você também pode construir um AAR para seu módulo Flutter no Android Studio usando
-o menu `Build > Flutter > Build AAR`.
+You can also build an AAR for your Flutter module in Android Studio using
+the `Build > Flutter > Build AAR` menu.
 
 <DashImage figure image="development/add-to-app/android/project-setup/ide-build-aar.png"/>
 :::
@@ -419,29 +418,32 @@ o menu `Build > Flutter > Build AAR`.
 </Tab>
 <Tab name="Module source code">
 
-### Dependa do código-fonte do módulo {:.no_toc #depend-on-the-modules-source-code}
+### Depend on the module's source code {:.no_toc}
 
-Esta opção permite uma construção de uma etapa para ambos
-o seu projeto Android e projeto Flutter. Esta opção é
-conveniente quando você trabalha em ambas as partes simultaneamente
-e itera rapidamente, mas sua equipe deve instalar o
-Flutter SDK para construir o app host.
+This option enables a one-step build for both your
+Android project and Flutter project. This option is
+convenient when you work on both parts simultaneously
+and rapidly iterate, but your team must install the
+Flutter SDK to build the host app.
 
-:::tip
-Por padrão, o app host fornece o projeto Gradle `:app`.
-Para alterar o nome deste projeto, defina
-`flutter.hostAppProjectName` no arquivo
-`gradle.properties` do módulo Flutter.
-Inclua este projeto no arquivo `settings.gradle` do app host.
+:::note
+The following examples assume your host app's Gradle project is `:app`.
+In Flutter 3.50 and later, a host app project of any name can depend on
+`:flutter` without setting `flutter.hostAppProjectName`.
+Setting `flutter.hostAppProjectName` in your host project's root
+`gradle.properties` file has no effect and logs a warning;
+refer to [Remove the hostAppProjectName property][].
+On Flutter 3.47 and earlier, set `flutter.hostAppProjectName` in your host
+project's root `gradle.properties` file when your host app isn't named `:app`.
 :::
 
-#### Atualizando `settings.gradle` {:#updating-settings-gradle}
+#### Updating `settings.gradle`
 
-Inclua o módulo Flutter como um subprojeto no
-`settings.gradle` do app host. Este exemplo assume que `flutter_module` e `MyApp`
-existem no mesmo diretório
+Include the Flutter module as a subproject in the host app's
+`settings.gradle`. This example assumes `flutter_module` and `MyApp`
+exist in the same directory
 
-Se você estiver usando Kotlin, aplique as seguintes alterações:
+If you are using Kotlin, apply the following changes:
 
 ```kotlin title="MyApp/settings.gradle.kts"
 // Include the host app project. Assumed existing content.
@@ -453,14 +455,14 @@ apply(from = File(filePath))
 ```
 
 :::warning
-A capacidade de invocar `include_flutter.groovy` do código Kotlin
-requer Flutter 3.27.
-Para determinar sua versão atual do Flutter,
-execute `flutter --version`. Se não for pelo menos a versão 3.27,
-considere mudar para os canais `main` ou `beta`.
+The ability to invoke `include_flutter.groovy` from Kotlin code
+requires Flutter 3.27.
+To determine your current Flutter version,
+run `flutter --version`. If it isn't at least version 3.27,
+consider changing to either the `main` or `beta` channels.
 :::
 
-Se você estiver usando Groovy, aplique as seguintes alterações:
+If you are using Groovy, apply the following changes:
 
 ```groovy title="MyApp/settings.gradle"
 // Include the host app project.
@@ -470,15 +472,15 @@ def filePath = settingsDir.parentFile.toString() + "/flutter_module/.android/inc
 apply from: filePath                              // new
 ```
 
-O binding e a avaliação do script permitem que o módulo
-Flutter `include` a si mesmo (como `:flutter`) e quaisquer
-plugins Flutter usados pelo módulo (como `:package_info` e `:video_player`)
-no contexto de avaliação do seu `settings.gradle`.
+The binding and script evaluation allows the Flutter
+module to `include` itself (as `:flutter`) and any
+Flutter plugins used by the module (such as `:package_info` and `:video_player`)
+in the evaluation context of your `settings.gradle`.
 
-#### Atualizando `app/build.gradle` {:#updating-appbuild-gradle}
+#### Updating `app/build.gradle`
 
-Introduza uma dependência de `implementation` no módulo
-Flutter do seu app:
+Introduce an `implementation` dependency on the Flutter
+module from your app:
 
 ```groovy title="MyApp/app/build.gradle"
 dependencies {
@@ -487,19 +489,20 @@ dependencies {
 ```
 
 :::note
-Este código é idêntico entre Groovy e Kotlin.
+This code is identical between Groovy and Kotlin.
 :::
 
 </Tab>
 </Tabs>
 
-Seu app agora inclui o módulo Flutter como uma dependência.
+Your app now includes the Flutter module as a dependency.
 
-Continue para o guia [Adicionando uma tela Flutter a um app Android][Adding a Flutter screen to an Android app].
+Continue to the [Adding a Flutter screen to an Android app][] guide.
 
 [`abiFilters`]: {{site.android-dev}}/reference/tools/gradle-api/4.2/com/android/build/api/dsl/Ndk#abiFilters:kotlin.collections.MutableSet
 [Adding a Flutter screen to an Android app]: /add-to-app/android/add-flutter-screen
 [Flutter plugin]: https://plugins.jetbrains.com/plugin/9212-flutter
 [local repository]: https://docs.gradle.org/current/userguide/declaring_repositories.html#sub:maven_local
 [only supports]: /resources/faq#what-devices-and-os-versions-does-flutter-run-on
+[Remove the hostAppProjectName property]: /release/breaking-changes/flutter-gradle-plugin-variant-api#remove-the-hostappprojectname-property
 [Using Flutter in China]: /community/china

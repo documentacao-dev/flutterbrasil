@@ -140,7 +140,7 @@ Para escolher o valor de largura máxima,
 considere usar os valores recomendados
 pelo Material 3 no guia [Applying layout][Applying layout].
 
-[Applying layout]: https://m3.material.io/foundations/layout/applying-layout/window-size-classes
+[Applying layout]: https://m3.material.io/foundations/layout/breakpoints/overview
 
 ## Dobráveis {:#foldables}
 

@@ -133,7 +133,7 @@ Então use breakpoints adaptativos como os que o
 [Material][Material] recomenda.
 
 [General approach]: /ui/adaptive-responsive/general#
-[Material]: https://m3.material.io/foundations/layout/applying-layout/window-size-classes
+[Material]: https://m3.material.io/foundations/layout/breakpoints/overview
 
 ### Não consuma todo o espaço horizontal {:#dont-gobble-up-all-of-the-horizontal-space}
 
